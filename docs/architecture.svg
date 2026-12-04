@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1036" viewBox="0 0 1040 1036" role="img" aria-labelledby="title desc">
+  <title id="title">Algorithmic framework of the replication package</title>
+  <desc id="desc">From the instance to the parametric maximum closure, the canonical macroitem sequence, the LP solution at capacity c with its regions F, H, Z and the canonical dual; then three branches: strongest reduced costs (reference Python implementation and C++ incremental engine, cross-checked by tests), optimal faces and inseparability classes, and precedence forests; finally variable fixing in the experiments with the macroitem heuristic as lower bound.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", "DejaVu Sans", Arial, sans-serif; fill: #191919; font-size: 12px; }
+      .h { font-size: 14px; font-weight: 700; }
+      .h2 { font-size: 12.5px; font-weight: 700; }
+      .m { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #1b4f8a; }
+      .s { fill: #555555; }
+      .note { font-size: 11px; fill: #666666; font-style: italic; }
+      .box { fill: #ffffff; stroke: #b4b4b4; stroke-width: 1.2; }
+      .head { fill: #f2f2f2; stroke: none; }
+      .sub { fill: #fafafa; stroke: #cfcfcf; stroke-width: 1; }
+      .edge { stroke: #666666; stroke-width: 1.4; fill: none; }
+      .check { stroke: #0aac23; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; }
+      .checkt { font-size: 11px; fill: #006c10; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="1036" fill="#ffffff"/>
+
+  <!-- 1. instance -->
+  <rect class="box" x="200" y="16" width="640" height="76" rx="6"/>
+  <text class="h" x="216" y="38">Instance</text>
+  <text x="216" y="58">profits p<tspan baseline-shift="sub" font-size="11">i</tspan>, weights w<tspan baseline-shift="sub" font-size="11">i</tspan> &gt; 0, precedence arcs (i, j): item j is a prerequisite of item i</text>
+  <text class="m" x="216" y="79">macroitems/instance.py: Instance; macroitems/formats.py: read_pckp_dat, read_minelib_upit</text>
+
+  <path class="edge" d="M520,92 L520,116" marker-end="url(#arrow)"/>
+
+  <!-- 2. parametric maximum closure -->
+  <rect class="box" x="200" y="118" width="640" height="96" rx="6"/>
+  <text class="h" x="216" y="140">Parametric maximum closure (one minimum cut in Picard's network)</text>
+  <text x="216" y="160">max { v(C) : C closure },  v<tspan baseline-shift="sub" font-size="11">i</tspan> = p<tspan baseline-shift="sub" font-size="11">i</tspan> − λ w<tspan baseline-shift="sub" font-size="11">i</tspan>; minimal or maximal optimal closure read off the residual graph</text>
+  <text class="m" x="216" y="181">macroitems/closure.py: ClosureSolver.solve (tie, force_in, force_out), max_closure</text>
+  <text class="m" x="216" y="200">macroitems/_maxflow.py: MaxFlowNetwork, backends ortools | igraph | scipy</text>
+
+  <path class="edge" d="M520,214 L520,238" marker-end="url(#arrow)"/>
+
+  <!-- 3. canonical sequence -->
+  <rect class="box" x="200" y="240" width="640" height="76" rx="6"/>
+  <text class="h" x="216" y="262">Canonical macroitem sequence</text>
+  <text x="216" y="282">nested closures ∅ = M<tspan baseline-shift="sub" font-size="11">0</tspan> ⊂ M<tspan baseline-shift="sub" font-size="11">1</tspan> ⊂ … ⊂ M<tspan baseline-shift="sub" font-size="11">k</tspan> = I, macroitems I<tspan baseline-shift="sub" font-size="11">r</tspan> = M<tspan baseline-shift="sub" font-size="11">r</tspan> \ M<tspan baseline-shift="sub" font-size="11">r−1</tspan>, ratios λ<tspan baseline-shift="sub" font-size="11">1</tspan> &gt; … &gt; λ<tspan baseline-shift="sub" font-size="11">k</tspan></text>
+  <text class="m" x="216" y="303">macroitems/path.py: canonical_path (method bisection | dinkelbach) → MacroitemPath</text>
+
+  <path class="edge" d="M520,316 L520,340" marker-end="url(#arrow)"/>
+
+  <!-- 4. LP at capacity c -->
+  <rect class="box" x="200" y="342" width="640" height="116" rx="6"/>
+  <text class="h" x="216" y="364">LP relaxation at capacity c: regions F, H, Z and the canonical dual</text>
+  <text x="216" y="384">split macroitem H = I<tspan baseline-shift="sub" font-size="11">h</tspan>;  x<tspan baseline-shift="super" font-size="11">c</tspan> = 1 on F = M<tspan baseline-shift="sub" font-size="11">h−1</tspan>,  θ on H,  0 on Z = I \ M<tspan baseline-shift="sub" font-size="11">h</tspan>;  value z(c);  capacity price λ<tspan baseline-shift="sub" font-size="11">h</tspan></text>
+  <text class="m" x="216" y="404">macroitems/path.py: solution_from_path, solve_capacity → LPSolution</text>
+  <text x="216" y="425">canonical dual optimum (λ<tspan baseline-shift="sub" font-size="11">h</tspan>, μ, α) and canonical reduced costs w<tspan baseline-shift="sub" font-size="11">i</tspan> |λ<tspan baseline-shift="sub" font-size="11">r</tspan> − λ<tspan baseline-shift="sub" font-size="11">h</tspan>|</text>
+  <text class="m" x="216" y="445">macroitems/path.py: canonical_dual → DualCertificate; canonical_reduced_costs</text>
+
+  <!-- fan-out -->
+  <path class="edge" d="M380,458 L185,500" marker-end="url(#arrow)"/>
+  <path class="edge" d="M520,458 L520,500" marker-end="url(#arrow)"/>
+  <path class="edge" d="M660,458 L860,500" marker-end="url(#arrow)"/>
+
+  <!-- (i) strongest reduced costs -->
+  <rect class="box" x="16" y="502" width="338" height="330" rx="6"/>
+  <rect class="head" x="17" y="503" width="336" height="48" rx="5"/>
+  <text class="h2" x="30" y="523">(i) Strongest reduced costs over the</text>
+  <text class="h2" x="30" y="541">dual optimal face: s* on Z, μ* on F</text>
+  <text class="s" x="30" y="570">μ* on F: the same problem on the reversed</text>
+  <text class="s" x="30" y="586">arcs of F with the values negated</text>
+
+  <rect class="sub" x="30" y="600" width="310" height="58" rx="4"/>
+  <text x="42" y="620">reference: one maximum closure per item</text>
+  <text class="m" x="42" y="642">macroitems/dual.py: best_reduced_costs</text>
+
+  <rect class="sub" x="30" y="704" width="310" height="118" rx="4"/>
+  <text x="42" y="724">optimized: incremental maximum flow</text>
+  <text class="m" x="42" y="745">macroitems/fastrc.py: fast_reduced_costs</text>
+  <text class="m" x="42" y="764">→ cpp/rc_engine.cpp: rc_region</text>
+  <text x="42" y="784">engines cold, warm, sap, tree (tree is the</text>
+  <text x="42" y="799">one of the experiments); goldberg needs</text>
+  <text x="42" y="814" class="s">third_party/flow_s.c, which is not shipped</text>
+
+  <!-- cross-check between reference and engine -->
+  <path class="check" d="M58,658 L58,704"/>
+  <text class="checkt" x="68" y="676">cross-checked: tests/test_fastrc.py</text>
+  <text class="checkt" x="68" y="692">test_engines_match_reference</text>
+
+  <!-- (ii) optimal faces and classes -->
+  <rect class="box" x="366" y="502" width="308" height="330" rx="6"/>
+  <rect class="head" x="367" y="503" width="306" height="48" rx="5"/>
+  <text class="h2" x="380" y="523">(ii) Optimal faces and</text>
+  <text class="h2" x="380" y="541">inseparability classes of H</text>
+  <text x="380" y="572">smallest tight subset containing each</text>
+  <text x="380" y="588">item of H; k<tspan baseline-shift="sub" font-size="11">0</tspan> classes, dim X*(c) = k<tspan baseline-shift="sub" font-size="11">0</tspan> − 1,</text>
+  <text x="380" y="604">dim D*(c)</text>
+  <text class="m" x="380" y="626">macroitems/faces.py:</text>
+  <text class="m" x="394" y="644">minimal_tight_sets,</text>
+  <text class="m" x="394" y="662">face_dimensions → FaceInfo</text>
+  <text x="380" y="684" class="s">fast path: one maximum flow + reachability</text>
+  <text class="m" x="394" y="702">fastrc.py: fast_tight_sets</text>
+  <text class="m" x="394" y="720">→ cpp/rc_engine.cpp: tight_sets</text>
+  <text class="m" x="380" y="745">macroitems/classes.py:</text>
+  <text class="m" x="394" y="763">split_structure → SplitStructure</text>
+  <text x="380" y="784">order of the classes, critical class,</text>
+  <text x="380" y="800">attainable patterns, bound_decreases,</text>
+  <text x="380" y="816">count_maximal_chains</text>
+
+  <!-- (iii) forests -->
+  <rect class="box" x="686" y="502" width="338" height="330" rx="6"/>
+  <rect class="head" x="687" y="503" width="336" height="48" rx="5"/>
+  <text class="h2" x="700" y="523">(iii) Precedence forests:</text>
+  <text class="h2" x="700" y="541">linear time, no maximum flow</text>
+  <text x="700" y="572">one rerooting recursion solves the closure</text>
+  <text x="700" y="588">problem for every node at once</text>
+  <text class="m" x="700" y="612">macroitems/forests.py:</text>
+  <text class="m" x="714" y="630">is_forest</text>
+  <text class="m" x="714" y="648">forest_min_closed (the recursion)</text>
+  <text class="m" x="714" y="666">forest_reduced_costs (s*, μ*)</text>
+  <text class="m" x="714" y="684">forest_split_structure</text>
+  <text class="m" x="714" y="702">hook_length_count</text>
+  <text class="checkt" x="700" y="736">cross-checked against (i) and (ii):</text>
+  <text class="checkt" x="700" y="752">tests/test_optimal_faces.py</text>
+  <text class="checkt" x="700" y="768">test_forest_algorithms_agree_with_</text>
+  <text class="checkt" x="700" y="784">minimum_cuts</text>
+
+  <!-- to fixing -->
+  <path class="edge" d="M185,832 L185,872" marker-end="url(#arrow)"/>
+  <path class="edge" d="M520,832 L520,872" marker-end="url(#arrow)" stroke-dasharray="3 3"/>
+  <path class="edge" d="M855,832 L855,872" marker-end="url(#arrow)"/>
+
+  <!-- 5. fixing in the experiments -->
+  <rect class="box" x="16" y="874" width="1008" height="146" rx="6"/>
+  <text class="h" x="30" y="896">Variable fixing in the experiments (experiments/)</text>
+  <text x="30" y="917">x<tspan baseline-shift="sub" font-size="11">i</tspan> = 0 for i ∈ Z with s*<tspan baseline-shift="sub" font-size="11">i</tspan> &gt; z(c) − LB,  x<tspan baseline-shift="sub" font-size="11">i</tspan> = 1 for i ∈ F with μ*<tspan baseline-shift="sub" font-size="11">i</tspan> &gt; z(c) − LB: every solution of value ≥ LB is kept.  LB = macroitem heuristic, M<tspan baseline-shift="sub" font-size="11">h−1</tspan> plus</text>
+  <text x="30" y="934">a greedy fill of H (<tspan class="m">macroitems/stats.py: heuristic_integer</tspan>), or a strong LB, the optimum or best known value (MineLib, <tspan class="m">minelib_cases.tsv</tspan>).</text>
+  <text class="m" x="30" y="956">literature_fixing.py, bb_fixing.py, rc_timing.py: fast_reduced_costs; minelib_fixing.py: minelib_common.strongest (exact,</text>
+  <text class="m" x="30" y="974">or float-safe lower bounds when the 64-bit engine fails); forest_fixing.py: forest_reduced_costs, forest_split_structure,</text>
+  <text x="30" y="991">with its own lower bound (the better of two greedy fills, <tspan class="m">forest_fixing.py: greedy</tspan>)</text>
+  <text class="note" x="30" y="1010">dashed arrow from (ii): classes, k0 and face dimensions are reported by literature_fixing.py and forest_fixing.py, not used for fixing</text>
+</svg>

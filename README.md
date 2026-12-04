@@ -1,44 +1,77 @@
 # Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation
 
-**V. Dose, F. Furini, M. Locatelli**: code, tests and data of the paper.
+[![ci](https://github.com/fabiofurini/pckp-optimal-faces/actions/workflows/ci.yml/badge.svg)](https://github.com/fabiofurini/pckp-optimal-faces/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/fabiofurini/pckp-optimal-faces)](https://github.com/fabiofurini/pckp-optimal-faces/releases)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org)
 
-This repository contains only what the paper uses:
-- the algorithms;
-- the tests of every statement;
-- the experiment scripts;
-- the raw results;
-- the scripts that turn the results into the tables and numbers of the paper.
+**V. Dose, F. Furini, M. Locatelli** — replication package of the paper.
+
+The LP relaxation of the precedence-constrained knapsack problem (PCKP) is
+solved by parametric maximum closure: the *canonical macroitems* give the
+optimal solution at every capacity, its full, fractional and null regions
+`F`, `H`, `Z`, and a canonical dual certificate. The paper describes both
+optimal faces. A consequence is that the strongest reduced cost of every item
+over the whole dual optimal face is a closure problem inside its region. This
+repository computes these reduced costs exactly with an incremental
+maximum-flow engine in C++ (valid lower bounds when the values exceed its
+64-bit range, see [the engine](docs/engine.md)), and uses them to fix variables before an integer
+programming solver. On hard open-pit instances built from MineLib, the fixing
+solves more cases within the time limit and divides the geometric mean of
+Gurobi's times by more than two.
+
+**Contents:** [overview](#what-is-where) · [installation](#installation) ·
+[reproducing the experiments](#reproducing-the-experiments) ·
+[figures](#figures) · [provenance of the code](#provenance-of-the-code) ·
+[statements, code and tests](docs/correspondence.md) ·
+[the C++ engine](docs/engine.md) · [licence](#licence)
+
+![architecture](docs/architecture.svg)
+
+## What is where
 
 | | where |
 |---|---|
 | canonical macroitem sequence, LP at any capacity, canonical dual | [`macroitems/path.py`](macroitems/path.py), [`macroitems/closure.py`](macroitems/closure.py) |
-| strongest reduced costs over the dual optimal face (Proposition on reduced costs), reference implementation | [`macroitems/dual.py`](macroitems/dual.py) |
-| the same, fast and exact, in C++ (*Implementation* paragraph) | [`cpp/rc_engine.cpp`](cpp/rc_engine.cpp), called through [`macroitems/fastrc.py`](macroitems/fastrc.py) |
+| strongest reduced costs over the dual optimal face, reference implementation (one maximum closure per item) | [`macroitems/dual.py`](macroitems/dual.py) |
+| the same, fast and exact, in C++ (*Implementation* paragraph of the paper; [details](docs/engine.md)) | [`macroitems/cpp/rc_engine.cpp`](macroitems/cpp/rc_engine.cpp), called through [`macroitems/fastrc.py`](macroitems/fastrc.py) |
 | optimal faces, inseparability classes | [`macroitems/faces.py`](macroitems/faces.py), [`macroitems/classes.py`](macroitems/classes.py) |
 | algorithms on precedence forests | [`macroitems/forests.py`](macroitems/forests.py) |
 | macroitem integer heuristic (the lower bound of fixing) | [`macroitems/stats.py`](macroitems/stats.py) |
-| tests of the statements, the running example, and the C++ engine | [`tests/`](tests/) |
+| tests of the statements, of the running example, of the C++ engine against the reference and brute force, numerical boundary cases | [`tests/`](tests/) ([which test checks which statement](docs/correspondence.md)) |
 | experiment scripts | [`experiments/`](experiments/) |
 | raw results, one row per run | [`experiments/results/`](experiments/results/) (machines and versions: [`ENVIRONMENT.md`](experiments/results/ENVIRONMENT.md)) |
 | LaTeX tables and quoted numbers, generated from the results | [`experiments/results/tables/`](experiments/results/tables/) |
+| figures, generated from the results | [`experiments/results/figures/`](experiments/results/figures/) |
 
 ## Installation
 
 ```bash
 git clone https://github.com/fabiofurini/pckp-optimal-faces && cd pckp-optimal-faces
-pip install -e ".[fast,test]"     # numpy, scipy, OR-Tools max flow, pytest
+pip install -e ".[fast,test]"     # numpy, scipy, OR-Tools and igraph max flow, pytest
 pip install gurobipy               # only for the experiments that solve the integer problem
 ./get_instances.sh                 # benchmark instances -> instances_raw/
-python -m pytest                   # 30 tests, about 40 s
+python -m pytest                   # mathematical and engine tests, about a minute; no solver needed
 ```
 
-The C++ engine is compiled with `g++ -O3` the first time it is used. The
+The C++ engine is compiled with `g++ -O3` the first time it is used, into
+`~/.cache/macroitems` (or `$MACROITEMS_CPP`); editable and normal installs both work. The
 instances are not ours. They are redistributed unmodified in the release of this
 repository, and `ATTRIBUTION.txt` in the archive names their authors:
 - the PCKP benchmark of Boland et al. (2012) and Espinoza et al. (2015);
 - MineLib, by Espinoza et al. (2013).
 
 ## Reproducing the experiments
+
+```bash
+make test       # the tests
+make check      # the frozen code is unchanged, and every table is reproduced from the raw results
+make tables     # regenerate experiments/results/tables/ (no solver)
+make figures    # regenerate experiments/results/figures/ (pip install -e ".[figures]")
+make experiments   # rerun every experiment (Gurobi licence; about two days)
+```
+
+Regenerating tables and figures never reruns a solver: it reads the raw results.
 
 Every table and every number of the computational section is produced by these
 commands from the files in `experiments/results/`. None is typed by hand.
@@ -141,6 +174,32 @@ The cases where Gurobi fails or fixing does not help are kept in the results:
 - on `mclaughlin_limit f0.05` every variant runs out of memory;
 - on `mclaughlin_limit f0.1` only `base` runs out of memory;
 - on `zuck_large f0.1` the plain model is solved more often than the fixed ones.
+
+## Figures
+
+Generated by [`experiments/make_figures.py`](experiments/make_figures.py) from the raw results.
+
+| | |
+|---|---|
+| ![fixing on the benchmark](experiments/results/figures/benchmark_fixing.svg) | ![C++ engine](experiments/results/figures/rc_engine_speed.svg) |
+| ![MineLib times](experiments/results/figures/minelib_times.svg) | ![MineLib solved runs](experiments/results/figures/minelib_solved.svg) |
+| ![MineLib exit gaps](experiments/results/figures/minelib_gaps.svg) | |
+
+The *strong lower bound* of the MineLib experiment is the optimum or the best
+value found by the runs without fixing. It shows what an advanced heuristic
+could achieve, and is not an autonomous algorithm. The fixing with the
+macroitem heuristic uses only information available before any search.
+
+## Provenance of the code
+
+The algorithms are developed in a separate repository. The files listed in
+[`SNAPSHOT.json`](SNAPSHOT.json) (the `macroitems` package, its C++ engine and
+the mathematical tests) are a verbatim, frozen copy of that repository at the
+commit recorded there, with the SHA-256 of every file. They must not be edited
+here, and `python tools/verify_snapshot.py`, also run by the CI, checks that
+they are unchanged. Everything else, including the experiments, the results
+and the generators of tables and figures, belongs to this package. Nothing in
+it needs access to another repository.
 
 ## Licence
 
