@@ -23,7 +23,8 @@ with tempfile.TemporaryDirectory() as tmp:
          "--rows", o("literature_fixing.tex"), "--macros", o("literature_fixing_macros.tex")],
         ["bb_table.py", f"{R}/rc_timing.csv", f"{R}/bb_fixing.csv", "--rows", o("bb_fixing.tex"),
          "--macros", o("bb_fixing_macros.tex")],
-        ["minelib_fixing_table.py", f"{R}/minelib_fixing.jsonl", "--rows", o("minelib_fixing.tex"),
+        ["minelib_fixing_table.py", f"{R}/minelib_fixing.jsonl", "--summary", o("minelib_fixing_summary.tex"),
+         "--rows", o("minelib_fixing.tex"), "--seeds", o("minelib_fixing_seeds.tex"),
          "--macros", o("minelib_fixing_macros.tex")],
     ]
     for j in jobs:

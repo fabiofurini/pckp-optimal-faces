@@ -1,0 +1,108 @@
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 93, in <module>
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5],
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 81, in main
+    r = solve(inst, c, f0, f1, seed, time_limit)
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 48, in solve
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Out of memory
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 93, in <module>
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5],
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 81, in main
+    r = solve(inst, c, f0, f1, seed, time_limit)
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 48, in solve
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Out of memory
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 93, in <module>
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5],
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 81, in main
+    r = solve(inst, c, f0, f1, seed, time_limit)
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 48, in solve
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Out of memory
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 93, in <module>
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5],
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 81, in main
+    r = solve(inst, c, f0, f1, seed, time_limit)
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 48, in solve
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Out of memory
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 93, in <module>
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5],
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 81, in main
+    r = solve(inst, c, f0, f1, seed, time_limit)
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 48, in solve
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Out of memory
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 93, in <module>
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5],
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 81, in main
+    r = solve(inst, c, f0, f1, seed, time_limit)
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 48, in solve
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Out of memory
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 93, in <module>
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5],
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 81, in main
+    r = solve(inst, c, f0, f1, seed, time_limit)
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 48, in solve
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Out of memory
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 93, in <module>
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5],
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 81, in main
+    r = solve(inst, c, f0, f1, seed, time_limit)
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 48, in solve
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Out of memory
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 93, in <module>
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5],
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 81, in main
+    r = solve(inst, c, f0, f1, seed, time_limit)
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 48, in solve
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Out of memory
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 93, in <module>
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5],
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 81, in main
+    r = solve(inst, c, f0, f1, seed, time_limit)
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 48, in solve
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Out of memory
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 93, in <module>
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5],
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 81, in main
+    r = solve(inst, c, f0, f1, seed, time_limit)
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 48, in solve
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Out of memory
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 93, in <module>
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5],
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 81, in main
+    r = solve(inst, c, f0, f1, seed, time_limit)
+  File "/tmp/claude-1000/-home-fabio-Desktop-WORK-macroitems-optimal-faces/0e90efde-e315-42bb-a6ad-efef79df72fc/scratchpad/hard/bbrun.py", line 48, in solve
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Out of memory

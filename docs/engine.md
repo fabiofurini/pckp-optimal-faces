@@ -1,3 +1,5 @@
+[Home](../README.md) · [Architecture](architecture.md) · [Reproducing](reproducing.md) · [Experiments and results](experiments.md) · [Statements and tests](correspondence.md) · **C++ engine**
+
 # The incremental maximum-flow engine for the strongest reduced costs
 
 `macroitems/cpp/rc_engine.cpp` computes, for every item of one region, the strongest

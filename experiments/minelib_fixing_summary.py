@@ -1,5 +1,6 @@
 """Summary of experiments/results/minelib_fixing.jsonl: per case, runs solved,
-median total time (reduced costs included; timeouts count as the time limit),
+median total time (reduced costs included; a time-limit run counts with its
+recorded time, at least the time limit),
 median exit gap, share of fixed variables; consistency checks (all runs of a
 case reach the same optimum, no incumbent above it); shifted geometric means.
 
@@ -79,7 +80,7 @@ import math
 sgm = lambda xs: math.exp(sum(math.log(x + 10) for x in xs) / len(xs)) - 10
 full = [v for v in case.values() if all(v.get(var) for var in VARS)]
 if full:
-    print(f"\nover the {len(full)} cases with all variants (timeouts counted as {TL:.0f} s):")
+    print(f"\nover the {len(full)} cases with all variants (a time-limit run counts with its recorded time, at least {TL:.0f} s):")
     for var in VARS:
         ts = [cell(v[var])[1] for v in full]
         ns = sum(solved(r) for v in full for r in v[var]); nt = sum(len(v[var]) for v in full)

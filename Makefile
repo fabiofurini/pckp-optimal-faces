@@ -19,7 +19,8 @@ tables:                     ## LaTeX tables and macros of the paper, from the ra
 	cd experiments && $(PYTHON) bb_table.py results/rc_timing.csv results/bb_fixing.csv \
 	    --rows results/tables/bb_fixing.tex --macros results/tables/bb_fixing_macros.tex > /dev/null
 	cd experiments && $(PYTHON) minelib_fixing_table.py results/minelib_fixing.jsonl \
-	    --rows results/tables/minelib_fixing.tex --macros results/tables/minelib_fixing_macros.tex > /dev/null
+	    --summary results/tables/minelib_fixing_summary.tex --rows results/tables/minelib_fixing.tex \
+	    --seeds results/tables/minelib_fixing_seeds.tex --macros results/tables/minelib_fixing_macros.tex > /dev/null
 
 figures:                    ## SVG figures, from the raw results (needs matplotlib)
 	$(PYTHON) experiments/make_figures.py
