@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation: code and data"
+abstract: >-
+  Code, tests, scripts and raw results of the computational experiments of the
+  paper "Macroitems and optimal faces in the precedence-constrained knapsack LP
+  relaxation" by V. Dose, F. Furini and M. Locatelli: canonical macroitem
+  sequence, strongest reduced costs over the dual optimal face (C++ engine),
+  optimal faces, the forest case, and reduced-cost fixing in Gurobi.
+message: "If you use this software, please cite the paper."
+type: software
+authors:
+  - family-names: Dose
+    given-names: Valerio
+    affiliation: "Sapienza Università di Roma"
+  - family-names: Furini
+    given-names: Fabio
+    affiliation: "Sapienza Università di Roma"
+    email: fabio.furini@uniroma1.it
+  - family-names: Locatelli
+    given-names: Marco
+    affiliation: "Università di Parma"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-04
+keywords:
+  - precedence-constrained knapsack problem
+  - maximum closure
+  - parametric minimum cut
+  - open-pit mining
+  - Sidney decomposition
+  - linear programming relaxation
+repository-code: "https://github.com/fabiofurini/pckp-optimal-faces"
