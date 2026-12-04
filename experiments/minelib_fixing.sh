@@ -3,7 +3,7 @@
 # seeds 1-3, variants base / fix_heur / fix_adv, one Gurobi thread each,
 # JOBS runs at a time (default 8), 1800 s time limit, 2700 s wall-clock guard.
 # One JSON line per run is appended to experiments/results/minelib_fixing.jsonl;
-# a run that dies (e.g. out of memory while building the model) leaves a
+# a run that dies (Gurobi raising "Out of memory") leaves a
 # line with status proc_fail:<exit code>.
 #
 #   bash experiments/minelib_fixing.sh            (from the repository root)

@@ -138,8 +138,7 @@ mean (shift 10 s) of the medians over the seeds.
 | fix_adv | 56/72 | 123 s | 0.011% |
 
 The cases where Gurobi fails or fixing does not help are kept in the results:
-- on `mclaughlin_limit f0.05` every variant runs out of memory while building
-  the model;
+- on `mclaughlin_limit f0.05` every variant runs out of memory;
 - on `mclaughlin_limit f0.1` only `base` runs out of memory;
 - on `zuck_large f0.1` the plain model is solved more often than the fixed ones.
 

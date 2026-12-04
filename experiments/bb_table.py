@@ -42,7 +42,7 @@ def main(argv=None):
     for r in load(a.bb_csv):
         bb.setdefault(r["name"], {}).setdefault(r["variant"], []).append(r)
     g = lambda x: "\\gen{" + x + "}"
-    body, speed_rc, speed_bb, red_nodes = [], [], [], []
+    body, speed_rc, speed_bb, red_nodes, base_t = [], [], [], [], []
     tot_cold = tot_tree = 0.0
     fam_bb = {}
     names = sorted(bb, key=lambda n: (rc[n]["family"] != "telecom", n))
@@ -64,6 +64,7 @@ def main(argv=None):
         fam_bb.setdefault(r["family"], []).append(tb / tf)
         speed_rc.append(cold / tree)
         speed_bb.append(tb / tf)
+        base_t.append(tb)
         red_nodes.append(nf / nb if nb > 0 else 1.0)
         cells = [r["n"], f"{100 * fixed / Z:.1f}" if Z else "0.0", f"{cold:.2f}", f"{tree:.3f}",
                  f"{tb:.2f}", f"{nb:.0f}", f"{tf:.2f}", f"{nf:.0f}"]
@@ -83,6 +84,8 @@ def main(argv=None):
         f"\\newcommand{{\\bbBbSpeedGeoMining}}{{{g('%.2f' % geo(fam_bb.get('mining', [1])))}}}",
         f"\\newcommand{{\\bbNodesRatioMin}}{{{g(f'{min(red_nodes):.2f}')}}}",
         f"\\newcommand{{\\bbNodesRatioMax}}{{{g(f'{max(red_nodes):.2f}')}}}",
+        f"\\newcommand{{\\bbBaseTimeMax}}{{{g(f'{max(base_t):.0f}')}}}",
+        f"\\newcommand{{\\bbBaseTimeMedian}}{{{g(f'{sorted(base_t)[len(base_t) // 2]:.1f}')}}}",
     ]) + "\n"
     for path, text in ((a.rows, rows), (a.macros, macros)):
         if path:
