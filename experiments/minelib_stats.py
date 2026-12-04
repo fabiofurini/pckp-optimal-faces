@@ -12,7 +12,8 @@ Outcome of a run (one instance, capacity, variant and seed):
                 ``minelib_fixing.err`` holds as many "Out of memory" errors as
                 there are failures and no other error; otherwise every failure
                 counts as an unexpected failure (``F``);
-  * ``missing`` no record at all for the run (counted, never imputed).
+  * ``missing`` no record at all for the run (``load`` refuses an incomplete
+                set when given the list of cases, and duplicates always).
 
 Time of a run: the recorded total time, i.e. the reduced costs plus Gurobi.
 For a TL run this is the time limit plus the reduced costs, at least 1800 s.
@@ -51,20 +52,41 @@ def capkey(c):
     return -1.0 if c == "own" else float(c[1:])
 
 
-def load(path):
+def expected_cases(path):
+    """(instance, capacity) pairs of minelib_cases.tsv."""
+    out = []
+    for line in open(path):
+        if line.strip() and not line.startswith("#"):
+            f = line.rstrip("\n").split("\t")
+            out.append((f[0], f[1]))
+    return out
+
+
+def load(path, cases=None):
     """Runs keyed by (name, cap) -> variant -> seed -> record, and a summary of
-    the failed processes: {'ML': n, 'F': n} with the evidence used."""
+    the failed processes: {'ML': n, 'F': n} with the evidence used.
+    A second record for the same (instance, capacity, variant, seed) is an
+    error.  With ``cases`` (a list of (instance, capacity)), every combination
+    with VARS and SEEDS must be present and no other may be."""
     runs = defaultdict(lambda: defaultdict(dict))
     fails = []
-    for line in open(path):
+    for n, line in enumerate(open(path), 1):
         if not line.strip():
             continue
         r = json.loads(line)
-        if "variant" in r:
-            runs[(r["name"], r["cap_label"])][r["variant"]][r["seed"]] = r
-        else:
+        var = r["variant"] if "variant" in r else r["variant_req"]
+        slot = runs[(r["name"], r["cap_label"])][var]
+        if r["seed"] in slot:
+            raise ValueError(f"{path}:{n}: duplicate record for {r['name']} {r['cap_label']} {var} seed {r['seed']}")
+        slot[r["seed"]] = r
+        if "variant" not in r:
             fails.append(r)
-            runs[(r["name"], r["cap_label"])][r["variant_req"]][r["seed"]] = r
+    if cases is not None:
+        want = {(c, v, s) for c in cases for v in VARS for s in SEEDS}
+        have = {(k, v, s) for k, vs in runs.items() for v, ss in vs.items() for s in ss}
+        if want != have:
+            raise ValueError(f"{path}: {len(want - have)} expected runs missing, {len(have - want)} unexpected: "
+                             f"{sorted(want - have)[:5]} {sorted(have - want)[:5]}")
     err = os.path.splitext(path)[0] + ".err"
     oom = other = 0
     if os.path.exists(err):

@@ -3,11 +3,11 @@
 experiments/results/minelib_fixing.jsonl.  The aggregation rules are those of
 minelib_stats.py.
 
-    --summary  rows of the aggregate table: one row per variant (Base,
-               Heuristic LB, Strong LB); over the comparable cases: runs solved
-               and at the time limit, shifted geometric mean of the times,
-               speed-up relative to Base, median exit gap of the TL runs; over
-               all cases: runs solved, TL, ML.
+    --summary  rows of the aggregate table: one column per variant (Base,
+               Heuristic LB, Strong LB); panel 1, the comparable cases: runs
+               solved and at the time limit, shifted geometric mean of the total
+               times, speed-up relative to Base, median exit gap of the TL runs;
+               panel 2, all cases: runs solved, TL, ML, unexpected failures.
     --rows     rows of the per-case table: share of the items fixed (heuristic
                and strong LB), runs solved out of three, median total time
                (TL / ML when the median run is not solved).
@@ -28,7 +28,7 @@ import csv
 import os
 import statistics as st
 
-from minelib_stats import (VARS, capkey, comparable, counts, fixed_share, gap, load, median_time, outcome,
+from minelib_stats import (VARS, capkey, comparable, counts, expected_cases, fixed_share, gap, load, median_time, outcome,
                            run_time, seed_runs, sgm)
 
 NAME = {"base": "Base", "fix_heur": "Heuristic LB", "fix_adv": "Strong LB"}
@@ -77,7 +77,7 @@ def main():
     ap.add_argument("--cases", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "minelib_cases.tsv"))
     a = ap.parse_args()
 
-    runs, fails = load(a.results)
+    runs, fails = load(a.results, expected_cases(a.cases))
     keys = sorted(runs, key=lambda k: (k[0], capkey(k[1])))
     full = comparable(runs)
     kinds = lb_kinds(a.cases)
@@ -100,20 +100,31 @@ def main():
     mgap = {var: (st.median(gaps[var]) if gaps[var] else None) for var in VARS}
 
     # ---------------------------------------------------------------- aggregate table
-    best_solved = max(cmpc[v]["solved"] for v in VARS)
-    best_sgm = min(sg.values())
-    best_gap = min(g for g in mgap.values() if g is not None)
-    summary = []
-    for var in VARS:
-        c, ca = cmpc[var], allc[var]
-        cells = [NAME[var],
-                 bold(str(c["solved"]), c["solved"] == best_solved),
-                 str(c["TL"]),
-                 bold(t1(sg[var]), sg[var] == best_sgm),
-                 f"{sg['base'] / sg[var]:.2f}",
-                 bold(pct_gap(mgap[var]), mgap[var] == best_gap) if mgap[var] is not None else text("--"),
-                 str(ca["solved"]), str(ca["TL"]), str(ca["ML"] + ca["F"])]
-        summary.append(" & ".join(cells) + " \\\\")
+    # one column per variant; two panels: the comparable cases, all cases.
+    def row(label, vals, best=None):
+        cells = [bold(x, best is not None and v == best) for x, v in vals]
+        return label + " & " + " & ".join(cells) + " \\\\"
+
+    def panel(title):
+        return f"\\multicolumn{{4}}{{@{{}}l}}{{\\itshape {title}}} \\\\*"
+
+    summary = [panel(f"Comparable cases: {len(full)} cases, {3 * len(full)} runs per variant"),
+               row("Solved runs", [(str(cmpc[v]["solved"]), cmpc[v]["solved"]) for v in VARS],
+                   max(cmpc[v]["solved"] for v in VARS)),
+               row("Time-limit runs", [(str(cmpc[v]["TL"]), cmpc[v]["TL"]) for v in VARS]),
+               row("Shifted geometric mean of total time (s)", [(t1(sg[v]), sg[v]) for v in VARS], min(sg.values())),
+               row("Speed-up relative to Base", [(f"{sg['base'] / sg[v]:.2f}", sg["base"] / sg[v]) for v in VARS],
+                   max(sg["base"] / sg[v] for v in VARS)),
+               row("Median exit gap of time-limit runs (\\%)",
+                   [((pct_gap(mgap[v]) if mgap[v] is not None else text("--")), mgap[v]) for v in VARS],
+                   min(g for g in mgap.values() if g is not None)),
+               "\\addlinespace",
+               panel(f"All cases: {len(keys)} cases, {3 * len(keys)} runs per variant"),
+               row("Solved runs", [(str(allc[v]["solved"]), allc[v]["solved"]) for v in VARS],
+                   max(allc[v]["solved"] for v in VARS)),
+               row("Time-limit runs", [(str(allc[v]["TL"]), allc[v]["TL"]) for v in VARS]),
+               row("Memory-limit runs", [(str(allc[v]["ML"]), allc[v]["ML"]) for v in VARS]),
+               row("Unexpected failures", [(str(allc[v]["F"]), allc[v]["F"]) for v in VARS])]
 
     # ---------------------------------------------------------------- per-case table
     rows, prev = [], None
