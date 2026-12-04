@@ -1,0 +1,64 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[fast,test]"
+      - name: frozen snapshot unchanged
+        run: python tools/verify_snapshot.py
+      - name: tests (C++ engine compiled on first use; no Gurobi)
+        run: python -m pytest -q
+      - name: every table regenerated from the raw results
+        run: python tools/check_tables.py
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[fast,test]"
+      - name: engine tests under AddressSanitizer and UndefinedBehaviorSanitizer
+        env:
+          MACROITEMS_CPP_FLAGS: "-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer"
+          ASAN_OPTIONS: detect_leaks=0
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: |
+          export LD_PRELOAD="$(gcc -print-file-name=libasan.so) $(gcc -print-file-name=libubsan.so)"
+          python -m pytest -q -p no:cacheprovider tests/test_fastrc.py tests/test_numerics.py tests/test_running_example.py -k "not concurrent"
+
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: non-editable install builds and runs the engine
+        run: |
+          pip install ".[fast]"
+          cd /tmp && python -c "from macroitems import running_example, solve_capacity; from macroitems.fastrc import fast_reduced_costs; i = running_example(); s = solve_capacity(i, 4.0); print(fast_reduced_costs(i, s, 'tree'))"
+
+  figures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[figures]"
+      - name: figures regenerated from the raw results
+        run: python experiments/make_figures.py --out /tmp/figures

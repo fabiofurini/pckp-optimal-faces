@@ -1,0 +1,28 @@
+{
+  "source_repository": "https://github.com/fabiofurini/macroitems",
+  "source_commit": "c300e7a3b99aaa83ff23d82e0a7a073d018eb1d8",
+  "source_version": "0.3.0",
+  "note": "Verbatim copies of the files below, exported by tools/export_snapshot.py of the source repository. Do not edit them here: changes are made in the source repository and exported.",
+  "files": {
+    "macroitems/__init__.py": "560a9f0012d47a21f5146eddeb388eec20cee906ce73b8e4f834db58f6b94852",
+    "macroitems/_maxflow.py": "e2a5ae3088bc82f4c93c9bccb8fd257882e7bb14923013eb58b33caae2fd4afc",
+    "macroitems/classes.py": "916a0ebf4a84dbb88cc5aedaf0011b133f5ee22a632ea7ab550693fe1dcbb9f0",
+    "macroitems/closure.py": "5c41dc8b4649da0b555ccd4c10ff37c0e86d8fda77d04c6d371f2f44cdd1ac82",
+    "macroitems/dual.py": "fcc65978f93b55e1824c86e496c8b119e5960210b2ae3af4ac8a10a7e768b1ca",
+    "macroitems/faces.py": "92dd9b67e6714fa98d950da82d6d5b6209d3ce1dbbb0d224c4254eec66ec4e27",
+    "macroitems/fastrc.py": "d32ccf64e5f482c7e32179a3fd657f01cd367ae986be70a0e1db0a2c0da09bae",
+    "macroitems/forests.py": "f1a596220cc6724e8d32696c02d6d26fb400fffbb5dfa73b4a51ad14a7dfbb8f",
+    "macroitems/formats.py": "d32d4c6407d0906819557f0272028f7633c73e2209f07233526743aeb1d2d945",
+    "macroitems/instance.py": "377c47197c6c070f364da19a7146255e9a2c7bec2ba3fedecbbe8d89f8d8020d",
+    "macroitems/path.py": "b3982ef797fee9e64e75f0f7fa5df539c490a2b0ded0102c68b164b1f90f3a25",
+    "macroitems/stats.py": "a068500957f451cb4fd47cae3c12fbb1af5114740b0f9c0fc3eddbdb1e0354ed",
+    "macroitems/cpp/rc_engine.cpp": "57a7860a1847086a9f160f951c8399280b5a7e5f349911f2316e58f9bf11c573",
+    "tests/conftest.py": "03ae06449c6d574a595da16a103e0453869fe148b01a54342a3241f0ad848595",
+    "tests/bruteforce.py": "1bff24c97c86b368f85373e847730ae0ae5b2262b81a6550a7583ad7d0d5fb70",
+    "tests/test_optimal_faces.py": "7d184fae5cdcbfa3e1a75a1107666177da88f76e89006cf924af92f62a2df259",
+    "tests/test_running_example.py": "a94925013055ee77b65da570ba93088635e3f6f5d1bdd23026b9c011962374fb",
+    "tests/test_fastrc.py": "8fd0c1dcaec46f8719c1c06a5c5a712f4b010b575e1d6dc0da1ae3888cdedd23",
+    "tests/test_numerics.py": "76de0447bcdb8e60429b423c4ad1bebc25aadfe3da30130e7ded4fb5826934c0",
+    "LICENSE": "6271fe7b1570cdfe8e1edabafd9e47cfd7096ec01ed906bfc5ba728fccd870d3"
+  }
+}

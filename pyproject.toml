@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pckp-optimal-faces"
-version = "1.0.0"
+version = "1.1.0"
 description = "Code and data of the paper 'Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation'"
 readme = "README.md"
 license = "MIT"
@@ -21,11 +21,17 @@ dependencies = ["numpy>=1.24", "scipy>=1.11"]
 # exact int64 maximum flow (the default backend when present)
 fast = ["ortools>=9.8"]
 test = ["pytest>=7.4"]
+# figures of experiments/results/figures
+figures = ["matplotlib>=3.7"]
 # Gurobi (gurobipy) is needed only by the experiments that solve the integer
 # problem; install it yourself under your own licence.
 
 [tool.setuptools.packages.find]
 include = ["macroitems*"]
+
+# the C++ engine is compiled on first use, also from a non-editable install
+[tool.setuptools.package-data]
+macroitems = ["cpp/*.cpp"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

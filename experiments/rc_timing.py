@@ -2,7 +2,7 @@
 
 For each instance, at its own capacity, the strongest reduced costs ``s*_i`` on
 ``Z`` and ``mu*_i`` on ``F`` are computed by the C++ engines of
-``cpp/rc_engine.cpp``:
+``macroitems/cpp/rc_engine.cpp``:
 
 * ``cold``: one maximum flow from scratch per item (Dinic), i.e. one
   maximum-closure problem per item, the baseline;

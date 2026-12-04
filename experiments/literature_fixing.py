@@ -24,8 +24,7 @@ records:
 The instances are third-party data and are not in the repository.  Download them
 once with::
 
-    gh release download -R fabiofurini/macroitems --pattern instances.zip
-    unzip instances.zip -d instances_raw
+    ./get_instances.sh          # release of this repository, checked by SHA-256
 
 Usage::
 
