@@ -361,3 +361,7 @@ table.data th.sort:after{content:' ↕';color:#bdb9ad}
 @media(max-width:760px){.play{grid-template-columns:1fr}.play .side{border-radius:7px 7px 0 0;border-right:0;border-bottom:1px solid var(--line)}}
 .strip-inner strong span{font-size:inherit;color:inherit;max-width:none;line-height:inherit}
 .item .xv{paint-order:stroke;stroke:#fffefa;stroke-width:5px;stroke-linejoin:round}
+#rot-box{display:flex;gap:6px}
+#rot-box[hidden],#slice-box[hidden],#colour-box[hidden]{display:none!important}
+.explorer .kv{margin-top:16px}
+table.data td:first-child{white-space:nowrap}

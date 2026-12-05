@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper and code — Macroitems</title>
-<meta name="description" content="Paper and code: macroitems and optimal faces of the precedence-constrained knapsack problem.">
+<meta name="description" content="The paper, its authors, the replication package (release v1.2.3), the data and their licences.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -27,14 +27,63 @@
 <section class="wrap page-head">
   <a class="back" href="index.html">← Home</a>
   <p class="eyebrow">Paper and code</p>
-  <h1>The people and the <em>code.</em></h1>
-  <p class="lead">Paper, replication package, data and licences.</p>
+  <h1>The paper, the code, <em>the data.</em></h1>
+  <p class="lead">Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by Valerio Dose, Fabio Furini and Marco Locatelli.</p>
 </section>
-<section class="wrap section"><p class="note">This page is being written.</p></section>
+<section class="wrap section">
+  <div class="project">
+    <div>
+      <p class="eyebrow">Paper</p>
+      <h2><span data-link="paper">Under preparation</span>.</h2>
+      <p class="intro">The paper describes the optimal faces of the linear relaxation of the precedence-constrained knapsack problem through macroitems, gives the strongest reduced costs over the whole dual face and the branching rules that decrease the bound, computes everything in linear time on precedence forests, and tests the fixing on open-pit mines. Its link will appear here.</p>
+      <p class="eyebrow" style="margin-top:46px">Code and data</p>
+      <h2>The replication package.</h2>
+      <p class="intro">Every experiment of the paper, its raw results, and the scripts that produce each table and number, with the frozen copy of the code it ran, released under the MIT licence.</p>
+      <pre class="code">git clone --branch v1.2.3 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces.git
+cd pckp-optimal-faces
+./get_instances.sh      # the benchmark instances, from their sources, checked
+make test               # mathematical and engine tests (no solver needed)
+make check              # every table regenerated from the raw results</pre>
+      <p>Release <a href="https://github.com/fabiofurini/pckp-optimal-faces/releases/tag/v1.2.3" style="text-decoration:underline;color:var(--red)">v1.2.3</a> is the version cited by the paper. Repository: <a href="https://github.com/fabiofurini/pckp-optimal-faces" style="text-decoration:underline;color:var(--red)">github.com/fabiofurini/pckp-optimal-faces</a>.</p>
+    </div>
+    <div class="authors">
+      <p class="eyebrow">Authors</p>
+      <ul>
+        <li><a class="author" href="https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd" target="_blank" rel="noopener">Valerio Dose</a><span class="aff">Department of Computer, Control and Management Engineering, Sapienza University of Rome</span></li>
+        <li><a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">Fabio Furini</a><span class="aff">Department of Computer, Control and Management Engineering, Sapienza University of Rome</span></li>
+        <li><a class="author" href="https://personale.unipr.it/en/ugovdocenti/person/17378" target="_blank" rel="noopener">Marco Locatelli</a><span class="aff">Department of Engineering and Architecture, University of Parma</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap section">
+    <div class="section-head"><div><p class="eyebrow">Data and licences</p><h2>Whose data, <em>which</em> licence.</h2></div>
+      <p>The instances are not ours: we use them as their authors published them, and say where they come from.</p></div>
+    <div class="three" style="padding-top:0">
+      <div><h3>MineLib</h3><p>The open-pit instances of <a href="https://mansci-web.uai.cl/minelib/" style="text-decoration:underline">MineLib</a> (Espinoza, Goycoolea, Moreno and Newman, 2013), distributed under CC BY-SA 3.0. The macroitems and the plans of this site are derived from them and are distributed under the same licence.</p></div>
+      <div><h3>PCKP benchmark</h3><p>The instances of Boland et al. (2012) and Espinoza et al. (2015), from <a href="https://openresearch.newcastle.edu.au/articles/dataset/Precedence_constrained_knapsack_problem_data_instances/29017238" style="text-decoration:underline">their official record</a>. Their licence does not allow redistribution: the replication package downloads them and checks them, and this site shows only our results.</p></div>
+      <div><h3>Code and site</h3><p>The code of the replication package and of this site is released under the MIT licence. The site is static and is generated from the raw results by <code>tools/build_site_data.py</code>; its source is in <code>site/</code> of the repository.</p></div>
+    </div>
+  </div>
+</section>
+<section class="wrap section">
+  <p class="eyebrow">How to cite</p>
+  <h2 style="margin-bottom:10px">The code and data.</h2>
+  <p class="note" style="margin-top:0">Until the paper appears, please cite the replication package:</p>
+  <pre class="cite">@software{dose_furini_locatelli_pckp_2026,
+  author  = {Dose, Valerio and Furini, Fabio and Locatelli, Marco},
+  title   = {Macroitems and optimal faces in the precedence-constrained knapsack
+             {LP} relaxation: code and data},
+  version = {1.2.3},
+  year    = {2026},
+  url     = {https://github.com/fabiofurini/pckp-optimal-faces}
+}</pre>
+</section>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by V. Dose, <a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">F. Furini</a> and M. Locatelli.</p>
+    <p>Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by <a class="author" href="https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd" target="_blank" rel="noopener">V. Dose</a>, <a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">F. Furini</a> and <a class="author" href="https://personale.unipr.it/en/ugovdocenti/person/17378" target="_blank" rel="noopener">M. Locatelli</a>.</p>
     <p><a class="author" href="https://github.com/fabiofurini/pckp-optimal-faces">Code and data</a> · MIT licence</p>
   </div>
 </footer>

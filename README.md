@@ -4,6 +4,8 @@
 [![release](https://img.shields.io/github/v/release/fabiofurini/pckp-optimal-faces)](https://github.com/fabiofurini/pckp-optimal-faces/releases)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
+**[Explore the interactive website ↗](https://fabiofurini.github.io/pckp-optimal-faces/)**: the ideas of the paper on an example you can change, ten open-pit mines with their macroitems and best plans, and every result in sortable tables.
+
 Replication package of the paper *Macroitems and optimal faces in the precedence-constrained
 knapsack LP relaxation* by
 **[Valerio Dose](https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd)**
@@ -51,6 +53,7 @@ are exact, or valid lower bounds when they exceed 64 bits.
 | [Experiments and results](docs/experiments.md) | protocols and summary results |
 | [Statements and tests](docs/correspondence.md) | each statement of the paper, the code that implements it and the test that checks it |
 | [C++ engine](docs/engine.md) | the incremental maximum-flow engine, its integer scaling, its measured times |
+| [Website](https://fabiofurini.github.io/pckp-optimal-faces/) | static site in [`site/`](site), published by GitHub Pages; its data are written by `tools/build_site_data.py` from the raw results (nothing is rerun) |
 
 ## Quick start
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Results — Macroitems</title>
-<meta name="description" content="Results: macroitems and optimal faces of the precedence-constrained knapsack problem.">
+<meta name="description" content="All the results of the paper: the fixing campaign on ten open-pit mines, the classical PCKP benchmark and random precedence forests, in sortable tables.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -28,18 +28,55 @@
   <a class="back" href="index.html">← Home</a>
   <p class="eyebrow">Results</p>
   <h1>Instance by <em>instance.</em></h1>
-  <p class="lead">All the results of the paper: the classical benchmark, random forests and the ten mines.</p>
+  <p class="lead">Every number on this page comes from the raw results of the replication package, the same that produce the tables of the paper. Click on a column to sort.</p>
+  <div class="toc"><a href="#campaign">Ten mines</a><a href="#benchmark">The classical benchmark</a><a href="#forests">Random forests</a></div>
 </section>
-<section class="wrap section"><p class="note">This page is being written.</p></section>
+
+<section class="wrap section" id="campaign">
+  <div class="section-head">
+    <div><p class="eyebrow">01 / Ten mines, five capacities</p><h2>Fix first, <em>then</em> solve.</h2></div>
+    <p>Gurobi 13 solves each case alone, or after fixing the variables certified by the canonical or by the strongest reduced costs. The lower bound is either a simple heuristic, available at once, or a strong one, the best plan found, an idealised scenario. Each run has one thread, 30 minutes and 6 GB, and is repeated with three seeds; the fixing time is charged to the run.</p>
+  </div>
+  <h3 style="margin-bottom:14px">The <span data-n="guInstances">8</span> large mines, <span data-n="guCases">40</span> cases</h3>
+  <div class="scroll"><table class="data" id="summary">
+    <thead><tr><th>Configuration</th><th class="num">Variables fixed</th><th class="num">Runs solved</th><th class="num">Geometric mean time</th><th class="num">Speedup</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="note">Shifted geometric mean of the median times over the cases, an unsolved run counting 1800 s. With the strong bound, the time needed to find it is not charged: it shows what a better bound would give. Over all <span data-n="guAllCases">50</span> cases of the ten mines the speedup of the strongest reduced costs with the heuristic bound is ×<span data-n="guAllBestHSpeedup">2.22</span>.</p>
+  <h3 style="margin:46px 0 14px">Case by case, heuristic lower bound</h3>
+  <div class="scroll"><table class="data" id="cases"><thead></thead><tbody></tbody></table></div>
+  <p class="note">Median of three seeds; in bold the fastest. * The two smallest mines are not in the tables of the paper (they are reported in the replication package). The best plan of each case can be downloaded from the <a href="gallery.html">viewer</a>.</p>
+</section>
+
+<section class="alt">
+  <div class="wrap section" id="benchmark">
+    <div class="section-head">
+      <div><p class="eyebrow">02 / The classical benchmark</p><h2>Many more items <em>fixed.</em></h2></div>
+      <p>The <span data-n="litInstances">23</span> instances of Boland et al. (2012) and Espinoza et al. (2015), <span data-n="litTelecom">11</span> from telecommunications and <span data-n="litMining">12</span> from mining. Share of the items left out by the LP (region Z) that are fixed, with the optimal value as lower bound, and with the heuristic one.</p>
+    </div>
+    <div class="scroll"><table class="data" id="bench"><thead></thead><tbody></tbody></table></div>
+    <p class="note">The instances are not ours and their licence does not allow redistribution: they are available from <a href="https://openresearch.newcastle.edu.au/articles/dataset/Precedence_constrained_knapsack_problem_data_instances/29017238">their official record</a>, and the replication package retrieves and checks them. The table shows only our results. Gap: between the LP value and the integer optimum.</p>
+  </div>
+</section>
+
+<section class="wrap section" id="forests">
+  <div class="section-head">
+    <div><p class="eyebrow">03 / Random forests</p><h2>Trees of <em>prerequisites.</em></h2></div>
+    <p>When the prerequisites form a forest, every object of the paper is computed in linear time once the macroitems are known. Thirty random forests of 150 items per class; share of the items of Z fixed to 0 and of F fixed to 1, with a greedy lower bound.</p>
+  </div>
+  <div class="scroll"><table class="data" id="forests"><thead></thead><tbody></tbody></table></div>
+  <p class="note">In-forest: every item has at most one prerequisite; out-forest: every item is the prerequisite of at most one item; mixed: each arc is oriented at random. Profits uncorrelated, of mixed signs, or with many ties. The instances are produced by the generator of the replication package from recorded seeds.</p>
+</section>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by V. Dose, <a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">F. Furini</a> and M. Locatelli.</p>
+    <p>Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by <a class="author" href="https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd" target="_blank" rel="noopener">V. Dose</a>, <a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">F. Furini</a> and <a class="author" href="https://personale.unipr.it/en/ugovdocenti/person/17378" target="_blank" rel="noopener">M. Locatelli</a>.</p>
     <p><a class="author" href="https://github.com/fabiofurini/pckp-optimal-faces">Code and data</a> · MIT licence</p>
   </div>
 </footer>
 <script src="data/links.js"></script>
 <script src="data/site-data.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/results.js"></script>
 </body>
 </html>
