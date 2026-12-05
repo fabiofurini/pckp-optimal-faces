@@ -118,6 +118,21 @@ class Instance:
                        name=self.name + "[sub]")
         return sub, nodes
 
+    def split(self, mask: np.ndarray) -> tuple["Instance", "Instance"]:
+        """The sub-instances induced by ``mask`` and by its complement, in one pass over
+        the arcs of this instance.  Items and arcs keep their relative order, so each
+        part is exactly what ``induced`` returns for the same item set; arcs between the
+        two parts are dropped."""
+        mask = np.asarray(mask, dtype=bool)
+        parts = []
+        if self.m:
+            a0, a1 = mask[self.arcs[:, 0]], mask[self.arcs[:, 1]]
+        for side, keep in ((mask, (a0 & a1) if self.m else None), (~mask, (~a0 & ~a1) if self.m else None)):
+            relabel = np.cumsum(side) - 1
+            arcs = relabel[self.arcs[keep]] if self.m else np.zeros((0, 2), np.int64)
+            parts.append(Instance(self.p[side], self.w[side], arcs.reshape(-1, 2), name=self.name))
+        return parts[0], parts[1]
+
     # -------------------------------------------------------------------- I/O
     def write(self, path: str) -> None:
         with open(path, "w") as f:

@@ -24,17 +24,16 @@ are exact, or valid lower bounds when they exceed 64 bits.
 - **Fixing power.** Against the integer optimum, they fix 38–95 % of the null
   region on the telecommunication instances. The dual optimum returned by
   HiGHS fixes at most 3.7 %.
-- **Hard open-pit instances.** The comparison uses 24 MineLib cases, run with
-  Gurobi 13 on one thread with a 1800 s limit and 3 seeds.
-  - Fixing with the macroitem heuristic, which needs no search, raises the
-    solved runs from 52 to 58 of 72.
-  - It lowers the shifted geometric mean of the times from 450 s to 185 s.
-  - With the best known value as the lower bound, which is a benchmark and not
-    an autonomous method, the mean falls to 123 s.
-  - Fixing does not help on every case:
-    [details](docs/experiments.md#hard-minelib-instances).
-
-<p align="center"><img src="experiments/results/figures/minelib_times.svg" width="720" alt="Gurobi time per MineLib case, with and without fixing"></p>
+- **Fixing before the solver.** On 40 open-pit cases (eight MineLib instances
+  at five capacities; Gurobi 13, one thread, 1800 s end to end, 3 seeds),
+  fixing with the strongest reduced costs and the macroitem heuristic fixes
+  54.0 % of the variables on average; the canonical reduced costs fix 5.1 %.
+  - The solved runs rise from 84 to 95 of 120.
+  - The shifted geometric mean of the times falls from 198.6 s to 83.4 s, a
+    speedup of 2.38. With the canonical reduced costs it is 217.8 s.
+  - Fixing does not pay on the cases that Gurobi solves in a few seconds, nor
+    on every hard one:
+    [details](docs/experiments.md#minelib-fixing-campaign).
 
 ## Documentation
 
@@ -42,7 +41,7 @@ are exact, or valid lower bounds when they exceed 64 bits.
 |---|---|
 | [Architecture](docs/architecture.md) | the algorithmic framework, where each part lives, the provenance of the frozen code |
 | [Reproducing](docs/reproducing.md) | installation, the instances, the commands for every table, figure and experiment |
-| [Experiments and results](docs/experiments.md) | protocols, summary results and the five figures |
+| [Experiments and results](docs/experiments.md) | protocols and summary results |
 | [Statements and tests](docs/correspondence.md) | each statement of the paper, the code that implements it and the test that checks it |
 | [C++ engine](docs/engine.md) | the incremental maximum-flow engine, its integer scaling, its measured times |
 

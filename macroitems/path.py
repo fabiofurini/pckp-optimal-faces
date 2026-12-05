@@ -139,7 +139,8 @@ def canonical_path(inst: Instance, method: str = "bisection", exact: Optional[bo
     maximum closure on the residual graph B \\ A at the ratio of the increment;
     a positive value reveals a new breakpoint closure strictly between A and B,
     a zero value certifies that A and B are consecutive.  O(k) max flows on
-    shrinking graphs; returns exactly the maximal-tie canonical sequence.
+    shrinking graphs, each sub-instance taken from its parent's; returns exactly the
+    maximal-tie canonical sequence.
 
     method="dinkelbach": repeated maximum-ratio closure extraction on the
     residual graph (Sidney / Lawler / Gallo-Grigoriadis-Tarjan p. 49), each by
@@ -160,27 +161,28 @@ def canonical_path(inst: Instance, method: str = "bisection", exact: Optional[bo
     if exact is None:
         exact = is_integer_data(inst)
     if method == "bisection":
-        out_pairs = []  # leaves (A_mask, B_mask, lam) in decreasing-lambda order
-        A0 = np.zeros(n, dtype=bool)
-        B0 = np.ones(n, dtype=bool)
-        stack = [(A0, B0)]
+        # Each node of the bisection tree is the sub-instance induced by a difference
+        # B \\ A of nested optimal closures.  A split passes to the two children the
+        # parts of the parent's own sub-instance (Instance.split), so a node costs
+        # O(n_D + m_D) -- the size of the graph its maximum flow reads anyway -- and not
+        # a scan of all the arcs of the instance.  Summed over the tree: at most
+        # (n + m) per level, whatever its shape.
+        macro = []                                   # leaves, in decreasing-ratio order
+        stack = [(inst, np.arange(n, dtype=np.int64))]
         while stack:
-            A, B = stack.pop()
-            D = np.flatnonzero(B & ~A)
-            pD, wD = float(inst.p[D].sum()), float(inst.w[D].sum())
-            lam = pD / wD
-            sub, nodes = inst.induced(D)
+            sub, nodes = stack.pop()                 # nodes: sorted items of the instance
+            pD, wD = float(sub.p.sum()), float(sub.w.sum())
             v, tol = _values_at_ratio(sub, pD, wD, exact)
             res = ClosureSolver(sub, backend=backend).solve(v, tie="max")
             n_mf += 1
-            if res.value > tol and 0 < res.closure.size < D.size:
-                C = A.copy()
-                C[nodes[res.closure]] = True
-                stack.append((C, B))   # processed after (A, C)
-                stack.append((A, C))
+            if res.value > tol and 0 < res.closure.size < nodes.size:
+                low = np.zeros(nodes.size, dtype=bool)
+                low[res.closure] = True
+                sub_low, sub_up = sub.split(low)
+                stack.append((sub_up, nodes[~low]))  # processed after the lower part
+                stack.append((sub_low, nodes[low]))
             else:
-                out_pairs.append((A, B, lam))
-        macro = [np.flatnonzero(B & ~A) for A, B, _ in out_pairs]
+                macro.append(nodes)
     elif method == "dinkelbach":
         macro = []
         A = np.zeros(n, dtype=bool)
@@ -366,10 +368,62 @@ def _flow_backend(caps: np.ndarray, requested: Optional[str]) -> Optional[str]:
     return "igraph" if "igraph" in available_backends() else None
 
 
-def canonical_dual(inst: Instance, sol: LPSolution, c: float) -> DualCertificate:
-    """The canonical dual optimum of the paper: lambda = lambda_h, region-wise
-    flows (div = b on H, div <= b on F with mu = b - div, div >= b on Z, mu = 0),
-    zero on arcs between regions.  Three max flows.  Verifies feasibility."""
+def canonical_dual(inst: Instance, sol: LPSolution, c: float,
+                   path: Optional[MacroitemPath] = None) -> DualCertificate:
+    """The canonical dual optimum of the paper (Corollary cor:canonical).
+
+    For every canonical macroitem I_r, a nonnegative flow alpha^r on the arcs
+    inside I_r whose divergence (out - in) is p_i - lambda_r w_i at every
+    i in I_r; alpha = sum of the alpha^r (zero on the arcs between different
+    macroitems); lambda = lambda_h; mu_i = w_i (lambda_r - lambda_h) for
+    i in I_r with r < h, and 0 otherwise.  One maximum flow per macroitem.
+    ``path`` is the canonical sequence (computed when omitted).
+
+    The corollary assumes a nondegenerate capacity.  At a degenerate one
+    (no split macroitem) this returns the region-wise optimum of
+    :func:`_regionwise_dual` instead.  Feasibility is verified in both cases."""
+    if sol.degenerate or not sol.H.any():
+        return _regionwise_dual(inst, sol, c)
+    if path is None:
+        path = canonical_path(inst)
+    n, m = inst.n, inst.m
+    lev = path.level_of_item(n)
+    h = int(lev[np.flatnonzero(sol.H)[0]])          # the split macroitem I_h = H
+    lam = float(sol.lam)
+    exact = is_integer_data(inst)
+    alpha = np.zeros(m)
+    ok_all = np.array_equal(sol.H, lev == h)         # H must be one canonical macroitem
+    for r, I in enumerate(path.macroitems, 1):
+        mask = np.zeros(n, dtype=bool)
+        mask[I] = True
+        num, den = float(inst.p[I].sum()), float(inst.w[I].sum())   # lambda_r = num / den
+        if exact:      # den * (p_i - lambda_r w_i) is an integer: an exact network
+            g = gcd(int(abs(num)), int(den)) or 1
+            num, den = num / g, den / g
+            vals = den * inst.p - num * inst.w
+        else:
+            vals, den = inst.p - (num / den) * inst.w, 1.0
+        a_sub, idx, ok = _region_flow(inst, mask, vals, "eq")
+        alpha[idx] = a_sub / den
+        ok_all &= ok
+    lam_r = np.asarray(path.ratios)[np.maximum(lev - 1, 0)]
+    mu = np.where(lev < h, inst.w * (lam_r - lam), 0.0)
+    div = np.zeros(n)
+    if m:
+        np.add.at(div, inst.arcs[:, 0], alpha)
+        np.subtract.at(div, inst.arcs[:, 1], alpha)
+    slack = lam * inst.w + mu + div - inst.p          # must be >= 0
+    viol = float(max(0.0, -slack.min(initial=0.0), (-mu).max(initial=0.0), (-alpha).max(initial=0.0), -lam))
+    value = float(lam * c + mu.sum())
+    feasible = ok_all and viol <= 1e-7 * max(1.0, float(np.abs(inst.p).max()))
+    return DualCertificate(lam, mu, alpha, value, feasible, viol, path.k)
+
+
+def _regionwise_dual(inst: Instance, sol: LPSolution, c: float) -> DualCertificate:
+    """A dual optimum built region by region: lambda = lambda_h, flows with
+    div = b on H, div <= b on F with mu = b - div, div >= b on Z with mu = 0,
+    zero on arcs between regions.  Three max flows.  Not the canonical point of
+    the paper in general; used at degenerate capacities.  Verifies feasibility."""
     n, m = inst.n, inst.m
     lam = sol.lam
     b = inst.p - lam * inst.w

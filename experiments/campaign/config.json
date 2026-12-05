@@ -1,0 +1,19 @@
+{
+  "campaign": "final fixing campaign of the optimal-faces paper",
+  "cases": "cases.tsv (50 MineLib cases: the ten instances of the screening at alpha in {0.05, 0.1, 0.25, 0.5, 0.75}; decided 2026-12-04 before this campaign started, replacing the 19-case selection of cases_selection_v1.tsv, rule experiments/minelib_select.py)",
+  "configurations": {
+    "BASE": "Gurobi on the full model",
+    "RC-H": "fixing by the canonical (ordinary) reduced costs, LB = exact macroitem heuristic",
+    "BEST-H": "fixing by the strongest reduced costs, THRESHOLD lifting, LB = exact macroitem heuristic",
+    "RC-S": "as RC-H with the Strong LB (certified phase-1 incumbent, results/strong_lb.tsv)",
+    "BEST-S": "as BEST-H with the Strong LB"
+  },
+  "phases": {"1": ["BASE", "RC-H", "BEST-H"], "2": ["RC-S", "BEST-S"]},
+  "seeds": [1, 2, 3],
+  "gurobi": {"Threads": 1, "MIPGap": 0.0, "MemLimit_GB": 6.0, "NodefileStart": 0.5, "MIP start": "none", "cutoff": "none"},
+  "time_limit_s": 1800,
+  "time_accounting": "end to end from the end of the instance reading: canonical path, exact certificate, heuristic (H only), reduced costs and lifting (also when nothing is fixed), model construction, Gurobi; Gurobi TimeLimit = budget left. The Strong LB is given; its cost (phase 1) is reported apart.",
+  "identical models": "a configuration whose fixing set is empty is not solved again: its result is reconstructed from the BASE run of the same seed (preprocessing added, incumbent and bound read on the BASE trajectory at the remaining time) and flagged as reconstructed",
+  "parallel": "at most 6 jobs, one thread each (at most 3 at a time on mclaughlin_limit); a job starts only when MemAvailable >= 8 GB; memory and swap logged every 30 s (results/memory.log)",
+  "process_timeout_s": 2700
+}

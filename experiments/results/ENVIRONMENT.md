@@ -16,7 +16,24 @@ software versions and the platform of the run.
 
 Each instance runs in its own memory-capped process, one at a time.
 
-## Hard MineLib instances
+## MineLib screening and fixing campaign
+
+`minelib_screening/`, `minelib_screening_highs/` and `../campaign/results/`.
+
+| | |
+|---|---|
+| CPU | Intel Core i7-12700 (20 logical CPUs) |
+| RAM | 32 GB |
+| OS | Linux 6.8 (Ubuntu 22.04 LTS), g++ 11.4 |
+| software | Python 3.10.12, NumPy 2.2.6, SciPy 1.15.3, OR-Tools 9.15, python-igraph 1.0.0, Gurobi 13.0.3 |
+
+At most six runs at a time, each one Gurobi thread with `MemLimit` 6 GB; at
+most three at a time on `mclaughlin_limit`. A run starts only when at least
+8 GB of memory are available. Available memory and swap were logged every
+30 s (`../campaign/results/memory.log`). Every line of `runs.jsonl` records
+the commit of the code, the software versions and the platform.
+
+## First MineLib campaign (release v1.1.0)
 
 `minelib_fixing.jsonl` and `minelib_screen.jsonl`.
 

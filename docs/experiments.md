@@ -5,7 +5,8 @@
 Contents:
 - [PCKP benchmark](#pckp-benchmark)
 - [Random precedence forests](#random-precedence-forests)
-- [Hard MineLib instances](#hard-minelib-instances)
+- [MineLib fixing campaign](#minelib-fixing-campaign)
+- [First MineLib campaign (release v1.1.0)](#first-minelib-campaign-release-v110)
 
 Each figure below is generated from the raw results by
 [`make_figures.py`](../experiments/make_figures.py). The commands are in
@@ -54,92 +55,114 @@ ones together with the reason. The lower bound of this experiment is the
 greedy value of `forest_fixing.py`, not the macroitem heuristic. These results
 are in the supplementary material of the paper.
 
-## Hard MineLib instances
+## MineLib fixing campaign
 
-**Instances.** The profits are the UPIT block values of MineLib and the
-weights are the block tonnages. The capacity is one of the following:
-- `own`: the capacity of the library;
-- `fX` = ⌊X · w(M_q)⌋, where w(M_q) is the weight of the optimal closure
-  without capacity.
+This is the experiment of Section 6.2 of the paper. Scripts, protocol and raw
+results are in [`experiments/campaign/`](../experiments/campaign/).
 
-**Case selection.** The 26 cases of
-[`minelib_cases.tsv`](../experiments/minelib_cases.tsv) were chosen in
-preliminary runs, kept in
-[`results/minelib_preliminary/`](../experiments/results/minelib_preliminary/):
-1. [`minelib_screen.py`](../experiments/minelib_screen.py), whose output is
-   `minelib_screen.jsonl`;
-2. short Gurobi runs.
+**Instances and cases.** The ten MineLib instances of the screening, each at
+the same five capacities c = ⌊α · w(M_q)⌋ with α ∈ {0.05, 0.10, 0.25, 0.50,
+0.75}, where w(M_q) is the weight of the optimal closure without capacity: 50
+cases ([`cases.tsv`](../experiments/campaign/cases.tsv)). Profits are the UPIT
+block values and weights are the block tonnages. The tables of the paper
+report the eight instances with more than 10 000 blocks (40 cases); the tables
+here report all ten.
 
-The cases kept are those that the plain model does not solve quickly.
+**Configurations.**
 
-**Protocol.** [`minelib_fixing.py`](../experiments/minelib_fixing.py) gives
-Gurobi 13 the model and nothing else: no cutoff and no start solution. Each run
-uses one thread, zero gap, a 1800 s limit, 6 GB of memory and seeds 1, 2 and
-3. There are three variants:
-- `base` (Base): the full model;
-- `fix_heur` (Heuristic LB): fixing with LB = the macroitem heuristic, available before any
-  search;
-- `fix_adv` (Strong LB): fixing with a strong LB that stands for an advanced heuristic. It
-  is the optimum or, where no run proves it, the best value found by the
-  `base` runs. For `mclaughlin_limit f0.05`, where every run fails, it is a
-  value from the preliminary runs. This variant shows what an advanced
-  heuristic could achieve; it is not an autonomous algorithm.
+| | fixing | lower bound |
+|---|---|---|
+| `BASE` | none | |
+| `RC-H` | canonical reduced costs | macroitem heuristic |
+| `BEST-H` | strongest reduced costs (`threshold`) | macroitem heuristic |
+| `RC-S` | canonical reduced costs | Strong LB |
+| `BEST-S` | strongest reduced costs (`threshold`) | Strong LB |
 
-The time of the reduced costs counts in the total time.
+The Strong LB of a case is the best incumbent of its `BASE`, `RC-H` and
+`BEST-H` runs, checked in exact arithmetic
+([`certify_incumbents.py`](../experiments/campaign/certify_incumbents.py),
+[`strong_lb.tsv`](../experiments/campaign/results/strong_lb.tsv)). It stands
+for an advanced primal heuristic and is not an autonomous method: its cost is
+reported apart.
 
-On p4hd the reduced costs are exact. On the other instances the scaled values
-exceed the 64-bit range of the engine, so valid lower bounds are used, which
-can only fix fewer items ([details](engine.md#integer-scaling-macroitemsfastrcpy)).
-The field `rc_mode` of `minelib_fixing.jsonl` records which of the two was
-used.
+**Protocol** ([`config.json`](../experiments/campaign/config.json)). Gurobi
+13 on one thread, zero gap, 6 GB of memory, seeds 1, 2 and 3; no start
+solution and no cutoff, so the lower bound enters only through the fixing.
+The budget of 1800 s is end to end: canonical sequence, its exact certificate,
+heuristic, reduced costs, model construction and Gurobi. Every fixing decision
+is certified in exact arithmetic ([details](engine.md#certified-fixing-macroitemsfixingpy)).
 
-**Outcomes and aggregation rules.** They are stated and implemented in
-[`minelib_stats.py`](../experiments/minelib_stats.py), which generates the
-tables and macros of the paper; the plain-text summary and the figures apply
-the same rules and give the same values.
-- A run is solved, stopped by the time limit (TL), or stopped by the memory
-  limit (ML: Gurobi raises "Out of memory" inside `optimize`; the 12 such
-  errors are in [`minelib_fixing.err`](../experiments/results/minelib_fixing.err),
-  and no run failed for another reason).
-- The time of a run is its total time, reduced costs included; a TL run counts
-  with its recorded time (at least 1800 s). ML runs have no time and none is
-  imputed.
-- The time of a case is the median over the three seeds, unsolved runs ranked
-  after solved ones. With two solved runs this is the slower of the two; with
-  at most one, the median run is unsolved and the table shows TL or ML.
-- Times are aggregated by the shifted geometric mean (shift 10 s) over the 24
-  *comparable* cases, in which every run is solved or TL. The other 2 cases
-  (mclaughlin_limit f0.05 and f0.1) are counted only by outcome.
-- The exit gap is Gurobi's relative gap at exit, defined for TL runs; its
-  statistic is the median over the TL runs, computed separately from the
-  times.
+**Runs.** 50 cases × 5 configurations × 3 seeds = 750 runs. A fixing
+configuration that fixes nothing has the model of `BASE`: its preprocessing is
+measured, Gurobi is not run again, and its outcome is that of the `BASE` run
+of the same seed shifted by the preprocessing time
+(`status: derived` in [`runs.jsonl`](../experiments/campaign/results/runs.jsonl)).
+Of the 750 runs, 552 were executed and 198 reconstructed; no run failed
+([counts per configuration](../experiments/results/tables/campaign_tables.md#runs-executed-and-reconstructed)).
+
+**Aggregation** ([`stats.py`](../experiments/campaign/stats.py)). A run is
+solved or not resolved (time limit or memory limit; the raw results keep the
+two apart). The time of a case is the median over the three seeds, unsolved
+runs last. Times are aggregated by the shifted geometric mean (shift 10 s)
+over all cases; an unsolved run counts 1800 s, which is a penalty and not the
+time it consumed. No case is excluded because of its outcome.
 
 **Results.**
 
-| | solved (24 cases, 72 runs) | TL | shifted geometric mean of times | speed-up | median exit gap of TL runs | solved (all 26 cases, 78 runs) | TL | ML |
-|---|---|---|---|---|---|---|---|---|
-| Base | 52 | 20 | 450 s | 1.00 | 0.0342 % | 52 | 20 | 6 |
-| Heuristic LB | 58 | 14 | 185 s | 2.43 | 0.0118 % | 61 | 14 | 3 |
-| Strong LB | 56 | 16 | 123 s | 3.67 | 0.0110 % | 59 | 16 | 3 |
+The eight instances of the tables of the paper (40 cases, 120 runs per
+configuration):
 
-The case-by-case and run-by-run tables are
-[`minelib_fixing.tex`](../experiments/results/tables/minelib_fixing.tex) and
-[`minelib_fixing_seeds.tex`](../experiments/results/tables/minelib_fixing_seeds.tex)
-(Tables 3 and S2 of the paper).
+| configuration | fixed % | preprocessing (s) | solved runs | SGM (s) | speedup |
+|---|---|---|---|---|---|
+| `BASE` | | | 84 | 198.6 | 1.00 |
+| `RC-H` | 5.1 | 6.2 | 82 | 217.8 | 0.91 |
+| `BEST-H` | 54.0 | 12.0 | 95 | 83.4 | 2.38 |
+| `RC-S` (Strong LB) | 47.6 | 6.3 | 91 | 112.0 | 1.77 |
+| `BEST-S` (Strong LB) | 77.5 | 8.3 | 97 | 57.5 | 3.46 |
 
-![Gurobi time per MineLib case](../experiments/results/figures/minelib_times.svg)
+On all ten instances (50 cases, 150 runs per configuration) the speedups are
+0.92, 2.22, 1.65 and 3.11, in the same order.
 
-![Runs solved, at the time limit, out of memory](../experiments/results/figures/minelib_solved.svg)
+Case by case, run by run and the comparison of the lifting methods:
+[`campaign_tables.md`](../experiments/results/tables/campaign_tables.md).
+The LaTeX tables and the numbers quoted in the paper are the
+`campaign_*.tex` files of [`results/tables/`](../experiments/results/tables/).
 
-The cases where Gurobi fails or fixing does not help are kept in the results:
-- on `mclaughlin_limit f0.05` every variant runs out of memory;
-- on `mclaughlin_limit f0.1` only `base` runs out of memory;
-- on `zuck_large f0.1` the plain model is solved more often than the fixed
-  ones;
-- on the kd cases that no variant solves, fixing only lowers the exit gap
-  slightly.
+Fixing does not pay everywhere. On `sm2` Gurobi needs less than 2 s and the
+preprocessing about 6 s. On `p4hd` at α = 0.25 `BEST-H` fixes 3.6 % of the
+variables and is slower than `BASE` (531 s against 156 s). On `zuck_large` at
+α = 0.10 the outcome depends on the seed: `BASE` solves two seeds of three in
+about 550 s, `BEST-H` solves one in 21 s, and the other runs stop at the time
+limit with a relative gap below 10⁻⁵. These cases are in all the tables and
+aggregates.
 
-![Exit gap of the runs that reach the time limit](../experiments/results/figures/minelib_gaps.svg)
+**Screening.** [`minelib_screening.py`](../experiments/minelib_screening.py)
+computes, without Gurobi, the regions, the exact LP value and heuristic bound,
+and the variables fixed by each method (`rc`, `full`, `selective`,
+`threshold`) on every case
+([`results/minelib_screening/`](../experiments/results/minelib_screening/)).
+With `--highs` it also solves the LP with HiGHS and fixes with the reduced
+costs of the dual optimum it returns
+([`results/minelib_screening_highs/`](../experiments/results/minelib_screening_highs/)).
 
-A run stopped by the memory limit appears in the raw results as a record
-with status `proc_fail:1` and no results.
+## First MineLib campaign (release v1.1.0)
+
+This campaign is superseded by the one above. Its scripts and results are
+kept unchanged: they are the tables of the first version of the manuscript
+(`main.tex`).
+
+It differs in three ways:
+- 26 cases chosen in preliminary runs
+  ([`minelib_cases.tsv`](../experiments/minelib_cases.tsv),
+  [`results/minelib_preliminary/`](../experiments/results/minelib_preliminary/)),
+  with capacities that vary from instance to instance;
+- reduced costs in 64-bit arithmetic, replaced by floating-point lower bounds
+  when the values do not fit (field `rc_mode` of `minelib_fixing.jsonl`);
+- a strong lower bound taken from known values, not from certified solutions.
+
+Scripts: [`minelib_fixing.py`](../experiments/minelib_fixing.py),
+[`minelib_fixing.sh`](../experiments/minelib_fixing.sh). Rules and tables:
+[`minelib_stats.py`](../experiments/minelib_stats.py),
+[`minelib_fixing_table.py`](../experiments/minelib_fixing_table.py). Raw
+results: `minelib_fixing.jsonl`, with the 12 out-of-memory errors in
+`minelib_fixing.err`. `make experiments-v1.1.0` reruns it.

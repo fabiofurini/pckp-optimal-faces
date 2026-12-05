@@ -5,7 +5,7 @@ abstract: >-
   paper "Macroitems and optimal faces in the precedence-constrained knapsack LP
   relaxation" by V. Dose, F. Furini and M. Locatelli: canonical macroitem
   sequence, strongest reduced costs over the dual optimal face (C++ engine),
-  optimal faces, the forest case, and reduced-cost fixing in Gurobi.
+  optimal faces, the forest case, and certified reduced-cost fixing before Gurobi.
 message: "If you use this software, please cite the paper."
 type: software
 authors:
@@ -20,8 +20,8 @@ authors:
     given-names: Marco
     affiliation: "Università di Parma"
 license: MIT
-version: 1.1.0
-date-released: 2026-12-04
+version: 1.2.0
+date-released: 2026-12-05
 keywords:
   - precedence-constrained knapsack problem
   - maximum closure

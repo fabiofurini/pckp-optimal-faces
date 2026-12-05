@@ -1,4 +1,4 @@
-"""Regenerate every LaTeX table and macro file from the raw results into a
+"""Regenerate every table and macro file from the raw results into a
 temporary directory and compare it with experiments/results/tables/ (the
 comment lines naming the generating command are ignored).  No solver is run
 and nothing in the repository is overwritten.  Exit status 1 on a difference.
@@ -30,6 +30,8 @@ with tempfile.TemporaryDirectory() as tmp:
     for j in jobs:
         subprocess.run([py, os.path.join(root, "experiments", j[0]), *j[1:]], check=True,
                        stdout=subprocess.DEVNULL, cwd=os.path.join(root, "experiments"))
+    subprocess.run([py, os.path.join(root, "experiments", "campaign", "tables.py"), "--out", tmp,
+                    "--prefix", "campaign_"], check=True, stdout=subprocess.DEVNULL)
     strip = lambda p: [l for l in open(p) if not l.startswith("% generated")]
     bad = 0
     for f in sorted(os.listdir(tmp)):

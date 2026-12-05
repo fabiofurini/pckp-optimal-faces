@@ -125,17 +125,13 @@ Numerical assumptions:
   formed in `int64`. The single division by W·scale is correctly rounded, so
   each returned reduced cost is the nearest `float64` to the exact rational
   value.
-- `experiments/minelib_common.py:strongest` therefore checks the result: no
-  strongest reduced cost may be negative. Otherwise, or on `OverflowError` or
-  `ValueError`, it computes **valid lower bounds** with `safe_reduced_costs`:
-  1. the region values are multiplied by a power of two
-     α ≈ 2^e / Σ|v| (e = 50, 44, 38) and rounded down;
-  2. the same engine is run;
-  3. a margin n_region/α plus a floating-point allowance is subtracted.
-
-  Lower bounds are enough for fixing. In `results/minelib_fixing.jsonl` the
-  field `rc_mode` records which path was taken: `exact` on p4hd,
-  `float-safe-2^50` on kd, mclaughlin_limit, w23, zuck_large and zuck_medium.
+- When the scaled values do not fit 64 bits (most MineLib instances),
+  `fast_reduced_costs` raises `OverflowError`. Fixing then goes through
+  `macroitems/fixing.py`, which runs the same tree engine in 128-bit
+  arithmetic ([below](#certified-fixing-macroitemsfixingpy)). The first
+  MineLib campaign (release v1.1.0) used floating-point lower bounds instead
+  (`experiments/minelib_common.py:strongest`, field `rc_mode` of
+  `results/minelib_fixing.jsonl`).
 - `fast_tight_sets` uses the same scaling (λ_h in lowest terms; gcd over the
   values of H). If Σ|values| ≥ 2^61 it returns `None`, and the caller falls back
   to the reference method.
@@ -145,6 +141,50 @@ Numerical assumptions:
   either changes. A file lock and an atomic rename make concurrent first uses
   safe. `MACROITEMS_CPP_FLAGS` replaces `-O3 -march=native` (the CI uses it for
   the AddressSanitizer/UndefinedBehaviorSanitizer build).
+
+## Certified fixing (`macroitems/fixing.py`)
+
+`fix_variables(inst, path, c, lb, method)` returns the variables that can be
+fixed at capacity c given a lower bound LB on the integer optimum: an item of
+Z is fixed to 0, and an item of F to 1, when its reduced cost exceeds
+Δ = z(c) − LB. Nothing is decided in floating point.
+
+**Exact data.** Each `float` of the instance is read as the decimal number it
+represents. λ_h, the values b_i = p_i − λ_h w_i, z(c), LB and Δ are exact
+rationals (`fractions.Fraction`).
+
+**Certificate of the canonical sequence.** `canonical_path` works in floating
+point. `exact_canonical_path` verifies its result macroitem by macroitem with
+one 128-bit maximum flow each, and repairs by exact bisection the macroitems
+where a tolerance merged two breakpoints. The verified sequence gives a dual
+feasible point (`cor:canonical`), so z(c) is exact.
+
+**Methods.**
+
+| method | what it computes |
+|---|---|
+| `rc` | the reduced costs of the canonical dual optimum, w_i \|λ_r − λ_h\| for i ∈ I_r |
+| `full` | all the strongest reduced costs, by the tree engine |
+| `selective` | the strongest reduced costs only of the items that `rc` does not fix and that no fixed item forces |
+| `threshold` | as `selective`, and the flow pushed for an item stops as soon as it certifies that its strongest reduced cost exceeds Δ |
+
+Fixing is closed under precedence: if k requires i, then s\*_k ≥ s\*_i, so
+fixing x_i = 0 fixes x_k = 0, and symmetrically on F. `full`, `selective` and
+`threshold` certify the same set of fixed variables, the items whose strongest
+reduced cost exceeds Δ. `threshold` does so without computing these reduced
+costs in full.
+
+**128-bit engine.** `rc_tree128` in `rc_engine.cpp` is the tree engine
+instantiated on `__int128`. On each region the values are scaled to coprime
+integers; if their absolute sum reaches 2^120 they are divided by a power of
+two and rounded down, which keeps the region feasible and turns the result
+into a certified lower bound. On all the cases of the MineLib campaign no
+rounding was needed and every value is exact.
+
+Tests (`tests/test_fixing.py`): the fixing sets of the four methods against
+enumeration; the 128-bit engine against the 64-bit one; forced rounding gives
+valid (possibly smaller) fixing sets; the certificate accepts canonical
+sequences and repairs merged ones.
 
 ## Measured times
 

@@ -17,13 +17,19 @@
 //   1  "warm":     base flow once; for every i, Dinic from i to t in the residual network,
 //                  touching only the part reachable from i, then undo only the touched arcs;
 //                  the search stops early at the upper bound -val(cl(i));
-//   2  "goldberg": for every i, the Goldberg preflow code (third_party/flow_s.c), from scratch.
+//   2  "goldberg": for every i, the Goldberg preflow code (third_party/flow_s.c), from scratch;
+//   3  "sap":      warm start with exact distance labels (shortest augmenting paths, gap rule),
+//                  requirers before prerequisites, undone after every item;
+//   4  "tree":     the tree engine below (tree_engine, mode 0), which keeps the flow of the
+//                  parent while its subtree is processed.  rc_tree128 runs the same engine in
+//                  128-bit arithmetic, with the selective and threshold modes used for fixing.
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
 #include <vector>
 
 using i64 = long long;
+using i128 = __int128;
 
 #ifdef WITH_GOLDBERG
 extern "C" void goldberg(int, int, int, int, int*, int*, double*, double*, double*, int*, short*);
@@ -33,11 +39,12 @@ namespace {
 
 // Residual network in CSR form: the arcs leaving u are first[u] .. first[u+1]-1, and
 // rev[a] is the reverse arc of a.
-struct Csr {
+template <class T>
+struct CsrT {
     int N = 0;
     std::vector<int> first, to, rev;
-    std::vector<i64> cap;
-    void build(int N_, const std::vector<int>& U, const std::vector<int>& V, const std::vector<i64>& C,
+    std::vector<T> cap;
+    void build(int N_, const std::vector<int>& U, const std::vector<int>& V, const std::vector<T>& C,
                std::vector<int>& idOf) {
         N = N_;
         const int M = (int)U.size();
@@ -57,15 +64,17 @@ struct Csr {
 
 // Dinic with time-stamped arrays (a call costs only the region it explores), an
 // iterative blocking-flow search, a flow limit, and an undo log of touched arcs.
-struct Dinic {
+template <class T>
+struct DinicT {
+    using Csr = CsrT<T>;
     Csr& g;
     std::vector<int> level, stamp, it, queue, path;
     std::vector<int> touched, savedStamp;
-    std::vector<i64> saved;
+    std::vector<T> saved;
     int curStamp = 0, saveEpoch = 0;
     bool logging = false;
     long long nPhases = 0, nVisited = 0;
-    explicit Dinic(Csr& g_) : g(g_), level(g_.N), stamp(g_.N, -1), it(g_.N), queue(g_.N), path(g_.N + 1),
+    explicit DinicT(Csr& g_) : g(g_), level(g_.N), stamp(g_.N, -1), it(g_.N), queue(g_.N), path(g_.N + 1),
                               savedStamp(g_.cap.size(), -1) {}
 
     inline void touch(int a) {
@@ -94,12 +103,12 @@ struct Dinic {
         return reached;
     }
     // blocking flow, iterative; returns the flow pushed (at most limit)
-    i64 blocking(int s, int t, int blocked, i64 limit) {
-        i64 total = 0;
+    T blocking(int s, int t, int blocked, T limit) {
+        T total = 0;
         int depth = 0, u = s;
         while (true) {
             if (u == t) {
-                i64 f = limit - total;
+                T f = limit - total;
                 for (int k = 0; k < depth; ++k) f = std::min(f, g.cap[path[k]]);
                 int cut = depth;
                 for (int k = 0; k < depth; ++k) {
@@ -129,8 +138,8 @@ struct Dinic {
             ++it[u];
         }
     }
-    i64 maxflow(int s, int t, int blocked, i64 limit) {
-        i64 total = 0;
+    T maxflow(int s, int t, int blocked, T limit) {
+        T total = 0;
         while (total < limit && bfs(s, t, blocked)) total += blocking(s, t, blocked, limit - total);
         return total;
     }
@@ -145,15 +154,17 @@ struct Dinic {
 // Shortest augmenting path with exact distance labels computed once on the residual
 // network of the base flow (Ahuja-Orlin), the gap rule, and an undo log for capacities,
 // labels and label counts.  Every item restarts from the same base labels.
-struct Sap {
+template <class T>
+struct SapT {
+    using Csr = CsrT<T>;
     Csr& g;
     int N, s, t;
     std::vector<int> d, cnt, cur, curStamp, path;
     std::vector<int> touched, savedStamp, lblNode, lblOld;
-    std::vector<i64> saved;
+    std::vector<T> saved;
     int epoch = 0;
     long long relabels = 0, augments = 0;
-    Sap(Csr& g_, int s_, int t_) : g(g_), N(g_.N), s(s_), t(t_), d(g_.N, g_.N), cnt(g_.N + 1, 0), cur(g_.N),
+    SapT(Csr& g_, int s_, int t_) : g(g_), N(g_.N), s(s_), t(t_), d(g_.N, g_.N), cnt(g_.N + 1, 0), cur(g_.N),
         curStamp(g_.N, -1), path(g_.N + 1), savedStamp(g_.cap.size(), -1) {}
     void exact_labels() {
         std::fill(d.begin(), d.end(), N);
@@ -173,14 +184,14 @@ struct Sap {
         if (savedStamp[a] != epoch) { savedStamp[a] = epoch; touched.push_back(a); saved.push_back(g.cap[a]); }
     }
     // push from i to t up to limit; keep = true leaves the changes in place (logged)
-    i64 run(int i, i64 limit, bool keep = false) {
+    T run(int i, T limit, bool keep = false) {
         ++epoch;
         if (!keep) { touched.clear(); saved.clear(); lblNode.clear(); lblOld.clear(); }
-        i64 total = 0;
+        T total = 0;
         int depth = 0, u = i;
-        while (d[i] < N) {
+        while (d[i] < N && total < limit) {
             if (u == t) {
-                i64 f = limit - total;
+                T f = limit - total;
                 for (int k = 0; k < depth; ++k) f = std::min(f, g.cap[path[k]]);
                 int cut = depth;
                 for (int k = 0; k < depth; ++k) {
@@ -228,6 +239,151 @@ struct Sap {
         lblNode.resize(lblMark); lblOld.resize(lblMark);
     }
 };
+
+// ---------------------------------------------------------------------------------
+// The incremental engine along a prerequisite tree, for every item of one region, in
+// three modes that share all the code:
+//   mode 0 (full):      out[i] = the strongest reduced cost of every item, exactly;
+//   mode 1 (selective): items marked in `status` on entry are already certified (fixed by
+//                       ordinary reduced costs); they, and every item that requires them,
+//                       are skipped; out[i] is exact for every item that is computed;
+//   mode 2 (threshold): as mode 1, and the flow pushed for an item stops as soon as it
+//                       reaches the threshold `thr`: then out[i] >= thr is certified but
+//                       not exact.
+// In modes 1 and 2 an item whose value reaches `thr` is certified, and so is every item
+// that requires it (directly or not): if k requires i, every closed set containing k
+// contains i, hence out[k] >= out[i] >= thr.  Its subtree is not visited, and the changes
+// made for it are undone at once.  Every item that is visited has a parent that was
+// computed exactly (a parent that reached thr would be certified and its subtree
+// skipped), so the incremental invariant of mode 0 holds for the visited items.
+//   mode 3 (verify):    only the base flow: returns 0 iff every closed set has value <= 0
+//                       (the region network of the dual has a feasible flow), -1 otherwise.
+//   mode 4 (closure):   only the base flow: status[i] = 1 iff i is in the minimal closed set
+//                       of maximum value (the residual reach of the source).
+// status on exit: 0 computed, value < thr (not fixed); 1 certified on entry;
+// 2 computed, value >= thr; 3 certified by propagation, never computed.
+// stats: base time, item time, maximum flows run, runs stopped at thr, augmentations,
+// relabels, items certified on entry, items certified by propagation.
+template <class T>
+int tree_engine(int n, int m, const int* tail, const int* head, const T* val, T* out,
+                T thr, int mode, unsigned char* status, double* stats) {
+    using clk = std::chrono::steady_clock;
+    const int s = n, t = n + 1;
+    T sumPos = 0, sumAbs = 0;
+    for (int i = 0; i < n; ++i) { if (val[i] > 0) sumPos += val[i]; sumAbs += val[i] > 0 ? val[i] : -val[i]; }
+    const T INF = sumAbs + 1;                       // exceeds every finite cut
+    std::vector<int> U, V; std::vector<T> C;
+    for (int k = 0; k < m; ++k) { U.push_back(tail[k]); V.push_back(head[k]); C.push_back(INF); }
+    for (int i = 0; i < n; ++i) {
+        if (val[i] > 0) { U.push_back(s); V.push_back(i); C.push_back(val[i]); }
+        else if (val[i] < 0) { U.push_back(i); V.push_back(t); C.push_back(-val[i]); }
+    }
+    CsrT<T> g; std::vector<int> idOf; g.build(n + 2, U, V, C, idOf);
+    DinicT<T> dn(g);
+    auto a = clk::now();
+    const T flow = dn.maxflow(s, t, -1, sumPos);
+    if (mode == 4) {                                // minimal maximum closure: residual reach of s
+        std::vector<char> seen(n + 2, 0); std::vector<int> q{ s }; seen[s] = 1;
+        for (size_t h = 0; h < q.size(); ++h)
+            for (int a = g.first[q[h]], e = g.first[q[h] + 1]; a < e; ++a)
+                if (g.cap[a] > 0 && !seen[g.to[a]]) { seen[g.to[a]] = 1; q.push_back(g.to[a]); }
+        for (int i = 0; i < n; ++i) status[i] = seen[i];
+        if (stats) stats[0] = std::chrono::duration<double>(clk::now() - a).count();
+        return 0;
+    }
+    if (flow != sumPos) return -1;                  // some closed set has value > 0
+    if (mode == 3) {                                // verification only: max closure value <= 0
+        if (stats) stats[0] = std::chrono::duration<double>(clk::now() - a).count();
+        return 0;
+    }
+    SapT<T> sap(g, s, t); sap.exact_labels();
+    const double tBase = std::chrono::duration<double>(clk::now() - a).count();
+    std::vector<std::vector<int>> succ(n), pred(n), kids(n);
+    std::vector<int> parent(n, -1);
+    for (int k = 0; k < m; ++k) { succ[tail[k]].push_back(head[k]); pred[head[k]].push_back(tail[k]); }
+    // prerequisites before requirers; parent of u = its deepest direct prerequisite
+    std::vector<int> order; order.reserve(n);
+    { std::vector<int> outdeg(n, 0);
+      for (int k = 0; k < m; ++k) ++outdeg[tail[k]];
+      for (int i = 0; i < n; ++i) if (outdeg[i] == 0) order.push_back(i);
+      for (size_t h = 0; h < order.size(); ++h) for (int u : pred[order[h]]) if (--outdeg[u] == 0) order.push_back(u);
+      if ((int)order.size() != n) return -3; }
+    std::vector<int> depthOf(n, 0);
+    for (int u : order) {
+        int best = -1;
+        for (int v : succ[u]) if (best < 0 || depthOf[v] > depthOf[best]) best = v;
+        parent[u] = best;
+        if (best >= 0) { depthOf[u] = depthOf[best] + 1; kids[best].push_back(u); }
+    }
+    const bool limited = mode != 0;
+    long long nPre = 0, nProp = 0, nRuns = 0, nEarly = 0;
+    std::vector<int> queue;
+    auto certify = [&](int r) {                     // r and everything that requires r
+        queue.clear(); queue.push_back(r);
+        for (size_t h = 0; h < queue.size(); ++h)
+            for (int u : pred[queue[h]]) if (!status[u]) { status[u] = 3; ++nProp; queue.push_back(u); }
+    };
+    if (limited) {
+        for (int i = 0; i < n; ++i) if (status[i]) { status[i] = 1; ++nPre; }
+        for (int i = 0; i < n; ++i) if (status[i] == 1) certify(i);
+    } else {
+        std::fill(status, status + n, (unsigned char)0);
+    }
+    // closure bound -val(cl(i)) >= out[i], computed only for the items that are visited
+    std::vector<int> mark(n, -1), stk;
+    auto clBound = [&](int i) {
+        T clv = 0; stk.clear(); stk.push_back(i); mark[i] = i;
+        while (!stk.empty()) { int u = stk.back(); stk.pop_back(); clv += val[u];
+            for (int v : succ[u]) if (mark[v] != i) { mark[v] = i; stk.push_back(v); } }
+        return -clv;
+    };
+    for (int i = 0; i < n; ++i) if (status[i]) out[i] = 0;
+    auto b = clk::now();
+    struct Frame { int node; size_t kid, capMark, lblMark; };
+    std::vector<Frame> st;
+    // visit k (parent value base, exact); returns true if k is kept for its subtree
+    auto visit = [&](int k, T base) {
+        size_t cm = sap.touched.size(), lm = sap.lblNode.size();
+        T lim = clBound(k) - base;
+        bool capped = false;
+        if (mode == 2 && thr - base < lim) { lim = thr - base; capped = true; }
+        T x = sap.run(k, lim, true);
+        ++nRuns;
+        out[k] = base + x;
+        if (limited && out[k] >= thr) {
+            nEarly += capped && x == lim;
+            status[k] = 2; certify(k);
+            sap.undo_to(cm, lm);
+            return false;
+        }
+        st.push_back({k, 0, cm, lm});
+        return true;
+    };
+    for (int r = 0; r < n; ++r) if (parent[r] < 0 && !status[r]) {
+        visit(r, 0);
+        while (!st.empty()) {
+            Frame& f = st.back();
+            if (f.kid < kids[f.node].size()) {
+                int k = kids[f.node][f.kid++];
+                if (!status[k]) visit(k, out[f.node]);
+            } else {
+                sap.undo_to(f.capMark, f.lblMark);
+                st.pop_back();
+            }
+        }
+    }
+    if (stats) {
+        stats[0] = tBase; stats[1] = std::chrono::duration<double>(clk::now() - b).count();
+        stats[2] = (double)nRuns; stats[3] = (double)nEarly;
+        stats[4] = (double)sap.augments; stats[5] = (double)sap.relabels;
+        stats[6] = (double)nPre; stats[7] = (double)nProp;
+    }
+    return 0;
+}
+
+using Csr = CsrT<i64>;
+using Dinic = DinicT<i64>;
+using Sap = SapT<i64>;
 
 }  // namespace
 
@@ -283,68 +439,11 @@ extern "C" int rc_region(int n, int m, const int* tail, const int* head, const i
         tItems = std::chrono::duration<double>(clk::now() - b).count();
         gPhases = sap.augments; gVisited = sap.relabels; touchedTotal = tight;
     } else if (engine == 4) {                          // incremental along a prerequisite tree
-        std::vector<int> U, V; std::vector<i64> C;
-        for (int k = 0; k < m; ++k) { U.push_back(tail[k]); V.push_back(head[k]); C.push_back(INF); }
-        for (int i = 0; i < n; ++i) {
-            if (val[i] > 0) { U.push_back(s); V.push_back(i); C.push_back(val[i]); }
-            else if (val[i] < 0) { U.push_back(i); V.push_back(t); C.push_back(-val[i]); }
-        }
-        Csr g; std::vector<int> idOf; g.build(n + 2, U, V, C, idOf);
-        Dinic dn(g);
-        auto a = clk::now();
-        i64 F0 = dn.maxflow(s, t, -1, sumPos);
-        if (F0 != sumPos) return -1;
-        Sap sap(g, s, t); sap.exact_labels();
-        tBase = std::chrono::duration<double>(clk::now() - a).count();
-        // parent of k: one direct prerequisite (k requires parent); forcing k forces the parent,
-        // so out[k] = out[parent] + (extra flow from k with the parent already forced)
-        std::vector<std::vector<int>> succ(n), kids(n);
-        std::vector<int> parent(n, -1), indeg(n, 0);
-        for (int k = 0; k < m; ++k) { succ[tail[k]].push_back(head[k]); ++indeg[head[k]]; }
-        // choose as parent the prerequisite with the largest closure (most work shared)
-        std::vector<int> order; order.reserve(n);           // prerequisites before requirers
-        { std::vector<int> outdeg(n, 0), q; std::vector<std::vector<int>> pr(n);
-          for (int k = 0; k < m; ++k) { ++outdeg[tail[k]]; pr[head[k]].push_back(tail[k]); }
-          for (int i = 0; i < n; ++i) if (outdeg[i] == 0) order.push_back(i);
-          for (size_t h = 0; h < order.size(); ++h) for (int u : pr[order[h]]) if (--outdeg[u] == 0) order.push_back(u);
-          if ((int)order.size() != n) return -3; }
-        std::vector<int> depthOf(n, 0);
-        for (int u : order) {
-            int best = -1;
-            for (int v : succ[u]) if (best < 0 || depthOf[v] > depthOf[best]) best = v;
-            parent[u] = best;
-            if (best >= 0) { depthOf[u] = depthOf[best] + 1; kids[best].push_back(u); }
-        }
-        // closure bound for every node (same as engine 3)
-        std::vector<i64> clBound(n); std::vector<int> mark(n, -1), stk; stk.reserve(n);
-        for (int i = 0; i < n; ++i) {
-            i64 clv = 0; stk.clear(); stk.push_back(i); mark[i] = i;
-            while (!stk.empty()) { int u = stk.back(); stk.pop_back(); clv += val[u];
-                for (int v : succ[u]) if (mark[v] != i) { mark[v] = i; stk.push_back(v); } }
-            clBound[i] = -clv;
-        }
-        auto b = clk::now();
-        struct Frame { int node; size_t kid, capMark, lblMark; };
-        std::vector<Frame> st;
-        for (int r = 0; r < n; ++r) if (parent[r] < 0) {
-            size_t cm = sap.touched.size(), lm = sap.lblNode.size();
-            out[r] = sap.run(r, clBound[r], true);
-            st.push_back({r, 0, cm, lm});
-            while (!st.empty()) {
-                Frame& f = st.back();
-                if (f.kid < kids[f.node].size()) {
-                    int k = kids[f.node][f.kid++];
-                    size_t cm2 = sap.touched.size(), lm2 = sap.lblNode.size();
-                    out[k] = out[f.node] + sap.run(k, clBound[k] - out[f.node], true);
-                    st.push_back({k, 0, cm2, lm2});
-                } else {
-                    sap.undo_to(f.capMark, f.lblMark);
-                    st.pop_back();
-                }
-            }
-        }
-        tItems = std::chrono::duration<double>(clk::now() - b).count();
-        gPhases = sap.augments; gVisited = sap.relabels;
+        std::vector<unsigned char> status(n, 0);
+        double st[8] = {0};
+        int rc = tree_engine<i64>(n, m, tail, head, val, out, 0, 0, status.data(), st);
+        if (rc) return rc;
+        tBase = st[0]; tItems = st[1]; gPhases = (long long)st[4]; gVisited = (long long)st[5];
     } else if (engine == 0 || engine == 1) {
         std::vector<int> U, V; std::vector<i64> C;
         U.reserve(m + 2 * n); V.reserve(m + 2 * n); C.reserve(m + 2 * n);
@@ -424,6 +523,22 @@ extern "C" int rc_region(int n, int m, const int* tail, const int* head, const i
         stats[4] = (double)gPhases; stats[5] = (double)gVisited;
     }
     return 0;
+}
+
+// The tree engine in 128-bit arithmetic, in any mode (see tree_engine).  Values, the
+// threshold and the results are passed as pairs (high signed 64 bits, low 64 bits).
+// The caller guarantees sum |val| < 2^120, which bounds every flow and capacity.
+extern "C" int rc_tree128(int n, int m, const int* tail, const int* head,
+                          const long long* valHi, const unsigned long long* valLo,
+                          long long* outHi, unsigned long long* outLo,
+                          long long thrHi, unsigned long long thrLo, int mode,
+                          unsigned char* status, double* stats) {
+    auto join = [](long long hi, unsigned long long lo) { return (i128)(((unsigned __int128)(i128)hi << 64) | lo); };
+    std::vector<i128> val(n), out(n, 0);
+    for (int i = 0; i < n; ++i) val[i] = join(valHi[i], valLo[i]);
+    int rc = tree_engine<i128>(n, m, tail, head, val.data(), out.data(), join(thrHi, thrLo), mode, status, stats);
+    for (int i = 0; i < n; ++i) { outHi[i] = (long long)(out[i] >> 64); outLo[i] = (unsigned long long)out[i]; }
+    return rc;
 }
 
 // ---------------------------------------------------------------------------------

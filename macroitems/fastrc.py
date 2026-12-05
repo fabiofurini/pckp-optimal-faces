@@ -127,6 +127,13 @@ def _library():
                               np.ctypeslib.ndpointer(np.int32), np.ctypeslib.ndpointer(np.int32),
                               np.ctypeslib.ndpointer(np.int64), np.ctypeslib.ndpointer(np.int64),
                               ctypes.c_int, np.ctypeslib.ndpointer(np.float64)]
+    lib.rc_tree128.restype = ctypes.c_int
+    lib.rc_tree128.argtypes = [ctypes.c_int, ctypes.c_int,
+                               np.ctypeslib.ndpointer(np.int32), np.ctypeslib.ndpointer(np.int32),
+                               np.ctypeslib.ndpointer(np.int64), np.ctypeslib.ndpointer(np.uint64),
+                               np.ctypeslib.ndpointer(np.int64), np.ctypeslib.ndpointer(np.uint64),
+                               ctypes.c_longlong, ctypes.c_ulonglong, ctypes.c_int,
+                               np.ctypeslib.ndpointer(np.uint8), np.ctypeslib.ndpointer(np.float64)]
     lib.tight_sets.restype = ctypes.c_int
     lib.tight_sets.argtypes = [ctypes.c_int, ctypes.c_int,
                                np.ctypeslib.ndpointer(np.int32), np.ctypeslib.ndpointer(np.int32),

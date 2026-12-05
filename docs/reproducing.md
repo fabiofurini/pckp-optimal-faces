@@ -21,14 +21,22 @@ Both editable and normal installs work.
 
 ## Instances
 
-The instances are not ours. They are redistributed unmodified in the
-[release](https://github.com/fabiofurini/pckp-optimal-faces/releases) of this
-repository, and `ATTRIBUTION.txt` in the archive names their authors.
+The instances are not ours and are used unmodified.
 
 - **PCKP benchmark:** Boland et al. (2012) and Espinoza et al. (2015).
-- **MineLib:** Espinoza, Goycoolea, Moreno and Newman (2013).
+- **MineLib:** Espinoza, Goycoolea, Moreno and Newman (2013),
+  <https://mansci-web.uai.cl/minelib/>.
 
-`get_instances.sh` checks the SHA-256 of the archive before it unpacks it.
+`./get_instances.sh` downloads the archive attached to
+[release v1.0.0](https://github.com/fabiofurini/pckp-optimal-faces/releases/tag/v1.0.0)
+of this repository (`ATTRIBUTION.txt` inside it names the authors), checks its
+SHA-256 and unpacks it into `instances_raw/`.
+
+The MineLib files can also be taken from their original source: put the
+`.blocks`, `.prec`, `.upit` and `.cpit` files of the ten instances in
+`instances_raw/minelib/` and run `./get_instances.sh --verify`, which compares
+them with the checksums of the files used in the experiments
+([`tools/minelib_sha256.txt`](../tools/minelib_sha256.txt)).
 
 ## Commands
 
@@ -37,7 +45,7 @@ make test       # the tests
 make check      # the frozen code is unchanged, and every table is reproduced from the raw results
 make tables     # regenerate experiments/results/tables/ (no solver)
 make figures    # regenerate experiments/results/figures/ (matplotlib)
-make experiments   # rerun every experiment (Gurobi licence; about two days)
+make experiments   # rerun the experiments of the paper (Gurobi licence; about a day)
 ```
 
 Regenerating the tables and the figures reads the raw results and never reruns
@@ -54,7 +62,9 @@ files in `experiments/results/`, through these commands. None is typed by hand.
 | PCKP benchmark: time of the strongest reduced costs | `rc_timing.py` | `rc_timing.csv` | ~4 min |
 | PCKP benchmark: Gurobi with and without fixing (text) | `bb_fixing.py`, then `bb_table.py` | `bb_fixing.csv` | ~30 min |
 | random precedence forests (supplementary material) | `forest_fixing.py`, then `forest_fixing_table.py` | `forest_fixing.csv` | ~2 min |
-| hard MineLib instances (table and text) | `minelib_fixing.sh`, then `minelib_fixing_table.py` | `minelib_fixing.jsonl` | ~43 h of runs, ~6 h with 8 in parallel |
+| MineLib: screening of the ten instances (fixing by every method, HiGHS dual) | `minelib_screening.py <instance> [--highs]` | `minelib_screening/`, `minelib_screening_highs/` | minutes per instance; with `--highs` up to 30 min per case |
+| MineLib: fixing campaign (two tables and text; supplement) | `campaign/run_campaign.sh all`, then `campaign/tables.py` | `campaign/results/` | 12 h with 6 runs in parallel |
+| first MineLib campaign (release v1.1.0, superseded; tables of `main.tex`) | `minelib_fixing.sh`, then `minelib_fixing_table.py` | `minelib_fixing.jsonl` | ~43 h of runs, ~6 h with 8 in parallel |
 | figures | `make_figures.py` | all of the above | seconds |
 
 ```bash
@@ -76,19 +86,22 @@ python experiments/forest_fixing_table.py experiments/results/forest_fixing.csv 
        --rows experiments/results/tables/forest_fixing.tex \
        --macros experiments/results/tables/forest_fixing_macros.tex
 
-# hard MineLib instances
-bash experiments/minelib_fixing.sh                 # JOBS=8 parallel runs by default
-python experiments/minelib_fixing_table.py experiments/results/minelib_fixing.jsonl \
-       --summary experiments/results/tables/minelib_fixing_summary.tex \
-       --rows experiments/results/tables/minelib_fixing.tex \
-       --seeds experiments/results/tables/minelib_fixing_seeds.tex \
-       --macros experiments/results/tables/minelib_fixing_macros.tex
-python experiments/minelib_fixing_summary.py experiments/results/minelib_fixing.jsonl   # plain-text summary
+# MineLib fixing campaign: 50 cases x 5 configurations x 3 seeds
+export MINELIB=$PWD/instances_raw/minelib
+PYTHON=python JOBS=6 bash experiments/campaign/run_campaign.sh all   # phase 1, certified Strong LB, phase 2
+python experiments/campaign/tables.py --out experiments/results/tables --prefix campaign_
 ```
 
 For the exact arguments of every table script, see
 [`tools/check_tables.py`](../tools/check_tables.py): it regenerates the tables
 in a temporary directory and compares them with `experiments/results/tables/`.
+
+The campaign driver is resumable: a run already in
+`experiments/campaign/results/runs.jsonl` is skipped. `make experiments`
+starts from an empty results directory. The protocol is in
+[`experiments/campaign/config.json`](../experiments/campaign/config.json) and
+the aggregation rules are in
+[`experiments/campaign/stats.py`](../experiments/campaign/stats.py).
 
 Timings depend on the machine; the machines and software versions are in
 [`ENVIRONMENT.md`](../experiments/results/ENVIRONMENT.md). The values do not
