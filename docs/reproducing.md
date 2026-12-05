@@ -142,8 +142,8 @@ each script checks that all its variants reach the same optimum.
 Releases v1.0.0 and v1.1.0 carried an `instances.zip` asset with the PCKP
 benchmark files. The benchmark is not ours and its official record reserves
 all rights, so that asset has been removed; tags, code and results of those
-releases are unchanged. Their `get_instances.sh` downloaded that asset and no
-longer works: get the instances with the `get_instances.sh` of this release.
+releases are unchanged. Their `get_instances.sh`, and that of v1.2.0, downloaded
+that asset and no longer works: get the instances with the `get_instances.sh` of this release.
 It downloads the PCKP benchmark from its official record and writes, in
 `instances_raw/pckp_benchmark_runs/`, the same `.lp.dat` files the archive
 contained (checked against [`tools/pckp_run_sha256.txt`](../tools/pckp_run_sha256.txt));
