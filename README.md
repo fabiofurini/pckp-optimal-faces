@@ -4,7 +4,14 @@
 [![release](https://img.shields.io/github/v/release/fabiofurini/pckp-optimal-faces)](https://github.com/fabiofurini/pckp-optimal-faces/releases)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-**Valerio Dose, Fabio Furini, Marco Locatelli** · replication package of the paper
+Replication package of the paper *Macroitems and optimal faces in the precedence-constrained
+knapsack LP relaxation* by
+**[Valerio Dose](https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd)**
+(Sapienza University of Rome),
+**[Fabio Furini](https://research.uniroma1.it/researcher/cd5c5d59189a3b16b8f0d51b4565cf33b30c99e8882ce25737b89370)**
+(Sapienza University of Rome) and
+**[Marco Locatelli](https://personale.unipr.it/en/ugovdocenti/person/17378)**
+(University of Parma).
 
 The LP relaxation of the precedence-constrained knapsack problem (PCKP) is
 solved by parametric maximum closure. The *canonical macroitems* give the
