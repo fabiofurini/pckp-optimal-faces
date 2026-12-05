@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macroitems — digging the best pit, exactly</title>
+<meta name="description" content="Which blocks of an open-pit mine should be dug, when each block needs the blocks above it and the plant can process only so much rock? An interactive introduction to the precedence-constrained knapsack problem, its macroitems and optimal faces, with ten real mines and their solutions.">
+<meta property="og:title" content="Macroitems — digging the best pit, exactly">
+<meta property="og:description" content="Interactive introduction to the precedence-constrained knapsack problem: macroitems, optimal faces, ten open-pit mines and their solutions.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" width="30" height="30" alt="">Macroitems<span>Knapsack with precedences</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="explore.html">The idea</a>
+      <a href="gallery.html">Mines</a>
+      <a href="viewer.html">Viewer</a>
+      <a href="results.html">Results</a>
+      <a class="nav-box" href="paper.html">Paper and code<span>→</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap hero">
+  <div>
+    <p class="eyebrow"><span class="tiny-dot"></span>Mining · Knapsack · Linear programming</p>
+    <h1>Digging the <em>best pit.</em></h1>
+    <p class="hero-q">Which blocks of a mine should be dug?</p>
+    <p class="hero-lead">An open-pit mine is planned on a grid of blocks. Each block has a <em>value</em>, the metal it contains minus the cost of extracting it, and a <em>weight</em>, the tonnes of rock the plant must process. A block can be dug only after the blocks above it have been removed. The plant has a limited capacity: which blocks give the largest total value?</p>
+    <p class="hero-lead" style="font-size:15px">This is the <strong>precedence-constrained knapsack problem</strong>: choose items under a capacity, where some items require others. It appears wherever choices come with prerequisites: blocks of a mine, tasks of a project, modules of a curriculum.</p>
+    <div class="callout">
+      <p class="label">The first example</p>
+      <p><strong>Eight items, three macroitems.</strong> In the figure each item shows its value and its weight; an arrow points to a prerequisite. Items of the same colour are taken together by the best fractional solution: they form a <em>macroitem</em>.</p>
+      <p class="src">The running example of the paper (Figure 1). <a href="explore.html">Change it in your browser →</a></p>
+    </div>
+    <div class="hero-actions">
+      <a class="button primary" href="explore.html">See how it works <span>→</span></a>
+      <a class="text-link" href="gallery.html">Explore ten real mines <span>→</span></a>
+    </div>
+  </div>
+  <figure class="hero-art">
+    <div class="art-label"><span>A small instance</span><span>8 items · 9 prerequisites</span></div>
+    <div class="orbit"><svg id="hero-graph" role="img" aria-label="Eight items with profits and weights, joined by arrows to their prerequisites, coloured by macroitem: {3, 6}, then {1, 2, 5}, then {4, 7, 8}"></svg></div>
+    <figcaption><span class="fig-no">FIG. 01</span><span>Inside each item: value | weight. The red macroitem {3, 6} earns 2 per unit of weight, the blue {1, 2, 5} earns 3/2, the green {4, 7, 8} earns 1. Item 2 is worth −1 alone, but it opens the way to item 5.</span><span class="formula">2 &gt; <sup>3</sup>⁄<sub>2</sub> &gt; 1</span></figcaption>
+    <p class="after">With capacity 4, the best fractional plan takes the red macroitem and half of the blue one, for a value of 7. The best plan in whole items is worth 5. The gap between the two is what an exact algorithm must close.</p>
+  </figure>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-inner">
+    <span class="strip-intro">The study</span>
+    <div><strong data-n="litInstances">23</strong><span>instances of the classical benchmark</span></div>
+    <div><strong data-n="mines">10</strong><span>open-pit mines, <span data-n="blocks">530,884</span> blocks in all</span></div>
+    <div><strong data-n="guTotalRuns">750</strong><span>runs of an integer programming solver</span></div>
+    <div><strong>×<span data-n="guBestHSpeedup">2.38</span></strong><span>faster on the eight large mines, after fixing</span></div>
+  </div>
+</div>
+
+<section class="wrap section" id="problem">
+  <div class="section-head">
+    <div><p class="eyebrow">01 / The problem</p><h2>Three numbers and <em>one</em> rule.</h2></div>
+    <p>The problem is the knapsack problem with one extra rule. Without the rule, the classical answer is to rank the items by value per unit of weight; with it, a poor item may be worth taking because of what it gives access to.</p>
+  </div>
+  <div class="problems">
+    <div class="problem">
+      <div class="ph"><div><strong>Value</strong><span>profit p<sub>i</sub></span></div></div>
+      <p>What item i is worth if it is taken: the metal in a block minus the cost of mining it. It can be negative, as for the waste rock above the ore.</p>
+      <p class="rule">maximise Σ p<sub>i</sub> x<sub>i</sub><small>the total value of the items taken</small></p>
+    </div>
+    <div class="problem">
+      <div class="ph"><div><strong>Weight</strong><span>weight w<sub>i</sub>, capacity c</span></div></div>
+      <p>What item i consumes: the tonnes of rock of a block. The items taken together must fit in the capacity c of the plant.</p>
+      <p class="rule">Σ w<sub>i</sub> x<sub>i</sub> ≤ c<small>the knapsack constraint</small></p>
+    </div>
+    <div class="problem">
+      <div class="ph"><div><strong>Precedence</strong><span>arc (i, j)</span></div></div>
+      <p>Item i requires item j: a block cannot be dug before the blocks above it. A set of items that respects every precedence is a <em>closure</em>; in a mine, it is a pit.</p>
+      <p class="rule">x<sub>i</sub> ≤ x<sub>j</sub><small>no item without its prerequisites</small></p>
+    </div>
+  </div>
+  <p class="note">Each x<sub>i</sub> is 1 if item i is taken and 0 if not. Letting x<sub>i</sub> take any value between 0 and 1 gives the <em>linear programming relaxation</em>: an easier problem whose value bounds the best plan from above, and the starting point of every exact algorithm.</p>
+</section>
+
+<section class="alt">
+  <div class="wrap section" id="idea">
+    <div class="section-head">
+      <div><p class="eyebrow">02 / The idea</p><h2>Take whole groups, <em>cut</em> only one.</h2></div>
+      <p>The paper describes exactly what the best fractional plans look like, all of them, and uses that description to discard items before an exact search begins.</p>
+    </div>
+    <div class="steps">
+      <div><span class="step-no">STEP 01</span><h3>Macroitems</h3><p>Without precedences, the best fractional plan takes items in order of value per unit of weight and cuts at most one (Dantzig, 1957). With precedences, the same holds for groups: the <em>macroitems</em>, nested pits of the largest value per unit of weight, found one after the other.</p></div>
+      <div><span class="step-no">STEP 02</span><h3>All the optimal plans</h3><p>The capacity fills the macroitems in order and cuts exactly one, the <em>split</em> macroitem. But there are usually many optimal plans, both for the problem and for its dual, the prices that certify the bound. We describe all of them: their <em>optimal faces</em>, and their dimensions.</p></div>
+      <div><span class="step-no">STEP 03</span><h3>Discard before searching</h3><p>Each optimal dual plan proves that some items cannot be in any good integer plan. Over the whole dual face, the strongest such proofs are small closure problems. They fix many more variables than the single dual solution returned by a solver.</p></div>
+    </div>
+    <div class="panel">
+      <div class="sym">λ</div>
+      <div><h3>Everything on the example is computed exactly in your browser.</h3><p>On the playground, change the capacity or the values of the items: the macroitems, the fractional and integer optimum, the dimensions of the optimal faces and the strongest reduced costs are recomputed in rational arithmetic, by the formulas of the paper. <a href="explore.html" style="text-decoration:underline;color:var(--red)">Open the playground →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="mines">
+  <div class="section-head">
+    <div><p class="eyebrow">03 / Ten real mines</p><h2>Nested pits, <em>block</em> by block.</h2></div>
+    <p>The MineLib library collects block models of real and realistic open-pit mines. In a mine, the macroitems are nested pits, each richer per tonne than the next. Each card shows the terrain after the best pit found at a quarter of the capacity of the full positive pit.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="note"><a href="gallery.html">All <span data-n="mines">10</span> mines, with their macroitems and solutions →</a></p>
+</section>
+
+<section class="alt">
+  <div class="wrap section" id="results">
+    <div class="section-head">
+      <div><p class="eyebrow">04 / Results</p><h2>Fewer variables, <em>faster</em> solutions.</h2></div>
+      <p>The strongest reduced costs are computed once, before the solver starts, and certified in exact arithmetic: no good plan is lost.</p>
+    </div>
+    <div class="three" style="padding-top:0">
+      <div><h3>Benchmark</h3><p>On the <span data-n="litInstances">23</span> instances of the classical benchmark, the dual solution of an LP solver fixes at most <span data-n="litZsolverMax">3.7</span>% of the items left out by the LP; with the optimal value as lower bound, the strongest reduced costs fix a median of <span data-n="litZbestMedian">38</span>%, up to <span data-n="litTelZbestMax">95</span>%.</p></div>
+      <div><h3>Mines</h3><p>On <span data-n="guInstances">8</span> large mines at five capacities (<span data-n="guCases">40</span> cases), fixing with a simple heuristic bound removes <span data-n="guBestHFixed">54.0</span>% of the variables on average, against <span data-n="guRcHFixed">5.1</span>% with the usual reduced costs.</p></div>
+      <div><h3>Solver</h3><p>Gurobi then solves <span data-n="guBestHSolved">95</span> of <span data-n="guRuns">120</span> runs instead of <span data-n="guBaseSolved">84</span>, and the geometric mean of the solution times drops by a factor of <span data-n="guBestHSpeedup">2.38</span>.</p></div>
+    </div>
+    <p class="note"><a href="results.html">All the results, instance by instance →</a></p>
+  </div>
+</section>
+
+<section class="wrap section" id="paper">
+  <div class="project">
+    <div>
+      <p class="eyebrow">05 / Paper and code</p>
+      <h2>Macroitems and <em>optimal faces</em></h2>
+      <p class="intro">Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation.</p>
+      <p><strong>Paper:</strong> <span data-link="paper">submitted</span>.<br><strong>Code and data:</strong> <a href="https://github.com/fabiofurini/pckp-optimal-faces" style="text-decoration:underline;color:var(--red)">the replication package</a>, with every experiment and its raw results.</p>
+      <div class="hero-actions"><a class="button primary" href="paper.html">Paper, code and data <span>→</span></a></div>
+    </div>
+    <div class="authors">
+      <p class="eyebrow">Authors</p>
+      <ul><li>Valerio Dose</li><li><a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">Fabio Furini</a></li><li>Marco Locatelli</li></ul>
+      <p class="small muted">Sapienza University of Rome · University of Parma</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by V. Dose, <a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">F. Furini</a> and M. Locatelli. Mine data: MineLib (Espinoza, Goycoolea, Moreno, Newman, 2013), CC BY-SA 3.0.</p>
+    <p><a class="author" href="https://github.com/fabiofurini/pckp-optimal-faces">Code and data</a> · MIT licence</p>
+  </div>
+</footer>
+<script src="data/links.js"></script>
+<script src="data/site-data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pckp.js"></script>
+<script src="assets/example.js"></script>
+<script src="assets/gallery.js"></script>
+</body>
+</html>

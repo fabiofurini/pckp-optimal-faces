@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The idea — Macroitems</title>
+<meta name="description" content="Macroitems, the split macroitem, optimal faces and the strongest reduced costs, explained step by step on an eight-item example that you can change in your browser.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" width="30" height="30" alt="">Macroitems<span>Knapsack with precedences</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="explore.html" aria-current="page">The idea</a>
+      <a href="gallery.html">Mines</a>
+      <a href="viewer.html">Viewer</a>
+      <a href="results.html">Results</a>
+      <a class="nav-box" href="paper.html">Paper and code<span>→</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <a class="back" href="index.html">← Home</a>
+  <p class="eyebrow">The idea, step by step</p>
+  <h1>Groups, a cut, and <em>proofs.</em></h1>
+  <p class="lead">Four steps take us from the classical greedy rule for the knapsack problem to the results of the paper. All of them can be followed on the eight-item example below, which you can change: every number is recomputed exactly in your browser.</p>
+</section>
+
+<section class="wrap" style="padding-bottom:30px">
+  <div class="steptitle"><span class="step-no">STEP 01</span><h2>The greedy rule, and why it breaks.</h2></div>
+  <p class="lede">Without prerequisites, the best fractional choice is easy: rank the items by <em>value per unit of weight</em>, their ratio, and take them in that order until the capacity is full. Only the last item may be cut. This rule, due to Dantzig (1957), is the root of every exact algorithm for the knapsack problem.</p>
+  <p class="lede">With prerequisites, ranking single items fails. In the example, item 2 has value −1: alone it is not worth taking. But it is a prerequisite of item 5, worth 6. Taken together with item 1, the three items {1, 2, 5} are worth 6 for a weight of 4: a ratio of 3/2.</p>
+
+  <div class="steptitle"><span class="step-no">STEP 02</span><h2>Macroitems: the greedy rule for groups.</h2></div>
+  <p class="lede">So rank <em>groups</em>. Among all the sets of items that respect the prerequisites, the closures, take the one with the largest ratio (the largest such set, if there are ties). Then, keeping it, find the next group of largest ratio among what can be added, and so on. The groups found are the <strong>macroitems</strong> <span class="math">I</span><sub>1</sub>, <span class="math">I</span><sub>2</sub>, …, with decreasing ratios. Each prefix <span class="math">I</span><sub>1</sub> ∪ … ∪ <span class="math">I</span><sub>r</sub> is itself a closure: in a mine, a pit, and the pits are nested.</p>
+
+  <div class="steptitle"><span class="step-no">STEP 03</span><h2>Fill the capacity, cut one group.</h2></div>
+  <p class="lede">The best fractional solution now behaves exactly as Dantzig's: it takes the macroitems in order and cuts one of them, the <strong>split macroitem</strong> <span class="math">I</span><sub>h</sub>, taking the same fraction θ of each of its items. The ratio of the split macroitem is the price of one more unit of capacity. Plotted against the capacity, the best fractional value is a concave broken line with one corner per macroitem; the best integer value, a staircase, lies below it.</p>
+
+  <div class="steptitle"><span class="step-no">STEP 04</span><h2>All the optimal solutions, and the best proofs.</h2></div>
+  <p class="lede">The fractional problem usually has many optimal solutions, and so has its dual, which assigns prices to the capacity and to the prerequisites and proves the bound. The paper describes all of them, the <strong>optimal faces</strong>, and computes their dimensions. Every dual optimum gives a <em>reduced cost</em> to each item: if the reduced cost exceeds the distance between the bound and a known plan, the item can be fixed, removed from the search, without losing any plan at least as good. Over the whole dual face, the largest reduced costs are given by small closure problems: the <strong>strongest reduced costs</strong> <span class="math">s</span>* and <span class="math">μ</span>*. The table shows how many more items they fix than the canonical dual solution.</p>
+</section>
+
+<section class="wrap" id="play-section" style="padding-bottom:90px">
+  <div class="play" id="play">
+    <div class="side">
+      <label class="field" for="cap">Capacity <span class="big" id="cap-v">4</span></label>
+      <input class="range" id="cap" type="range" min="0" max="10" step="0.25" value="4">
+      <label class="field" for="lb" style="margin-top:18px">Known plan, value <span class="big" id="lb-v" style="font-size:20px">5</span></label>
+      <input class="range" id="lb" type="range" min="0" max="7" step="0.25" value="5">
+      <p class="pinfo">The value of a plan known in advance (a lower bound). By default, the best integer plan.</p>
+      <div class="counters">
+        <div><b id="z-lp">7</b><span>best fractional value</span></div>
+        <div><b id="z-ip">5</b><span>best integer value</span></div>
+        <div><b id="dimP">0</b><span>dimension of the primal face</span></div>
+        <div><b id="dimD">3</b><span>dimension of the dual face</span></div>
+        <div><b id="fixC">0</b><span>items fixed, canonical dual</span></div>
+        <div><b id="fixB">0</b><span>items fixed, strongest</span></div>
+      </div>
+      <p class="field" style="margin-top:22px">Change the items</p>
+      <div class="edit" id="edit"></div>
+      <button class="button secondary" id="reset" type="button" style="margin-top:12px;width:100%">Back to the example of the paper</button>
+    </div>
+    <div class="visual">
+      <div class="vis-top"><span>The instance: value | weight, filled up to the fraction taken</span><span id="ex-gap-note">gap <b id="z-gap">2</b></span></div>
+      <svg id="ex-graph" role="img" aria-label="The items of the example, filled up to the fraction taken by the best fractional solution"></svg>
+      <div id="ex-macro"></div>
+      <p id="ex-msg" class="pinfo" style="font-size:14px"></p>
+      <svg id="ex-value" role="img" aria-label="Best fractional value (red broken line) and best integer value (dashed staircase) as functions of the capacity"></svg>
+      <p class="pinfo"><span class="legend" style="display:inline-flex"><i class="k"></i> best fractional value</span> &nbsp; <span class="legend" style="display:inline-flex"><i style="border-top:3px dashed #9b978a"></i> best integer value</span> &nbsp; as functions of the capacity</p>
+    </div>
+  </div>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Item</th><th class="num">Value</th><th class="num">Weight</th><th class="num">Ratio</th><th>Macroitem</th><th>Region</th><th class="num">x</th><th class="num">Reduced cost, canonical</th><th class="num">Strongest</th><th>Fixed, canonical</th><th>Fixed, strongest</th></tr></thead>
+    <tbody id="ex-rows"></tbody>
+  </table>
+  </div>
+  <details class="help">
+    <summary>How to read the table</summary>
+    <div>
+      <p><strong>Regions.</strong> F: the macroitems before the split one, taken completely (x = 1). H: the split macroitem, taken in part. Z: the macroitems after it, not taken (x = 0).</p>
+      <p><strong>Reduced costs.</strong> For an item of Z, a reduced cost s says that every plan containing the item is worth at most the fractional value minus s; for an item of F, that every plan without it is worth at most the fractional value minus μ. The canonical dual solution gives w<sub>i</sub> |λ<sub>r</sub> − λ<sub>h</sub>| (the ratio of the item's macroitem against that of the split one). The strongest values over all optimal dual solutions are s*<sub>i</sub> = min { λ<sub>h</sub> w(C) − p(C) : C a closure inside Z containing i } and μ*<sub>i</sub> = min { p(T) − λ<sub>h</sub> w(T) : T inside F containing i, closed upwards }, Proposition 4 of the paper.</p>
+      <p><strong>Fixing.</strong> An item is fixed when its reduced cost is larger than the fractional value minus the value of the known plan: then no plan that differs on it can beat the known one. On the example at capacity 4, with the integer optimum 5 as known plan, the threshold is 2: the canonical costs (at most 1) fix nothing, the strongest ones reach 2 but must exceed it. Lower the capacity, or raise the known plan, and the difference appears.</p>
+      <p><strong>Faces.</strong> The dimension of the primal face is the number of classes of the split macroitem that no optimal closure can separate, minus one; the dimension of the dual face is given by Theorem 6 of the paper. At a capacity equal to the weight of the first macroitems the faces change: the page then shows a dash.</p>
+    </div>
+  </details>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by V. Dose, <a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">F. Furini</a> and M. Locatelli.</p>
+    <p><a class="author" href="https://github.com/fabiofurini/pckp-optimal-faces">Code and data</a> · MIT licence</p>
+  </div>
+</footer>
+<script src="data/links.js"></script>
+<script src="data/site-data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pckp.js"></script>
+<script src="assets/example.js"></script>
+</body>
+</html>
