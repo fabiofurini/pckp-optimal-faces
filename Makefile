@@ -3,13 +3,21 @@
 PYTHON ?= python
 
 MINELIB ?= $(CURDIR)/instances_raw/minelib
-INSTANCES ?= $(CURDIR)/instances_raw/pckp_benchmark
+# PCKP benchmark with the item numbering of our runs, written by ./get_instances.sh
+# (instances_raw/pckp_benchmark has the numbering of the official .lp files).
+INSTANCES ?= $(CURDIR)/instances_raw/pckp_benchmark_runs
 JOBS ?= 6
 RERUN ?= rerun
 MINELIB_NAMES := $(shell cut -f1 experiments/campaign/cases.tsv | grep '^[a-z]' | sort -u)
 
 .PHONY: test snapshot tables figures check experiments experiments-benchmark \
         experiments-screening experiments-campaign experiments-v1.1.0
+
+# Every target runs serially, also under `make -j`: the experiments measure running times
+# and must not share the machine, and the campaign tables read the screening results, so
+# `make experiments` runs benchmark, screening and campaign one after the other, in this
+# order.  The campaign has its own parallelism, JOBS runs at once.
+.NOTPARALLEL:
 
 test:                       ## mathematical and engine tests (no solver needed)
 	$(PYTHON) -m pytest -q

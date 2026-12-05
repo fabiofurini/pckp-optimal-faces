@@ -18,6 +18,8 @@ jobs:
       - run: pip install -e ".[fast,test]"
       - name: frozen snapshot unchanged
         run: python tools/verify_snapshot.py
+      - name: PCKP run-numbering maps are permutations
+        run: python tools/pckp_run_numbering.py --check-maps
       - name: tests (C++ engine compiled on first use; no Gurobi)
         run: python -m pytest -q
       - name: every table regenerated from the raw results

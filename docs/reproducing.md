@@ -5,13 +5,19 @@
 ## Installation
 
 ```bash
-git clone https://github.com/fabiofurini/pckp-optimal-faces && cd pckp-optimal-faces
+git clone --branch v1.2.3 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces
+cd pckp-optimal-faces
 pip install -e ".[fast,test]"     # numpy, scipy, OR-Tools and igraph max flow, pytest
 pip install -e ".[figures]"        # matplotlib, only to regenerate the figures
 pip install gurobipy               # only for the experiments that solve the integer problem
 ./get_instances.sh                 # instances -> instances_raw/, checksummed
 python -m pytest                   # mathematical and engine tests, about a minute; no solver needed
 ```
+
+`--branch v1.2.3` checks out the release cited by the paper; every release is
+listed on the [releases page](https://github.com/fabiofurini/pckp-optimal-faces/releases),
+and `git clone https://github.com/fabiofurini/pckp-optimal-faces` followed by
+`git checkout v1.2.3` gives the same files with the whole history.
 
 The package needs Python 3.10 or later. The C++ engine is compiled with
 `g++ -O3` the first time it is used; the library goes to `~/.cache/macroitems`,
@@ -30,9 +36,11 @@ python3.10 -m venv .venv && .venv/bin/pip install -r requirements-experiments.tx
 
 The code of this repository is under the MIT licence ([`LICENSE`](../LICENSE)).
 The instances are not ours, are not covered by that licence, and keep the
-terms of their authors. `./get_instances.sh` gets them and checks every file
-against [`tools/minelib_sha256.txt`](../tools/minelib_sha256.txt) and
-[`tools/pckp_sha256.txt`](../tools/pckp_sha256.txt).
+terms of their authors. `./get_instances.sh` gets them from their official
+sources and checks every file against
+[`tools/minelib_sha256.txt`](../tools/minelib_sha256.txt),
+[`tools/pckp_sha256.txt`](../tools/pckp_sha256.txt) and
+[`tools/pckp_run_sha256.txt`](../tools/pckp_run_sha256.txt).
 
 - **PCKP benchmark** (23 instances, telecom A–K and mining L–W). Boland,
   Bley, Fricke, Froyland and Sotirov, *Clique-based facets for the precedence
@@ -43,11 +51,27 @@ against [`tools/minelib_sha256.txt`](../tools/minelib_sha256.txt) and
   is marked *all rights reserved*, so the files are not redistributed here:
   the script downloads them from that record and writes the `.lp.dat` files
   read by the experiments from the official `.lp` files
-  ([`tools/pckp_dat_from_lp.py`](../tools/pckp_dat_from_lp.py)). On the ten
-  telecom instances A–J the result is byte for byte the file used in our
-  runs; on the other 13 it is the same instance with the items numbered as in
-  the `.lp` file. LP values, optima and the numbers of fixed variables do not
-  depend on the numbering.
+  ([`tools/pckp_dat_from_lp.py`](../tools/pckp_dat_from_lp.py)), in
+  `instances_raw/pckp_benchmark/`. On the ten telecom instances A–J the result
+  is byte for byte the file read by our runs. On the other 13 (K–W) it is the
+  same instance with the items numbered as in the `.lp` file: we checked that
+  the item bijection between the two files preserves the number of items, the
+  number of arcs, the capacity, every profit and weight (as written) and maps
+  the precedence arcs one to one.
+  [`tools/pckp_run_numbering.py`](../tools/pckp_run_numbering.py), called by
+  the script, applies that bijection (stored in
+  [`tools/pckp_run_numbering/`](../tools/pckp_run_numbering/), item indices
+  only) and writes `instances_raw/pckp_benchmark_runs/`, whose 23 `.lp.dat`
+  files are byte for byte the input of our runs; the `experiments-benchmark`
+  target reads them.
+
+  The numbering does not change the mathematical problem: the LP value, the
+  optimal faces, the strongest reduced costs and the variables they fix, and
+  the integer optimum are the same. It can change what depends on the order of
+  the variables and constraints: the running times of the solvers, and which
+  optimal dual solution a solver returns (so the reduced costs of the dual
+  optimum given by HiGHS, and the variables they fix). To reproduce our runs
+  exactly, use `instances_raw/pckp_benchmark_runs/`.
 - **MineLib** (ten open-pit instances). Espinoza, Goycoolea, Moreno and
   Newman, *MineLib: a library of open pit mining problems*, Ann. Oper. Res.
   206 (2013), <https://mansci-web.uai.cl/minelib/>, licensed by its authors
@@ -71,6 +95,12 @@ make experiments-benchmark    #   PCKP benchmark and random forests (Gurobi)
 make experiments-screening    #   MineLib screening, with and without HiGHS (no Gurobi)
 make experiments-campaign     #   MineLib fixing campaign, 750 runs (Gurobi; JOBS=6 runs at once)
 ```
+
+The targets run one at a time, also under `make -j` (`.NOTPARALLEL`): the
+experiments measure running times and must not share the machine, and the
+campaign tables use the screening results, so `make experiments` runs the
+benchmark, the screening and the campaign in this order. The only parallelism
+is inside the campaign (`JOBS`).
 
 Regenerating the tables and the figures reads the raw results and never runs
 a solver. Every table, figure and number of the computational section comes
@@ -106,3 +136,16 @@ Timings depend on the machine; the machines and software versions are in
 [`ENVIRONMENT.md`](../experiments/results/ENVIRONMENT.md). The values do not
 depend on the machine: LP values, optima and fixed variables are exact, and
 each script checks that all its variants reach the same optimum.
+
+## Older releases
+
+Releases v1.0.0 and v1.1.0 carried an `instances.zip` asset with the PCKP
+benchmark files. The benchmark is not ours and its official record reserves
+all rights, so that asset has been removed; tags, code and results of those
+releases are unchanged. Their `get_instances.sh` downloaded that asset and no
+longer works: get the instances with the `get_instances.sh` of this release.
+It downloads the PCKP benchmark from its official record and writes, in
+`instances_raw/pckp_benchmark_runs/`, the same `.lp.dat` files the archive
+contained (checked against [`tools/pckp_run_sha256.txt`](../tools/pckp_run_sha256.txt));
+the MineLib instances come from the archive attached to release v1.2.1.
+

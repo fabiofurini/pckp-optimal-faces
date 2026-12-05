@@ -55,9 +55,10 @@ are exact, or valid lower bounds when they exceed 64 bits.
 ## Quick start
 
 ```bash
-git clone https://github.com/fabiofurini/pckp-optimal-faces && cd pckp-optimal-faces
+git clone --branch v1.2.3 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces
+cd pckp-optimal-faces  # release v1.2.3, the one cited by the paper
 pip install -e ".[fast,test]"
-./get_instances.sh    # benchmark and MineLib instances, checksummed
+./get_instances.sh    # benchmark and MineLib instances from their sources, checksummed
 make test             # the mathematical and engine tests, no solver needed
 make check            # the frozen code is unchanged and every table is reproduced
 ```

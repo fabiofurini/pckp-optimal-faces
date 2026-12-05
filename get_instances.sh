@@ -8,7 +8,9 @@
 # PCKP benchmark (Boland, Bley, Fricke, Froyland, Sotirov 2012): downloaded from its official
 # record at the University of Newcastle (all rights reserved by the authors, so not
 # redistributed here); the .lp.dat files read by the experiments are written from the official
-# .lp files by tools/pckp_dat_from_lp.py.
+# .lp files by tools/pckp_dat_from_lp.py.  On A-J they are the files read by our runs; on K-W
+# the items are numbered as in the .lp file, and tools/pckp_run_numbering.py also writes
+# instances_raw/pckp_benchmark_runs/ with the numbering of our runs (byte for byte our input).
 # MineLib (Espinoza, Goycoolea, Moreno, Newman 2013; CC BY-SA 3.0): the ten instances, unmodified,
 # from the archive attached to release v1.2.1 of this repository.  They can also be taken from
 # https://mansci-web.uai.cl/minelib/: put the .blocks, .prec, .upit and .cpit files in
@@ -18,8 +20,10 @@ cd "$(dirname "$(readlink -f "$0")")"
 PYTHON=${PYTHON:-python}
 
 verify() {
-  (cd instances_raw && cat ../tools/minelib_sha256.txt ../tools/pckp_sha256.txt | grep -v '^#' | sha256sum -c --quiet -)
-  echo "instances verified: $(cat tools/minelib_sha256.txt tools/pckp_sha256.txt | grep -vc '^#') files"
+  lists="tools/minelib_sha256.txt tools/pckp_sha256.txt"
+  [ -d instances_raw/pckp_benchmark_runs ] && lists="$lists tools/pckp_run_sha256.txt"
+  (cd instances_raw && for l in $lists; do cat "../$l"; done | grep -v '^#' | sha256sum -c --quiet -)
+  echo "instances verified: $(cat $lists | grep -vc '^#') files"
 }
 if [ "${1:-}" = "--verify" ]; then verify; exit 0; fi
 
@@ -42,4 +46,5 @@ mv "$tmp/LPS/results.txt" instances_raw/pckp_benchmark/best_known_original.txt
 rm -rf "$tmp"
 "$PYTHON" tools/pckp_dat_from_lp.py instances_raw/pckp_benchmark/*/*.lp
 cp tools/pckp_manifest.csv instances_raw/pckp_benchmark/MANIFEST.csv
+"$PYTHON" tools/pckp_run_numbering.py
 verify
