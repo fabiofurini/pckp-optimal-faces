@@ -47,14 +47,14 @@ def main():
     from macroitems import canonical_path
     from macroitems.fixing import exact_canonical_path, exact_heuristic
     from minelib_screening import load
-    res = os.path.join(HERE, "results")
+    res = os.environ.get("CAMPAIGN_RESULTS", os.path.join(HERE, "results"))
     runs = [json.loads(x) for x in open(os.path.join(res, "runs.jsonl"))]
     stored = {}
     for line in open(os.path.join(HERE, "stored_bounds.tsv")):
         if not line.startswith("#") and line.strip():
             f = line.rstrip("\n").split("\t")
             stored[(f[0], f[1])] = (f[2], f[3])
-    minelib = os.path.join(ROOT, "..", "pckp-optimal-faces", "instances_raw", "minelib")
+    minelib = os.path.join(ROOT, "instances_raw", "minelib")
     minelib = os.environ.get("MINELIB", minelib)
     print("# instance\tcapacity\tstrong LB (exact)\tstrong LB (float)\tsource\tfound_s\tproven\t"
           "candidates\tcertified\tstored value\tstored kind\tstored value certified")

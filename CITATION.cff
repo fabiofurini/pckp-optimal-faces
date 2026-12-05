@@ -20,7 +20,7 @@ authors:
     given-names: Marco
     affiliation: "Università di Parma"
 license: MIT
-version: 1.2.0
+version: 1.2.1
 date-released: 2026-12-05
 keywords:
   - precedence-constrained knapsack problem

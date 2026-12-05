@@ -6,4 +6,5 @@ __pycache__/
 cpp/build/
 # third-party instances: download them (see README), never commit
 instances_raw
-instances.zip
+downloads/
+rerun/

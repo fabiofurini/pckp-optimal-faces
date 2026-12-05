@@ -30,7 +30,9 @@ The algorithms are developed in a separate, private development repository. The 
 repository at the commit recorded there: the `macroitems` package, its C++
 engine, the mathematical tests, and the MineLib screening and fixing campaign
 (scripts and raw results), which were run in that repository. The manifest
-records the SHA-256 of every file.
+records the SHA-256 of every file, so that `make snapshot` checks the copy
+without access to the development repository, which is not needed for any
+use of this package.
 
 These files must not be edited here. `python tools/verify_snapshot.py` checks
 that they are unchanged, and the CI runs it.

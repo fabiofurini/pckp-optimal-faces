@@ -161,7 +161,8 @@ It differs in three ways:
 - a strong lower bound taken from known values, not from certified solutions.
 
 Scripts: [`minelib_fixing.py`](../experiments/minelib_fixing.py),
-[`minelib_fixing.sh`](../experiments/minelib_fixing.sh). Rules and tables:
+[`minelib_fixing.sh`](../experiments/minelib_fixing.sh); its screening:
+[`minelib_screen.py`](../experiments/minelib_screen.py) (`minelib_screen.jsonl`). Rules and tables:
 [`minelib_stats.py`](../experiments/minelib_stats.py),
 [`minelib_fixing_table.py`](../experiments/minelib_fixing_table.py). Raw
 results: `minelib_fixing.jsonl`, with the 12 out-of-memory errors in

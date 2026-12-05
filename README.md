@@ -65,6 +65,8 @@ make check            # the frozen code is unchanged and every table is reproduc
 ## Citation and licence
 
 If you use this software, please cite the paper (see [`CITATION.cff`](CITATION.cff)).
-The code is under the MIT licence ([`LICENSE`](LICENSE)). The instances belong
-to their authors and are redistributed unmodified
-([attribution](docs/reproducing.md#instances)). Gurobi is not included.
+The code is under the MIT licence ([`LICENSE`](LICENSE)). The instances are not
+covered by it: they belong to their authors and keep their terms (MineLib: CC BY-SA
+3.0; PCKP benchmark: downloaded from its official record, not redistributed); see
+[instances and licences](docs/reproducing.md#instances-and-licences). Gurobi is not
+included.

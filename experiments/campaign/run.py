@@ -163,7 +163,7 @@ def main():
     ap.add_argument("config", choices=CONFIGS)
     ap.add_argument("seed", type=int)
     ap.add_argument("--minelib", default=os.environ.get(
-        "MINELIB", os.path.join(ROOT, "..", "pckp-optimal-faces", "instances_raw", "minelib")))
+        "MINELIB", os.path.join(ROOT, "instances_raw", "minelib")))
     ap.add_argument("--cases", default=os.path.join(HERE, "cases.tsv"))
     ap.add_argument("--strong", default=os.path.join(HERE, "results", "strong_lb.tsv"))
     ap.add_argument("--solutions", default=os.path.join(HERE, "results", "solutions"))

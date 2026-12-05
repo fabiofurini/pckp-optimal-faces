@@ -29,7 +29,12 @@ of 1800 s end to end, preprocessing included.
 | `results/solutions/` | final incumbent of every run (packed bit vector), input of the certification |
 | `results/memory.log` | available memory and swap, every 30 s |
 
-    MINELIB=/path/to/minelib PYTHON=python JOBS=6 bash experiments/campaign/run_campaign.sh all
+    # rerun into a separate directory (the published results/ are never touched)
+    CAMPAIGN_RESULTS=/path/to/rerun MINELIB=/path/to/minelib PYTHON=python JOBS=6 \
+        bash experiments/campaign/run_campaign.sh all
+    python experiments/campaign/tables.py --runs /path/to/rerun/runs.jsonl \
+        --strong /path/to/rerun/strong_lb.tsv --out /path/to/rerun/tables --prefix campaign_
+    # tables of the published results
     python experiments/campaign/tables.py --out experiments/results/tables --prefix campaign_
 
 **History.** The first selection had 19 cases chosen by the rule of `../minelib_select.py`
@@ -37,4 +42,5 @@ of 1800 s end to end, preprocessing included.
 authors replaced it with the uniform grid on 2026-12-04. All the runs reported here were made
 after that decision, in one campaign (2026-12-04 19:54 to 2026-12-05 07:50), with the code of
 one commit (field `commit` of `runs.jsonl`, tag `campaign-final-v2`). Later commits changed
-only the layout of the generated tables and the documentation.
+only the layout of the generated tables, the documentation, the default instance path and
+the choice of the output directory (`CAMPAIGN_RESULTS`).

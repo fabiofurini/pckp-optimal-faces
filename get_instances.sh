@@ -1,24 +1,45 @@
 #!/bin/bash
-# Gets the instances (not ours, unmodified; see ATTRIBUTION.txt inside the archive) and
-# unpacks them into instances_raw/.
+# Gets the instances of the experiments into instances_raw/ and checks every file against the
+# checksums in tools/.  The instances are not ours; see docs/reproducing.md#instances.
 #
-#   ./get_instances.sh            the archive of release v1.0.0 of this repository, checksummed
-#   ./get_instances.sh --verify   only check instances_raw/minelib against tools/minelib_sha256.txt
+#   ./get_instances.sh            both collections
+#   ./get_instances.sh --verify   only check the files already in instances_raw/
 #
-# The MineLib files can also be downloaded from their original source,
-# https://mansci-web.uai.cl/minelib/ (Espinoza, Goycoolea, Moreno, Newman 2013): put the
-# .blocks, .prec, .upit and .cpit files of the ten instances in instances_raw/minelib/ and run
-# ./get_instances.sh --verify, which checks that they are the files used in the experiments.
+# PCKP benchmark (Boland, Bley, Fricke, Froyland, Sotirov 2012): downloaded from its official
+# record at the University of Newcastle (all rights reserved by the authors, so not
+# redistributed here); the .lp.dat files read by the experiments are written from the official
+# .lp files by tools/pckp_dat_from_lp.py.
+# MineLib (Espinoza, Goycoolea, Moreno, Newman 2013; CC BY-SA 3.0): the ten instances, unmodified,
+# from the archive attached to release v1.2.1 of this repository.  They can also be taken from
+# https://mansci-web.uai.cl/minelib/: put the .blocks, .prec, .upit and .cpit files in
+# instances_raw/minelib/ and run ./get_instances.sh --verify.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
-if [ "${1:-}" = "--verify" ]; then
-  (cd instances_raw && grep -v '^#' ../tools/minelib_sha256.txt | sha256sum -c --quiet -) && echo "MineLib files verified"
-  exit 0
-fi
-URL=https://github.com/fabiofurini/pckp-optimal-faces/releases/download/v1.0.0/instances.zip
-SHA=597df4b409b780502a181a3b84e846dba37aabc1e878625f0f5f29a32c0926a4
-[ -f instances.zip ] || curl -L --fail -o instances.zip "$URL"
-echo "$SHA  instances.zip" | sha256sum -c -
-rm -rf instances_raw && mkdir instances_raw && unzip -q instances.zip -d instances_raw
-(cd instances_raw && grep -v '^#' ../tools/minelib_sha256.txt | sha256sum -c --quiet -)
-echo "instances in instances_raw/: $(ls instances_raw)"
+PYTHON=${PYTHON:-python}
+
+verify() {
+  (cd instances_raw && cat ../tools/minelib_sha256.txt ../tools/pckp_sha256.txt | grep -v '^#' | sha256sum -c --quiet -)
+  echo "instances verified: $(cat tools/minelib_sha256.txt tools/pckp_sha256.txt | grep -vc '^#') files"
+}
+if [ "${1:-}" = "--verify" ]; then verify; exit 0; fi
+
+fetch() {   # url sha256 file
+  [ -f "$3" ] || curl -L --fail -o "$3" "$1"
+  echo "$2  $3" | sha256sum -c -
+}
+mkdir -p downloads
+fetch https://ndownloader.figshare.com/files/54409565 \
+      9b94504962dd01b35e5ffb5f51c29ccb4d2d505713c8f384838186b90364cb43 downloads/pckp_newcastle.zip
+fetch https://github.com/fabiofurini/pckp-optimal-faces/releases/download/v1.2.1/minelib.zip \
+      c241992dc153e75b0e27fc3a8be04edf6854f83a31542d8bdd1478e704692c6b downloads/minelib.zip
+
+rm -rf instances_raw && mkdir -p instances_raw/pckp_benchmark
+unzip -q downloads/minelib.zip -d instances_raw
+tmp=$(mktemp -d)
+unzip -q downloads/pckp_newcastle.zip 'LPS/telecom/*.lp' 'LPS/mining/*.lp' 'LPS/results.txt' -d "$tmp"
+mv "$tmp/LPS/telecom" "$tmp/LPS/mining" instances_raw/pckp_benchmark/
+mv "$tmp/LPS/results.txt" instances_raw/pckp_benchmark/best_known_original.txt
+rm -rf "$tmp"
+"$PYTHON" tools/pckp_dat_from_lp.py instances_raw/pckp_benchmark/*/*.lp
+cp tools/pckp_manifest.csv instances_raw/pckp_benchmark/MANIFEST.csv
+verify

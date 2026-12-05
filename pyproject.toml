@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pckp-optimal-faces"
-version = "1.2.0"
+version = "1.2.1"
 description = "Code and data of the paper 'Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation'"
 readme = "README.md"
 license = "MIT"

@@ -8,7 +8,9 @@
 # one thread each; a run starts only when MemAvailable >= MIN_FREE_GB and, on mclaughlin_limit
 # (3 million arcs), when fewer than BIG_JOBS of its runs are running; a deferred run is taken
 # up by the next pass.  A phase ends when all its runs are in runs.jsonl.
-#   PYTHON=.venv/bin/python bash experiments/campaign/run_campaign.sh [phase1|certify|phase2|all]
+#   PYTHON=python bash experiments/campaign/run_campaign.sh [phase1|certify|phase2|all]
+# Results go to experiments/campaign/results, or to $CAMPAIGN_RESULTS if it is set (a rerun
+# should use a separate directory, so that the published results are never touched).
 set -u
 HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
@@ -17,7 +19,8 @@ PYTHON=${PYTHON:-python}
 JOBS=${JOBS:-6}
 MIN_FREE_GB=${MIN_FREE_GB:-8}
 BIG_JOBS=${BIG_JOBS:-3}
-RES="$HERE/results"
+RES="${CAMPAIGN_RESULTS:-$HERE/results}"
+export CAMPAIGN_RESULTS="$RES"
 OUT="$RES/runs.jsonl"
 mkdir -p "$RES/solutions" "$RES/running"
 touch "$OUT"
@@ -53,7 +56,8 @@ run1() {
     return 0
   fi
   tmp=$(mktemp)
-  if timeout 2700 "$PYTHON" "$HERE/run.py" "$name" "$cap" "$cfg" "$seed" > "$tmp" 2>> "$RES/runs.err" && [ -s "$tmp" ]; then
+  if timeout 2700 "$PYTHON" "$HERE/run.py" "$name" "$cap" "$cfg" "$seed" \
+      --strong "$RES/strong_lb.tsv" --solutions "$RES/solutions" > "$tmp" 2>> "$RES/runs.err" && [ -s "$tmp" ]; then
     :
   else
     code=$?
