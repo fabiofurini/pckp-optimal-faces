@@ -1,6 +1,6 @@
 {
   "source_repository": "https://github.com/fabiofurini/macroitems",
-  "source_commit": "fe53094b414dd7237afc3a008999c4f70f8c139e",
+  "source_commit": "359230bbd668103851b34caa9f8604d5d7ed3e64",
   "source_version": "0.3.0",
   "note": "Verbatim copies of the files below, exported by tools/export_snapshot.py of the source repository. Do not edit them here: changes are made in the source repository and exported.",
   "files": {
@@ -60,7 +60,7 @@
     "experiments/campaign/run_campaign.sh": "8901fd9f1e09a194d430f7536dc7d7edd93831dc266448520f1587a13f611553",
     "experiments/campaign/certify_incumbents.py": "b15f2fc75e5f2fbf326e4f15c6ce61b031587b0867b6cacab7b96dc0ebf6d324",
     "experiments/campaign/stats.py": "2b09686de24a9eb5d814ea28f412bf6bf3768e3c6dfe67e953bfeeac64c37ba8",
-    "experiments/campaign/tables.py": "9befb09b526de450d7c1c03a76e1d72c9373a6ab246baa8774ed960ae86d89e5",
+    "experiments/campaign/tables.py": "7051e76a0829b93c312ad6ea6c19533ed95fe3d8264052100fb9891627cb28bc",
     "experiments/campaign/results/memory.log": "a7ec91fa206ae6437b4251357f7da8c388a0a49aac8750109b812d9ed44f55fc",
     "experiments/campaign/results/runs.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "experiments/campaign/results/runs.jsonl": "92c81481532b85b249485da6ec75a9155f7c43209d73f24c857022df5911a91b",

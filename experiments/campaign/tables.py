@@ -167,6 +167,9 @@ def main():
 
     sm, nruns = macros_of(case_list, "")
     macros_of(hard, "Hard")
+    if not a.partial:                   # all ten instances, small ones included (text of the paper)
+        macros_of(every, "All")
+        mac.update(guAllCases=str(len(every)), guAllInstances=str(len({c["instance"] for c in every})))
     # one configuration per row; the Strong LB rows apart (a different, idealized scenario);
     # bold: best value of each column within each group
     groups = (("BASE", "RC-H", "BEST-H"), ("RC-S", "BEST-S"))
