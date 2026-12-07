@@ -1,0 +1,50 @@
+name: instances
+
+# The installation commands of docs/reproducing.md, the retrieval and checksum
+# verification of the instances, and the tests, on Linux and macOS.
+# Runs when get_instances.sh or its checksum lists change, or by hand; it downloads
+# the instances from their sources, so it is kept out of the regular CI.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - get_instances.sh
+      - tools/*sha256*.txt
+      - tools/pckp_dat_from_lp.py
+      - tools/pckp_run_numbering.py
+      - tools/pckp_run_numbering/**
+      - docs/reproducing.md
+      - .github/workflows/instances.yml
+
+jobs:
+  get-instances:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: installation as in docs/reproducing.md
+        run: |
+          python3 -m venv .venv
+          source .venv/bin/activate
+          pip install -e ".[fast,test]"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: download and check both collections
+        run: ./get_instances.sh
+      - name: tests
+        run: make test
+      - name: check again, per collection, without downloading
+        run: |
+          ./get_instances.sh --verify
+          ./get_instances.sh --verify minelib
+          ./get_instances.sh --verify pckp
+      - name: a corrupted file is detected
+        run: |
+          f=$(ls instances_raw/minelib/*.blocks | head -1)
+          echo x >> "$f"
+          if ./get_instances.sh --verify minelib; then echo "corruption not detected"; exit 1; fi

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macroitems and optimal faces — the precedence-constrained knapsack LP relaxation</title>
+<meta name="description" content="Macroitems and optimal faces of the LP relaxation of the precedence-constrained knapsack problem: an interactive introduction, with ten MineLib instances (real and realistic mine models) and their solutions.">
+<meta property="og:title" content="Macroitems — digging the best pit, exactly">
+<meta property="og:description" content="Interactive introduction to the precedence-constrained knapsack problem: macroitems, optimal faces, ten MineLib instances and their solutions.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" width="30" height="30" alt="">Macroitems<span>Knapsack with precedences</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="explore.html">The idea</a>
+      <a href="index.html#examples">Examples</a>
+      <a href="gallery.html">MineLib</a>
+      <a href="viewer.html">Viewer</a>
+      <a href="results.html">Results</a>
+      <a class="nav-box" href="paper.html">Paper and code<span>→</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap hero">
+  <div>
+    <p class="eyebrow"><span class="tiny-dot"></span>Knapsack · Precedence constraints · Linear programming</p>
+    <h1>Macroitems and <em>optimal faces.</em></h1>
+    <p class="hero-q">What do all the optimal solutions of the LP relaxation look like?</p>
+    <p class="hero-lead">The <strong>precedence-constrained knapsack problem</strong> selects a maximum-value set of items of total weight at most a capacity, where an item can be selected only together with all its predecessors. It arises wherever choices come with precedences: blocks of an open-pit mine, tasks of a project, modules of a curriculum.</p>
+    <p class="hero-lead" style="font-size:15px">Its linear programming relaxation is solved by <strong>macroitems</strong>, groups of items taken together. At nondegenerate capacities, the macroitems describe all the optimal solutions of the relaxation and of its dual, the two <strong>optimal faces</strong>, and give the strongest reduced costs for fixing variables before an exact search.</p>
+    <div class="callout">
+      <p class="label">The first example</p>
+      <p><strong>Eight items, three macroitems.</strong> In the figure each item shows its value and its weight; an arrow points to a predecessor. Items of the same colour form a <em>macroitem</em>: the canonical optimal fractional solution takes all of them at the same level.</p>
+      <p class="src">The running example of the paper (<span data-ref="fig:instance">Figure 1</span>). <a href="explore.html">Change it in your browser →</a></p>
+    </div>
+    <div class="hero-actions">
+      <a class="button primary" href="explore.html">See how it works <span>→</span></a>
+      <a class="text-link" href="gallery.html">Explore ten MineLib instances <span>→</span></a>
+    </div>
+  </div>
+  <figure class="hero-art">
+    <div class="art-label"><span>A small instance</span><span>8 items · 9 precedences</span></div>
+    <div class="orbit"><svg id="hero-graph" role="img" aria-label="Eight items with profits and weights, joined by arrows to their predecessors, coloured by macroitem: {3, 6}, then {1, 2, 5}, then {4, 7, 8}"></svg></div>
+    <figcaption><span class="fig-no">FIG. 01</span><span>Inside each item: value | weight. The red macroitem {3, 6} earns 2 per unit of weight, the blue {1, 2, 5} earns 3/2, the green {4, 7, 8} earns 1. Item 2 is worth −1 alone, but it is a predecessor of item 5.</span><span class="formula">2 &gt; <sup>3</sup>⁄<sub>2</sub> &gt; 1</span></figcaption>
+    <p class="after">With capacity 4, the optimal fractional plan, here unique, takes the red macroitem and half of the blue one, for a value of 7. The best plan in whole items is worth 5. The gap between the two is what an LP-based exact algorithm must close.</p>
+  </figure>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-inner">
+    <span class="strip-intro">The study</span>
+    <div><strong data-n="litInstances">23</strong><span>instances of the classical benchmark</span></div>
+    <div><strong data-n="mines">10</strong><span>MineLib instances, <span data-n="blocks">530,890</span> blocks in all</span></div>
+    <div><strong data-n="guAllCases">50</strong><span>MineLib test cases — 5 configurations, 3 random seeds</span></div>
+    <div><strong>×<span data-n="guBestHSpeedup">2.38</span></strong><span>faster on the eight large MineLib instances after fixing (shifted geometric mean)</span></div>
+  </div>
+</div>
+
+<section class="wrap section" id="problem">
+  <div class="section-head">
+    <div><p class="eyebrow">01 / The problem</p><h2>Knapsack with <em>precedences.</em></h2></div>
+    <p>The problem is the knapsack problem with precedence constraints. Without them, the classical answer is to rank the items by value per unit of weight; with them, an item of low value may be worth taking because it is a predecessor of valuable items.</p>
+  </div>
+  <div class="problems">
+    <div class="problem">
+      <div class="ph"><div><strong>Value</strong><span>profit p<sub>i</sub></span></div></div>
+      <p>What item i is worth if it is taken: the metal in a block minus the cost of mining it. It can be negative, as for the waste rock above the ore.</p>
+      <p class="rule">maximise Σ p<sub>i</sub> x<sub>i</sub><small>the total value of the items taken</small></p>
+    </div>
+    <div class="problem">
+      <div class="ph"><div><strong>Weight</strong><span>weight w<sub>i</sub>, capacity c</span></div></div>
+      <p>What item i consumes: the tonnes of rock of a block. The items taken together must fit in the capacity c of the plant.</p>
+      <p class="rule">Σ w<sub>i</sub> x<sub>i</sub> ≤ c<small>the knapsack constraint</small></p>
+    </div>
+    <div class="problem">
+      <div class="ph"><div><strong>Precedence</strong><span>arc (i, j)</span></div></div>
+      <p>Item i requires item j: a block cannot be dug before the blocks above it. A set of items that respects every precedence is a <em>closure</em>; in a mine, it is a pit.</p>
+      <p class="rule">x<sub>i</sub> ≤ x<sub>j</sub><small>no item without its predecessors</small></p>
+    </div>
+  </div>
+  <p class="note">Each x<sub>i</sub> is 1 if item i is taken and 0 if not. Letting x<sub>i</sub> take any value between 0 and 1 gives the <em>linear programming relaxation</em>: an easier problem whose value bounds the best plan from above, and a starting point for LP-based exact algorithms.</p>
+</section>
+
+<section class="alt">
+  <div class="wrap section" id="idea">
+    <div class="section-head">
+      <div><p class="eyebrow">02 / The idea</p><h2>Macroitems and <em>optimal faces.</em></h2></div>
+      <p>At nondegenerate capacities, the paper describes all the optimal fractional plans and all the optimal dual solutions, and uses that description to discard items before an exact search begins.</p>
+    </div>
+    <div class="steps">
+      <div><span class="step-no">STEP 01</span><h3>Macroitems</h3><p>Without precedences, the greedy optimal fractional plan takes items in order of value per unit of weight and cuts at most one (Dantzig, 1957). With precedences, the same holds for groups: the <em>macroitems</em>, found one after the other, each the group of largest value per unit of weight that can still be added. They are the increments between nested pits, not the pits themselves.</p></div>
+      <div><span class="step-no">STEP 02</span><h3>All the optimal plans</h3><p>At a nondegenerate capacity, strictly between two corners of the value curve where the capacity still binds, the canonical optimal solution fills the macroitems in order and is fractional on exactly one, the <em>split</em> macroitem. There may be multiple optimal solutions, of the relaxation (primal) and of its dual, the prices that certify the bound. We describe all of them, the two <em>optimal faces</em>, and show that the same groups of items govern the dimensions of both.</p></div>
+      <div><span class="step-no">STEP 03</span><h3>Fix variables before searching</h3><p>Given a known integer plan, the reduced costs of an optimal dual solution can prove that a variable takes the same value in every integer plan at least as good, so it can be fixed. Over the whole dual face, the largest reduced costs are values of closure problems. In the experiments they fix many more variables than the dual solution returned by a solver.</p></div>
+    </div>
+    <div class="panel">
+      <div class="sym">λ</div>
+      <div><h3>The examples are computed in exact arithmetic.</h3><p>In the playground, change the capacity or the values of the items: the macroitems, the fractional and integer optima, the dimensions of the optimal faces and the strongest reduced costs are recomputed in rational arithmetic, by the formulas of the paper. <a href="explore.html" style="text-decoration:underline;color:var(--red)">Open the playground →</a></p></div>
+    </div>
+    <div class="ex-cards" id="examples">
+      <a class="ex-card" href="path.html"><span class="step-no">EXAMPLE 1</span><h3>The parametric path</h3><p>As the price λ of the weight decreases, the maximal optimal closures grow along a nested path and the macroitems appear; at a fixed capacity, the optimal solution interpolates between two consecutive closures.</p><span class="go">Open →</span></a>
+      <a class="ex-card" href="dual.html"><span class="step-no">EXAMPLE 2</span><h3>The dual face, by hand</h3><p>Move the free flows of the optimal dual solutions at capacity 4: the bound remains 7 while the reduced costs change, and the strongest reduced costs are attained at different points of the face.</p><span class="go">Open →</span></a>
+      <a class="ex-card" href="explore.html#play-section"><span class="step-no">PLAYGROUND</span><h3>Your own numbers</h3><p>Change profits, weights and capacity, or start from tied items or two classes: classes, critical class and fixing are recomputed.</p><span class="go">Open →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="mines">
+  <div class="section-head">
+    <div><p class="eyebrow">03 / Ten MineLib instances</p><h2>Macroitems in <em>open-pit</em> mines.</h2></div>
+    <p>The MineLib library collects block models of real and realistic open-pit mines. In a mine, the macroitems are the pushbacks between nested pits, each richer per tonne than the next. Each card shows the terrain after the best pit found at a capacity of a quarter of the weight of the ultimate pit (the union of the macroitems of positive ratio).</p>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="note"><a href="gallery.html">All <span data-n="mines">10</span> MineLib instances, with their macroitems and solutions →</a></p>
+</section>
+
+<section class="alt">
+  <div class="wrap section" id="results">
+    <div class="section-head">
+      <div><p class="eyebrow">04 / Results</p><h2>Fewer variables, <em>faster</em> solutions.</h2></div>
+      <p>The strongest reduced costs are computed once, before the solver starts, and certified in exact arithmetic. They remove only plans worse than the known one, so every optimal integer plan is kept.</p>
+    </div>
+    <div class="three" style="padding-top:0">
+      <div><h3>Benchmark</h3><p>On the <span data-n="litInstances">23</span> instances of the classical benchmark, the dual solution returned by an LP solver fixes at most <span data-n="litZsolverMax">3.7</span>% of the items left out by the LP. With the optimal value as lower bound, the strongest reduced costs fix <span data-n="litTelZbestMin">38</span>–<span data-n="litTelZbestMax">95</span>% of them on the telecommunication instances, and up to <span data-n="litMinZbestMax">47</span>% on the mining ones.</p></div>
+      <div><h3>Mines</h3><p>On <span data-n="guInstances">8</span> large MineLib instances at five capacities (<span data-n="guCases">40</span> cases), fixing with a simple heuristic bound removes <span data-n="guBestHFixed">54.0</span>% of the variables on average, against <span data-n="guRcHFixed">5.1</span>% with the canonical reduced costs.</p></div>
+      <div><h3>Solver</h3><p>Gurobi then solves <span data-n="guBestHSolved">95</span> of <span data-n="guRuns">120</span> runs instead of <span data-n="guBaseSolved">84</span>, and the shifted geometric mean of the solution times, preprocessing included, drops by a factor of <span data-n="guBestHSpeedup">2.38</span>.</p></div>
+    </div>
+    <p class="note"><a href="results.html">All the results, instance by instance →</a></p>
+  </div>
+</section>
+
+<section class="wrap section" id="paper">
+  <div class="project">
+    <div>
+      <p class="eyebrow">05 / Paper and code</p>
+      <h2>Macroitems and <em>optimal faces</em></h2>
+      <p class="intro">Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation.</p>
+      <p><strong>Paper:</strong> <span data-link="paper">under preparation</span>.<br><strong>Code and data:</strong> <a href="https://github.com/fabiofurini/pckp-optimal-faces" style="text-decoration:underline;color:var(--red)">the replication package</a>, with every experiment and its raw results.</p>
+      <div class="hero-actions"><a class="button primary" href="paper.html">Paper, code and data <span>→</span></a></div>
+    </div>
+    <div class="authors">
+      <p class="eyebrow">Authors</p>
+      <ul><li><a class="author" href="https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd" target="_blank" rel="noopener">Valerio Dose</a></li><li><a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">Fabio Furini</a></li><li><a class="author" href="https://personale.unipr.it/en/ugovdocenti/person/17378" target="_blank" rel="noopener">Marco Locatelli</a></li></ul>
+      <p class="small muted">Sapienza University of Rome · University of Parma</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by <a class="author" href="https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd" target="_blank" rel="noopener">V. Dose</a>, <a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">F. Furini</a> and <a class="author" href="https://personale.unipr.it/en/ugovdocenti/person/17378" target="_blank" rel="noopener">M. Locatelli</a>. Mine data: MineLib (Espinoza, Goycoolea, Moreno, Newman, 2013), CC BY-SA 3.0.</p>
+    <p><a class="author" href="https://github.com/fabiofurini/pckp-optimal-faces">Code and data</a> · MIT licence</p>
+  </div>
+</footer>
+<script src="data/links.js"></script>
+<script src="data/site-data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pckp.js"></script>
+<script src="assets/example.js"></script>
+<script src="assets/gallery.js"></script>
+</body>
+</html>

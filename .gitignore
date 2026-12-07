@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+# C++ engine, built on first use
+cpp/build/
+# third-party instances: download them (see README), never commit
+instances_raw
+downloads/
+rerun/

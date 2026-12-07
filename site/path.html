@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 1: the parametric path — Macroitems</title>
+<meta name="description" content="The parametric path of the running example of the paper: move the price lambda or the capacity c and see the nested best closures, the canonical macroitems, the three regions, the interpolated solution and its value, computed exactly in your browser.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" width="30" height="30" alt="">Macroitems<span>Knapsack with precedences</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="explore.html">The idea</a>
+      <a href="index.html#examples" aria-current="page">Examples</a>
+      <a href="gallery.html">MineLib</a>
+      <a href="viewer.html">Viewer</a>
+      <a href="results.html">Results</a>
+      <a class="nav-box" href="paper.html">Paper and code<span>→</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <a class="back" href="index.html#examples">← All examples</a>
+  <p class="eyebrow">Example 1 / Parametric closures, canonical macroitems and interpolation</p>
+  <h1>The parametric <em>path.</em></h1>
+  <p class="lead">Price the weight at λ per unit, and take the closure of largest value p(C) − λ w(C). As λ decreases, the maximal optimal closures grow along a nested path, and their increments are the macroitems. Fix a capacity c instead, and the canonical optimal solution interpolates between two consecutive closures of this path. Move λ or c on the eight-item example of the paper.</p>
+  <p class="source">Statements are cited by their numbers in the paper (<span data-link="paper">under preparation</span>).</p>
+</section>
+
+<section class="wrap" style="padding-bottom:40px" aria-label="Interactive example">
+  <div class="play">
+    <div class="side">
+      <div class="btn-row" role="group" aria-label="View"><button class="btn-sm" type="button" data-mode="lam" aria-pressed="true">Price λ</button><button class="btn-sm" type="button" data-mode="cap" aria-pressed="false">Capacity c</button></div>
+      <div id="lam-box">
+        <label class="field" for="lam">Price λ <span class="big" id="lam-v">3/2</span></label>
+        <input class="range" id="lam" type="range" min="0" max="24" step="1" value="12">
+        <div class="counters">
+          <div><b id="k-u">1</b><span>u(λ), value of the best closure</span></div>
+          <div><b id="k-M">–</b><span>largest best closure</span></div>
+        </div>
+      </div>
+      <div id="cap-box" hidden>
+        <label class="field" for="capc">Capacity c <span class="big" id="capc-v">4</span></label>
+        <input class="range" id="capc" type="range" min="0" max="40" step="1" value="16">
+        <div class="counters">
+          <div><b id="k-z">7</b><span>z(c), best fractional value</span></div>
+          <div><b id="k-th">1/2</b><span>θ, fraction of the split macroitem</span></div>
+          <div><b id="k-lh">3/2</b><span>λ<sub>h</sub>, price of capacity</span></div>
+          <div><b id="k-ip">5</b><span>best integer value</span></div>
+        </div>
+      </div>
+      <div id="status" class="status wait" role="status" aria-live="polite">Computing…</div>
+      <p class="pinfo">All values are computed from the data of the instance in exact rational arithmetic: the macroitems by enumeration of all its closures, u(λ) both from the closures and from the path (<span data-ref="thm:nested">Theorem 1</span>), z(c) by interpolation (<span data-ref="thm:interp">Theorem 3</span>) and certified by the bound c λ<sub>h</sub> + u(λ<sub>h</sub>), which it attains.</p>
+    </div>
+    <div class="visual">
+      <div class="vis-top"><span id="fig-title">The best closures at price λ</span><span class="live-tag">recomputed in your browser</span></div>
+      <svg id="ex-graph" role="img" aria-label="The eight items of the running example"></svg>
+      <div id="ex-macro"></div>
+      <p id="ex-msg" class="explain"></p>
+      <svg id="ex-plot" role="img" aria-label="The parametric closure value u, or the best fractional value z, as a function of lambda or of the capacity"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:90px" aria-labelledby="cmp-title">
+  <div class="section-head" style="margin-bottom:24px">
+    <div><p class="eyebrow">Running example of the paper</p><h2 id="cmp-title">The values of Figures 1 and <em>2.</em></h2></div>
+    <p>The values reported in the paper for its running example (<span data-ref="fig:instance">Figure 1</span> and <span data-ref="fig:parametric-value">Figure 2</span>), next to the same quantities computed from the profits, weights and arcs of the instance.</p>
+  </div>
+  <div class="scroll"><table class="data">
+    <thead><tr><th>Quantity</th><th><span class="paper-tag">Paper</span></th><th><span class="live-tag">Computed</span></th><th>Equal</th></tr></thead>
+    <tbody id="cmp"></tbody>
+  </table></div>
+  <details class="help"><summary>Method</summary><div>
+    <p><strong>Closures and macroitems.</strong> All 2<sup>8</sup> subsets of items are scanned and the closures (sets that contain the predecessors of each of their members) are kept. The canonical sequence is extracted greedily: from the current prefix, the largest closure that adds a group of maximum ratio (<span data-ref="thm:maxratio">Theorem 2</span>). For every price λ, the largest best closure M<sub>max</sub>(λ) is computed again from all the closures and compared with the prefix that <span data-ref="thm:nested">Theorem 1</span> predicts.</p>
+    <p><strong>Capacity.</strong> When w(M<sub>h−1</sub>) &lt; c &lt; w(M<sub>h</sub>) for a macroitem of positive ratio, the canonical solution x<sup>c</sup> takes the macroitems before I<sub>h</sub> fully, I<sub>h</sub> at the level θ and nothing else (<span data-ref="thm:interp">Theorem 3</span>): it is fractional on exactly one macroitem, the split macroitem. At the corners c = w(M<sub>r</sub>) the solution is the closure M<sub>r</sub> itself, and beyond the weight of the macroitems of positive ratio the capacity no longer binds. The certificate checks that x<sup>c</sup> is feasible and that its value equals c λ<sub>h</sub> + u(λ<sub>h</sub>), an upper bound on every feasible solution.</p>
+  </div></details>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by <a class="author" href="https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd" target="_blank" rel="noopener">V. Dose</a>, <a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">F. Furini</a> and <a class="author" href="https://personale.unipr.it/en/ugovdocenti/person/17378" target="_blank" rel="noopener">M. Locatelli</a>.</p>
+    <p><a class="author" href="https://github.com/fabiofurini/pckp-optimal-faces">Code and data</a> · MIT licence</p>
+  </div>
+</footer>
+<script src="data/links.js"></script>
+<script src="data/site-data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pckp.js"></script>
+<script src="assets/example.js"></script>
+<script src="assets/path.js"></script>
+</body>
+</html>

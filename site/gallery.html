@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MineLib instances — Macroitems</title>
+<meta name="description" content="Ten MineLib instances: macroitems and optimal faces of the precedence-constrained knapsack problem.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" width="30" height="30" alt="">Macroitems<span>Knapsack with precedences</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="explore.html">The idea</a>
+      <a href="index.html#examples">Examples</a>
+      <a href="gallery.html" aria-current="page">Mines</a>
+      <a href="viewer.html">Viewer</a>
+      <a href="results.html">Results</a>
+      <a class="nav-box" href="paper.html">Paper and code<span>→</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <a class="back" href="index.html">← Home</a>
+  <p class="eyebrow">Ten MineLib instances</p>
+  <h1>Macroitems in <em>open-pit</em> mines.</h1>
+  <p class="lead">The block models of the MineLib library, with their macroitems and the best plans found by our experiments at five capacities. Each card shows the terrain after digging the best pit at a capacity of a quarter of the weight of the ultimate pit; open it to explore the mine.</p>
+</section>
+<section class="wrap section" style="padding-top:56px">
+  <div class="cards" id="gallery"></div>
+  <p class="note">Capacities: ⌊α w(M<sub>q</sub>)⌋ with α = 0.05, 0.1, 0.25, 0.5 and 0.75, where M<sub>q</sub> is the ultimate pit, the union of the macroitems of positive ratio. A solution is <em>proven</em> when a run of the solver proved it optimal; every solution was checked in exact arithmetic (every precedence, the capacity, the value). MineLib: Espinoza, Goycoolea, Moreno and Newman (2013), CC BY-SA 3.0; the macroitems and solutions shown here are distributed under the same licence.</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by <a class="author" href="https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd" target="_blank" rel="noopener">V. Dose</a>, <a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">F. Furini</a> and <a class="author" href="https://personale.unipr.it/en/ugovdocenti/person/17378" target="_blank" rel="noopener">M. Locatelli</a>.</p>
+    <p><a class="author" href="https://github.com/fabiofurini/pckp-optimal-faces">Code and data</a> · MIT licence</p>
+  </div>
+</footer>
+<script src="data/links.js"></script>
+<script src="data/site-data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/gallery.js"></script>
+</body>
+</html>

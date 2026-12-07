@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pckp-optimal-faces"
+version = "1.0.0"
+description = "Code and data of the paper 'Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation'"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Valerio Dose" },
+    { name = "Fabio Furini" },
+    { name = "Marco Locatelli" },
+]
+dependencies = ["numpy>=1.24", "scipy>=1.11"]
+
+[project.optional-dependencies]
+# maximum-flow backends: OR-Tools (exact int64, default) and igraph (needed for non-integer node values)
+fast = ["ortools>=9.8", "python-igraph>=0.10"]
+test = ["pytest>=7.4"]
+# figures of experiments/results/figures
+figures = ["matplotlib>=3.7"]
+# Gurobi (gurobipy) is needed only by the experiments that solve the integer
+# problem; install it yourself under your own licence.
+
+[tool.setuptools.packages.find]
+include = ["macroitems*"]
+
+# the C++ engine is compiled on first use, also from a non-editable install
+[tool.setuptools.package-data]
+macroitems = ["cpp/*.cpp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::DeprecationWarning"]
+markers = ["slow: long-running cross-checks (deselect with '-m \"not slow\"')"]

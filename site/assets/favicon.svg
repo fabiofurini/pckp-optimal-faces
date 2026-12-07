@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 168" width="168" height="168" role="img" aria-label="Macroitems">
+  <title>Macroitems</title>
+  <rect x="5" y="5" width="158" height="158" rx="30" fill="#0a0a0b"/>
+  <g fill="none" stroke-linejoin="round" stroke-width="7">
+    <path d="M24 44 H144" stroke="#ffffff" stroke-opacity=".35"/>
+    <path d="M30 44 L58 76 H110 L138 44" stroke="#e9dcc0"/>
+    <path d="M46 44 L66 92 H102 L122 44" stroke="#b5862f"/>
+    <path d="M62 44 L76 112 H92 L106 44" stroke="#d65a73"/>
+  </g>
+  <circle cx="84" cy="128" r="9" fill="#d65a73"/>
+</svg>

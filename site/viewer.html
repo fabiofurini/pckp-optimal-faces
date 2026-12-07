@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewer — Macroitems</title>
+<meta name="description" content="Explore an open-pit mine of the MineLib library in three dimensions: its macroitems, nested pits, and the best plans at five capacities, with downloads.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" width="30" height="30" alt="">Macroitems<span>Knapsack with precedences</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="explore.html">The idea</a>
+      <a href="index.html#examples">Examples</a>
+      <a href="gallery.html">MineLib</a>
+      <a href="viewer.html" aria-current="page">Viewer</a>
+      <a href="results.html">Results</a>
+      <a class="nav-box" href="paper.html">Paper and code<span>→</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head" style="padding-bottom:30px">
+  <a class="back" href="gallery.html">← All MineLib instances</a>
+  <p class="eyebrow">Viewer</p>
+  <h1>Inside <em id="m-title">a mine.</em></h1>
+  <p class="lead">The terrain after digging a plan, the macroitems still in the ground, and the numbers of the experiments. In the 3D view, the colour of a column is the macroitem of its top block: dark red for the richest, which would be dug first, through ochre to sand; grey for blocks outside the ultimate pit, in no macroitem of positive ratio.</p>
+</section>
+<section class="wrap">
+  <div class="explorer">
+    <div class="side">
+      <label class="field" for="mine">Mine</label>
+      <select id="mine"></select>
+      <p class="field" style="margin:18px 0 6px">Capacity, as a share α of the ultimate pit</p>
+      <div class="alphas" id="alphas"></div>
+      <p class="field" style="margin:18px 0 6px">Plan</p>
+      <div class="seg"><button type="button" data-plan="lp">Best fractional</button><button type="button" data-plan="ip">Best integer</button></div>
+      <div id="status" class="status wait">Loading…</div>
+      <dl class="kv">
+        <dt>capacity (t)</dt><dd id="v-cap">–</dd>
+        <dt>best fractional value</dt><dd id="v-zlp">–</dd>
+        <dt id="v-best-l">best integer value</dt><dd id="v-best">–</dd>
+        <dt id="v-gap-l">gap</dt><dd id="v-gap">–</dd>
+        <dt>blocks dug</dt><dd id="v-dug">–</dd>
+        <dt>macroitems taken</dt><dd id="v-h">–</dd>
+      </dl>
+      <p class="field" style="margin:20px 0 4px">The experiments on this case</p>
+      <table class="data" style="font-size:13px;margin:0">
+        <thead><tr><th>Gurobi, after fixing with</th><th class="num">fixed</th><th class="num">median time</th></tr></thead>
+        <tbody id="v-runs"></tbody>
+      </table>
+      <p class="pinfo">Heuristic lower bound; three seeds; 30 minutes and 6 GB per run.</p>
+      <p class="field" style="margin:20px 0 6px">Download</p>
+      <div class="files"><button class="file" type="button" id="dl-sol">Best integer plan (.txt)</button><button class="file" type="button" id="dl-macro">Macroitems (.csv)</button></div>
+      <p class="pinfo">The instance files: <a href="https://mansci-web.uai.cl/minelib/" style="text-decoration:underline">MineLib</a>, or the <a href="https://github.com/fabiofurini/pckp-optimal-faces/releases/download/v1.0.0/minelib.zip" style="text-decoration:underline">archive of the replication package</a>.</p>
+    </div>
+    <div class="visual">
+      <div class="vis-top">
+        <div class="tabs"><button class="tab" type="button" data-view="3d">3D terrain</button><button class="tab" type="button" data-view="section">Section</button></div>
+        <span id="rot-box"><button class="tab" type="button" id="rot-l" aria-label="Turn left">↺</button> <button class="tab" type="button" id="rot-r" aria-label="Turn right">↻</button></span>
+      </div>
+      <div class="mine-fig"><canvas id="cv" role="img" aria-label="The selected mine and plan"></canvas><div class="tip" id="tip"></div></div>
+      <div class="vis-bottom">
+        <span id="colour-box" class="seg" style="min-height:36px"><button type="button" data-colour="macro">Macroitems</button><button type="button" data-colour="terrain">Terrain</button></span>
+        <span id="slice-box" hidden style="display:flex;gap:10px;align-items:center;flex:1"><span class="seg" style="min-height:36px"><button type="button" data-axis="y" aria-pressed="true">along x</button><button type="button" data-axis="x">along y</button></span><input class="range" id="slice" type="range" min="0" max="10" value="5" style="flex:1"><span id="slice-v" class="mono"></span></span>
+        <span id="legend"></span>
+      </div>
+      <div class="mine-stats" id="m-stats"></div>
+    </div>
+  </div>
+  <details class="help">
+    <summary>How the plans are computed</summary>
+    <div>
+      <p><strong>Macroitems.</strong> The canonical sequence of each mine is computed by parametric maximum closure and certified in exact rational arithmetic, as in the experiments of the paper. In the section view, the dug blocks of the plan are drawn in full colour and the others faded; hover over a block to see its macroitem and its value per tonne.</p>
+      <p><strong>Capacities.</strong> The capacity is ⌊α w(M<sub>q</sub>)⌋, a share α of the weight of the ultimate pit M<sub>q</sub>, the union of the macroitems of positive ratio; the five shares are those of the experiments.</p>
+      <p><strong>Best integer plans.</strong> The best plan found by the runs of Gurobi without the strong bound (or by the macroitem heuristic, when better), checked again in exact arithmetic for every precedence, the capacity and the value. Proven optimal when a run proved it.</p>
+      <p><strong>Licence.</strong> MineLib (Espinoza, Goycoolea, Moreno and Newman, 2013) is distributed under CC BY-SA 3.0; the macroitems and plans downloaded here are distributed under the same licence.</p>
+    </div>
+  </details>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by <a class="author" href="https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd" target="_blank" rel="noopener">V. Dose</a>, <a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">F. Furini</a> and <a class="author" href="https://personale.unipr.it/en/ugovdocenti/person/17378" target="_blank" rel="noopener">M. Locatelli</a>.</p>
+    <p><a class="author" href="https://github.com/fabiofurini/pckp-optimal-faces">Code and data</a> · MIT licence</p>
+  </div>
+</footer>
+<script src="data/links.js"></script>
+<script src="data/site-data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/viewer.js"></script>
+</body>
+</html>
