@@ -29,6 +29,8 @@ with tempfile.TemporaryDirectory() as tmp:
                        stdout=subprocess.DEVNULL, cwd=os.path.join(root, "experiments"))
     subprocess.run([py, os.path.join(root, "experiments", "campaign", "tables.py"), "--out", tmp,
                     "--prefix", "campaign_"], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([py, os.path.join(root, "tools", "minelib_cases_table.py"), "--out", o("minelib_cases.tex")],
+                   check=True, stdout=subprocess.DEVNULL)
     strip = lambda p: [l for l in open(p) if not l.startswith("% generated")]
     bad = 0
     for f in sorted(os.listdir(tmp)):

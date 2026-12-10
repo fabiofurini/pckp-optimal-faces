@@ -22,7 +22,7 @@
   GNU `readlink -f`, as on the Linux machines of our runs: run them on Linux.
 
 ```bash
-git clone --branch v1.1.0 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces
+git clone --branch v1.1.1 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces
 cd pckp-optimal-faces
 python3 -m venv .venv
 source .venv/bin/activate          # the commands below use the python of this environment
@@ -33,7 +33,7 @@ pip install gurobipy               # only for the integer experiments; needs a G
 make test                          # mathematical and engine tests, about a minute; no solver needed
 ```
 
-`--branch v1.1.0` checks out the release cited by the paper
+`--branch v1.1.1` checks out the release cited by the paper
 ([releases page](https://github.com/fabiofurini/pckp-optimal-faces/releases)).
 
 The exact environment of the MineLib experiments (Ubuntu 22.04, Python
