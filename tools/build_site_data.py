@@ -84,7 +84,7 @@ def benchmark():
 
 
 def forests():
-    """The nine classes of random forests, aggregated and rounded exactly as in Table S1 of the paper
+    """The nine classes of random forests, aggregated and rounded exactly as in Table S1 of version v2.3 of the paper
     (experiments/forest_fixing_table.py): shares of the items of Z and F over the 30 instances of a class
     taken together, mean gaps, and the shares of instances with k0 > 1 and with no critical class."""
     rows = [r for r in csv.DictReader(l for l in open(os.path.join(ROOT, "experiments", "results", "forest_fixing.csv"))

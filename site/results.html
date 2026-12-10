@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Results — Macroitems</title>
-<meta name="description" content="All the results of the paper: the fixing campaign on ten MineLib instances, the classical PCKP benchmark and random precedence forests, in sortable tables.">
+<meta name="description" content="The results of the paper (the fixing campaign on ten MineLib instances and the classical PCKP benchmark) and an additional experiment on random precedence forests, in sortable tables.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -43,10 +43,10 @@
     <thead><tr><th>Configuration</th><th class="num">Variables fixed</th><th class="num">Preprocessing</th><th class="num">Runs solved</th><th class="num">Shifted geometric mean time</th><th class="num">Speedup</th></tr></thead>
     <tbody></tbody>
   </table></div>
-  <p class="note">As <span data-ref="tab:minelib">Table 1</span> of the paper. Preprocessing: mean per run. Shifted geometric mean (shift 10 s) over the cases of the median end-to-end time of the three seeds, an unsolved run counting 1800 s; speedup: the shifted geometric mean of Gurobi alone divided by that of the configuration. With the strong bound, the time needed to find it is not charged: it shows what a better bound would give. With the heuristic bound, the speedup of the strongest reduced costs is ×<span data-n="guHardBestHSpeedup">2.82</span> on the <span data-n="guHard">35</span> cases where Gurobi alone needs more than 10 s with some seed, and ×<span data-n="guAllBestHSpeedup">2.22</span> over all <span data-n="guAllCases">50</span> cases of the ten mines.</p>
+  <p class="note">As <span data-ref="tab:minelib">Table 2</span> of the paper. Preprocessing: mean per run. Shifted geometric mean (shift 10 s) over the cases of the median end-to-end time of the three seeds, an unsolved run counting 1800 s; speedup: the shifted geometric mean of Gurobi alone divided by that of the configuration. With the strong bound, the time needed to find it is not charged: it shows what a better bound would give. With the heuristic bound, the speedup of the strongest reduced costs is ×<span data-n="guHardBestHSpeedup">2.82</span> on the <span data-n="guHard">35</span> cases where Gurobi alone needs more than 10 s with some seed, and ×<span data-n="guAllBestHSpeedup">2.22</span> over all <span data-n="guAllCases">50</span> cases of the ten mines.</p>
   <h3 style="margin:46px 0 14px">Case by case, heuristic lower bound</h3>
   <div class="scroll"><table class="data" id="cases"><thead></thead><tbody></tbody></table></div>
-  <p class="note">As <span data-ref="tab:minelibcases">Table 2</span> of the paper: median end-to-end time of three seeds; in bold the fastest. * The two smallest instances are not in the tables of the paper (they are reported in the replication package). The best plan of each case can be downloaded from the <a href="viewer.html">viewer</a>.</p>
+  <p class="note">As <span data-ref="tab:minelibcases">Table A.1</span> of the paper: median end-to-end time of three seeds; in bold the fastest. * The two smallest instances are not in the tables of the paper (they are reported in the replication package). The best plan of each case can be downloaded from the <a href="viewer.html">viewer</a>.</p>
 </section>
 
 <section class="alt">
@@ -62,11 +62,11 @@
 
 <section class="wrap section" id="forests">
   <div class="section-head">
-    <div><p class="eyebrow">03 / Random forests</p><h2>Precedence <em>forests.</em></h2></div>
-    <p>When the precedences form a forest, the canonical sequence is computed in O(n log n) time (Dose, Furini and Locatelli, <em>Parametric maximum closure on precedence forests</em>, arXiv:2606.22018) and, once it is known, the strongest reduced costs, the inseparability classes, their order (represented by the contracted forest) and the critical class in linear time. Thirty random forests of 150 items per class, as <span data-ref="tab:forests">Table S1</span> of the paper; share of the items of Z fixed to 0 and of F fixed to 1, with a greedy lower bound.</p>
+    <div><p class="eyebrow">03 / Random forests, beyond the paper</p><h2>Precedence <em>forests.</em></h2></div>
+    <p>When the precedences form a forest, the canonical sequence is computed in O(n log n) time (Dose, Furini and Locatelli, <em>Parametric maximum closure on precedence forests</em>, arXiv:2606.22018) and, once it is known, the strongest reduced costs, the inseparability classes, their order (represented by the contracted forest) and the critical class in linear time. This experiment is not in the paper, which only mentions the forest case (Remark 3, and Section S2 of the supplementary material). Thirty random forests of 150 items per class; share of the items of Z fixed to 0 and of F fixed to 1, with a greedy lower bound.</p>
   </div>
   <div class="scroll"><table class="data" id="forests"><thead></thead><tbody></tbody></table></div>
-  <p class="note">In-forest: every item has at most one predecessor; out-forest: every item is the predecessor of at most one item; mixed: each arc is oriented at random. Profits uncorrelated, of mixed signs, or with many ties. Gaps relative to the integer optimum: of the LP, (z(c) − z<sub>IP</sub>)/z<sub>IP</sub>, and of the heuristic, (z<sub>IP</sub> − LB)/z<sub>IP</sub>, averaged over the instances; shares of fixed items over all the items of Z (or F) of the class. k<sub>0</sub> &gt; 1: the split macroitem has more than one inseparability class, so the primal optimum is not unique; no critical class: no single-variable branching lowers the bound in both branches. The instances are produced by the generator of the replication package from recorded seeds.</p>
+  <p class="note">In-forest: every item has at most one predecessor; out-forest: every item is the predecessor of at most one item; mixed: each arc is oriented at random. Profits uncorrelated, of mixed signs, or with many ties. Gaps relative to the integer optimum: of the LP, (z(c) − z<sub>IP</sub>)/z<sub>IP</sub>, and of the heuristic, (z<sub>IP</sub> − LB)/z<sub>IP</sub>, averaged over the instances; shares of fixed items over all the items of Z (or F) of the class. k<sub>0</sub> &gt; 1: the split macroitem has more than one inseparability class, so the primal optimum is not unique; no critical class: no single-variable branching lowers the bound in both branches (an observation not developed in the paper). The instances are produced by the generator of the replication package from recorded seeds.</p>
 </section>
 </main>
 <footer class="site-footer">

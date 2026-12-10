@@ -68,8 +68,8 @@ passed to an integer programming solver.
 ## Quick start
 
 ```bash
-git clone --branch v1.0.0 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces
-cd pckp-optimal-faces  # release v1.0.0, the one cited by the paper
+git clone --branch v1.1.0 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces
+cd pckp-optimal-faces  # release v1.1.0, the one cited by the paper
 pip install -e ".[fast,test]"
 ./get_instances.sh    # benchmark and MineLib instances from their sources, checksummed
 make test             # the mathematical and engine tests, no solver needed

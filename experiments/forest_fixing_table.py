@@ -1,4 +1,4 @@
-"""LaTeX for table ``tab:forests`` and for the numbers quoted in its commentary,
+"""LaTeX for table ``tab:forests`` (paper versions up to v2.3) and for the numbers quoted in its commentary,
 generated from the CSV of ``forest_fixing.py``.
 
 Usage::

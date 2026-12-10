@@ -211,7 +211,7 @@ const PCKP = (() => {
     return out;
   }
 
-  // Inseparability classes, their order, the critical class, and their checks (lem:chains, lem:classes, lem:updown, cor:critical)
+  // Inseparability classes, their order, the critical class, and their checks (lem:chains, lem:residual; lem:updown and cor:critical of v2.3, not in the submitted paper)
   function split(inst, res){
     if (res.slack || res.degenerate) return null;
     const n = res.n, Hm = res.Hm, cls = res.classes.map(K => K.reduce((m, i) => m | 1 << i, 0));
@@ -226,13 +226,13 @@ const PCKP = (() => {
               critical: cp.cmp(wu) > 0 && cp.cmp(wd) < 0, lemmaUpOk: largest === (Hm & ~up[a])};
     });
     const order = info.map((K, a) => info.map((K2, b2) => a !== b2 && (K2.mask & K.down) === K2.mask)); // order[a][b]: K_b ⪯ K_a
-    // branching on one item of H: both children against z(c) (cor:critical (a))
+    // branching on one item of H: both children against z(c) (cor:critical (a) of v2.3)
     const branches = bitsOf(Hm, n).map(t => {
       const z1 = zFixed(inst, res.cap, closureOf(inst, t), 0), z0 = zFixed(inst, res.cap, 0, requirersOf(inst, t));
       const U = QMAX(z1, z0), a = info.findIndex(K => K.mask >> t & 1);
       return {t, z1, z0, U, decreases: U === null || U.cmp(res.z) < 0, cls: a, ok: (U === null || U.cmp(res.z) < 0) === info[a].critical};
     });
-    // lem:classes: the classes are the strongly connected components of the residual digraph of a flow of Q_H
+    // lem:residual: the classes are the strongly connected components of the residual digraph of a flow of Q_H
     const fl = flowOnH(inst, res);
     const H = bitsOf(Hm, n);
     const scc = sccs(H, adj => fl.arcs.forEach(([i, j], k) => { adj[i].push(j); if (fl.alpha[k].cmp(0) > 0) adj[j].push(i); }));

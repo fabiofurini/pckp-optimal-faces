@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper and code — Macroitems</title>
-<meta name="description" content="The paper, its authors, the replication package (release v1.0.0), the data and their licences.">
+<meta name="description" content="The paper, its authors, the replication package (release v1.1.0), the data and their licences.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -36,17 +36,17 @@
     <div>
       <p class="eyebrow">Paper</p>
       <h2><span data-link="paper">Under preparation</span>.</h2>
-      <p class="intro">The paper describes, at nondegenerate capacities, the optimal faces of the linear relaxation of the precedence-constrained knapsack problem through macroitems, the increments of the nested path of maximal parametric closures; the canonical optimal solution is fractional on exactly one of them, the split macroitem. The dimensions of both faces are given by the same inseparability classes of the split macroitem. The paper gives the strongest reduced costs over the whole dual face and the single-variable branchings that decrease the bound, computes them in linear time on precedence forests once the canonical sequence is known (the order of the classes as a contracted forest), and tests the fixing on large MineLib instances.</p>
+      <p class="intro">The paper describes, at nondegenerate capacities, the optimal faces of the linear relaxation of the precedence-constrained knapsack problem through macroitems, the increments of the nested path of maximal parametric closures; the canonical optimal solution is fractional on exactly one of them, the split macroitem. The dimensions of both faces are given by the same inseparability classes of the split macroitem. The paper gives the strongest reduced cost of every variable over the whole dual face, the value of a closure problem within one region, computes all of them with one maximum flow per region and one augmentation per item, and tests the fixing on the PCKP benchmark and on large MineLib instances.</p>
       <p class="eyebrow" style="margin-top:46px">Code and data</p>
       <h2>The replication package.</h2>
       <p class="intro">Every experiment of the paper, its raw results, and the scripts that produce each table and number, with the code that produced them, released under the MIT licence.</p>
-      <pre class="code">git clone --branch v1.0.0 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces.git
+      <pre class="code">git clone --branch v1.1.0 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces.git
 cd pckp-optimal-faces
 pip install -e ".[fast,test]"
 ./get_instances.sh      # the benchmark instances, from their sources, checked
 make test               # mathematical and engine tests (no solver needed)
 make check              # every table regenerated from the raw results</pre>
-      <p>Release <a href="https://github.com/fabiofurini/pckp-optimal-faces/releases/tag/v1.0.0" style="text-decoration:underline;color:var(--red)">v1.0.0</a> is the version cited by the paper. Repository: <a href="https://github.com/fabiofurini/pckp-optimal-faces" style="text-decoration:underline;color:var(--red)">github.com/fabiofurini/pckp-optimal-faces</a>.</p>
+      <p>Release <a href="https://github.com/fabiofurini/pckp-optimal-faces/releases/tag/v1.1.0" style="text-decoration:underline;color:var(--red)">v1.1.0</a> is the version cited by the paper. Repository: <a href="https://github.com/fabiofurini/pckp-optimal-faces" style="text-decoration:underline;color:var(--red)">github.com/fabiofurini/pckp-optimal-faces</a>.</p>
     </div>
     <div class="authors">
       <p class="eyebrow">Authors</p>
@@ -77,7 +77,7 @@ make check              # every table regenerated from the raw results</pre>
   author  = {Dose, Valerio and Furini, Fabio and Locatelli, Marco},
   title   = {Macroitems and optimal faces in the precedence-constrained knapsack
              {LP} relaxation: code and data},
-  version = {1.0.0},
+  version = {1.1.0},
   year    = {2026},
   url     = {https://github.com/fabiofurini/pckp-optimal-faces}
 }</pre>

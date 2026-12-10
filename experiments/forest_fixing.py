@@ -1,7 +1,8 @@
 """Variable fixing and branching degeneracy on random precedence forests.
 
-This is the numerical illustration of the optimal-faces paper (Section
-"Precedence forests", table ``tab:forests``).  For each of nine classes
+This was the numerical illustration of the forest case in versions up to
+v2.3 of the paper (table ``tab:forests``); the submitted version keeps the
+forest case in its supplementary material, without this experiment.  For each of nine classes
 (three orientations x three data distributions) it generates instances until
 ``--reps`` of them have a nondegenerate capacity and a certified integer
 optimum.  It then compares two sets of reduced costs:

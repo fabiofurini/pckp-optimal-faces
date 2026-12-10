@@ -55,7 +55,8 @@ There are 9 classes of 30 forests with n = 150, and each instance has its own
 seed. Every attempt is a row of `forest_fixing.csv`, including the discarded
 ones together with the reason. The lower bound of this experiment is the
 greedy value of `forest_fixing.py`, not the macroitem heuristic. These results
-are in the supplementary material of the paper.
+were in the supplementary material of the paper up to version v2.3; version 3
+leaves them out (the forest case remains in Section S2, without experiment).
 
 ## MineLib fixing campaign
 

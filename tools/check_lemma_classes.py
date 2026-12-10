@@ -1,4 +1,4 @@
-"""Brute-force check of Lemma lem:classes on small random instances.
+"""Brute-force check of Lemma lem:residual (lem:classes up to v2.3) on small random instances.
 
 Not part of the frozen snapshot: this check was written after the frozen tests
 (see docs/correspondence.md).  Run:  python tools/check_lemma_classes.py 2000
