@@ -396,3 +396,8 @@ a.ex-card .go{display:block;margin-top:14px;font-size:13px;color:var(--red)}
 @media(max-width:1100px){.ex-cards{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.ex-cards{grid-template-columns:1fr}}
 .page-head .source{font-size:14px;color:var(--muted);margin-top:10px}
+
+/* authors under the page title */
+.hero-authors{font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--ink);margin:18px 0 22px}
+.hero-authors a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:760px){.hero-authors{font-size:17px}}
