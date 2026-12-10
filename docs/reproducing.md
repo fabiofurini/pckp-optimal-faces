@@ -22,7 +22,7 @@
   GNU `readlink -f`, as on the Linux machines of our runs: run them on Linux.
 
 ```bash
-git clone --branch v1.1.1 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces
+git clone --branch v1.1.2 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces
 cd pckp-optimal-faces
 python3 -m venv .venv
 source .venv/bin/activate          # the commands below use the python of this environment
@@ -33,7 +33,7 @@ pip install gurobipy               # only for the integer experiments; needs a G
 make test                          # mathematical and engine tests, about a minute; no solver needed
 ```
 
-`--branch v1.1.1` checks out the release cited by the paper
+`--branch v1.1.2` checks out the release cited by the paper
 ([releases page](https://github.com/fabiofurini/pckp-optimal-faces/releases)).
 
 The exact environment of the MineLib experiments (Ubuntu 22.04, Python
@@ -143,9 +143,9 @@ report the same counts.
 | PCKP benchmark: faces and fixing (table and text) | `literature_fixing.py`, then `literature_fixing_table.py` | `literature_fixing.csv` | about 12 min |
 | PCKP benchmark: time of the strongest reduced costs | `rc_timing.py` | `rc_timing.csv` | about 3 min |
 | PCKP benchmark: Gurobi with and without fixing (text) | `bb_fixing.py`, then `bb_table.py` | `bb_fixing.csv` | about 30 min |
-| random precedence forests (supplementary material) | `forest_fixing.py`, then `forest_fixing_table.py` | `forest_fixing.csv` | about 1 min |
+| random precedence forests (in the supplementary material up to manuscript v2.3) | `forest_fixing.py`, then `forest_fixing_table.py` | `forest_fixing.csv` | about 1 min |
 | MineLib: screening of the ten instances (fixing by every method, HiGHS dual) | `minelib_screening.py <instance> --grid-only [--highs]` | `minelib_screening/`, `minelib_screening_highs/` | about 2 h in all; with `--highs` about 14 h, up to 40 min per case |
-| MineLib: fixing campaign, 750 runs: 552 executed, 198 reconstructed (two tables and text; supplement) | `campaign/run_campaign.sh all`, then `campaign/tables.py` | `campaign/results/` | about 12 h with 6 runs at once (552 Gurobi runs) |
+| MineLib: fixing campaign, 750 runs: 552 executed, 198 reconstructed (two tables and text) | `campaign/run_campaign.sh all`, then `campaign/tables.py` | `campaign/results/` | about 12 h with 6 runs at once (552 Gurobi runs) |
 | figures | `make_figures.py` | all of the above | seconds |
 
 The arguments of every script are in the [`Makefile`](../Makefile). The

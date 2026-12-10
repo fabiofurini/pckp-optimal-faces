@@ -10,7 +10,7 @@
 |---|---|
 | canonical macroitem sequence, LP at any capacity, canonical dual | [`macroitems/path.py`](../macroitems/path.py), [`macroitems/closure.py`](../macroitems/closure.py) |
 | strongest reduced costs over the dual optimal face, reference implementation (one maximum closure per item) | [`macroitems/dual.py`](../macroitems/dual.py) |
-| the same, fast, in C++: one maximum flow per region, then one augmentation per item in its residual network (*Implementation* paragraph of the paper; [details](engine.md)) | [`macroitems/cpp/rc_engine.cpp`](../macroitems/cpp/rc_engine.cpp), called through [`macroitems/fastrc.py`](../macroitems/fastrc.py) |
+| the same, fast, in C++: one maximum flow per region, then one augmentation per item in its residual network (Section 5.1 of the paper, `sec:implementation`; [details](engine.md)) | [`macroitems/cpp/rc_engine.cpp`](../macroitems/cpp/rc_engine.cpp), called through [`macroitems/fastrc.py`](../macroitems/fastrc.py) |
 | certified reduced-cost fixing: exact certificate of the canonical sequence, exact heuristic bound, fixing by canonical or strongest reduced costs (`full`, `selective`, `threshold`), 128-bit engine ([details](engine.md#certified-fixing-macroitemsfixingpy)) | [`macroitems/fixing.py`](../macroitems/fixing.py) |
 | optimal faces, inseparability classes | [`macroitems/faces.py`](../macroitems/faces.py), [`macroitems/classes.py`](../macroitems/classes.py) |
 | algorithms on precedence forests | [`macroitems/forests.py`](../macroitems/forests.py) |

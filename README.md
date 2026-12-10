@@ -1,4 +1,4 @@
-# Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation
+# The dual optimal face of the precedence-constrained knapsack LP relaxation: structure and reduced-cost fixing
 
 [![ci](https://github.com/fabiofurini/pckp-optimal-faces/actions/workflows/ci.yml/badge.svg)](https://github.com/fabiofurini/pckp-optimal-faces/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/fabiofurini/pckp-optimal-faces)](https://github.com/fabiofurini/pckp-optimal-faces/releases)
@@ -6,8 +6,8 @@
 
 **[Explore the interactive website ↗](https://fabiofurini.github.io/pckp-optimal-faces/)**: the ideas of the paper on an example you can change, ten MineLib instances with their macroitems and best plans, and every result in sortable tables.
 
-Replication package of the paper *Macroitems and optimal faces in the precedence-constrained
-knapsack LP relaxation* by
+Replication package of the paper *The dual optimal face of the precedence-constrained
+knapsack LP relaxation: structure and reduced-cost fixing* by
 **[Valerio Dose](https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd)**
 (Sapienza University of Rome),
 **[Fabio Furini](https://research.uniroma1.it/researcher/cd5c5d59189a3b16b8f0d51b4565cf33b30c99e8882ce25737b89370)**
@@ -68,8 +68,8 @@ passed to an integer programming solver.
 ## Quick start
 
 ```bash
-git clone --branch v1.1.1 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces
-cd pckp-optimal-faces  # release v1.1.1, the one cited by the paper
+git clone --branch v1.1.2 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces
+cd pckp-optimal-faces  # release v1.1.2, the one cited by the paper
 pip install -e ".[fast,test]"
 ./get_instances.sh    # benchmark and MineLib instances from their sources, checksummed
 make test             # the mathematical and engine tests, no solver needed

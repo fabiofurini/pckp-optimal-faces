@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper and code — Macroitems</title>
-<meta name="description" content="The paper, its authors, the replication package (release v1.1.1), the data and their licences.">
+<meta name="description" content="The paper, its authors, the replication package (release v1.1.2), the data and their licences.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -29,7 +29,7 @@
   <a class="back" href="index.html">← Home</a>
   <p class="eyebrow">Paper and code</p>
   <h1>The paper, the code, <em>the data.</em></h1>
-  <p class="lead">Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by Valerio Dose, Fabio Furini and Marco Locatelli.</p>
+  <p class="lead">The dual optimal face of the precedence-constrained knapsack LP relaxation: structure and reduced-cost fixing, by Valerio Dose, Fabio Furini and Marco Locatelli.</p>
 </section>
 <section class="wrap section">
   <div class="project">
@@ -40,13 +40,13 @@
       <p class="eyebrow" style="margin-top:46px">Code and data</p>
       <h2>The replication package.</h2>
       <p class="intro">Every experiment of the paper, its raw results, and the scripts that produce each table and number, with the code that produced them, released under the MIT licence.</p>
-      <pre class="code">git clone --branch v1.1.1 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces.git
+      <pre class="code">git clone --branch v1.1.2 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces.git
 cd pckp-optimal-faces
 pip install -e ".[fast,test]"
 ./get_instances.sh      # the benchmark instances, from their sources, checked
 make test               # mathematical and engine tests (no solver needed)
 make check              # every table regenerated from the raw results</pre>
-      <p>Release <a href="https://github.com/fabiofurini/pckp-optimal-faces/releases/tag/v1.1.1" style="text-decoration:underline;color:var(--red)">v1.1.1</a> is the version cited by the paper. Repository: <a href="https://github.com/fabiofurini/pckp-optimal-faces" style="text-decoration:underline;color:var(--red)">github.com/fabiofurini/pckp-optimal-faces</a>.</p>
+      <p>Release <a href="https://github.com/fabiofurini/pckp-optimal-faces/releases/tag/v1.1.2" style="text-decoration:underline;color:var(--red)">v1.1.2</a> is the version cited by the paper. Repository: <a href="https://github.com/fabiofurini/pckp-optimal-faces" style="text-decoration:underline;color:var(--red)">github.com/fabiofurini/pckp-optimal-faces</a>.</p>
     </div>
     <div class="authors">
       <p class="eyebrow">Authors</p>
@@ -75,9 +75,10 @@ make check              # every table regenerated from the raw results</pre>
   <p class="note" style="margin-top:0">Until the paper appears, please cite the replication package:</p>
   <pre class="cite">@software{dose_furini_locatelli_pckp_2026,
   author  = {Dose, Valerio and Furini, Fabio and Locatelli, Marco},
-  title   = {Macroitems and optimal faces in the precedence-constrained knapsack
-             {LP} relaxation: code and data},
-  version = {1.1.1},
+  title   = {Code and data of the paper ``The dual optimal face of the
+             precedence-constrained knapsack {LP} relaxation: structure and
+             reduced-cost fixing''},
+  version = {1.1.2},
   year    = {2026},
   url     = {https://github.com/fabiofurini/pckp-optimal-faces}
 }</pre>
@@ -85,7 +86,7 @@ make check              # every table regenerated from the raw results</pre>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>Macroitems and optimal faces in the precedence-constrained knapsack LP relaxation, by <a class="author" href="https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd" target="_blank" rel="noopener">V. Dose</a>, <a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">F. Furini</a> and <a class="author" href="https://personale.unipr.it/en/ugovdocenti/person/17378" target="_blank" rel="noopener">M. Locatelli</a>.</p>
+    <p>The dual optimal face of the precedence-constrained knapsack LP relaxation: structure and reduced-cost fixing, by <a class="author" href="https://research.uniroma1.it/researcher/aec4b08603a8f9aa932dff2b203bf2fee6de0a9699bd3540d70af6dd" target="_blank" rel="noopener">V. Dose</a>, <a class="author" href="https://fabiofurini.github.io/" target="_blank" rel="noopener">F. Furini</a> and <a class="author" href="https://personale.unipr.it/en/ugovdocenti/person/17378" target="_blank" rel="noopener">M. Locatelli</a>.</p>
     <p><a class="author" href="https://github.com/fabiofurini/pckp-optimal-faces">Code and data</a> · MIT licence</p>
   </div>
 </footer>

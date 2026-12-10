@@ -5,7 +5,7 @@
 This table maps every numbered statement of the paper that has a computational
 counterpart to the function that implements it and to the test that checks it.
 Statements are identified by their LaTeX `\label`, which does not change when the
-numbering does. The labels are those of manuscript v3.1, cited by release v1.1.1 (the supplementary material is a separate file); "suppl." marks a statement of the supplementary material. The
+numbering does. The labels are those of manuscript v3.1, cited by release v1.1.2 (the supplementary material is a separate file, with Sections S1 on the primal face and S2 on precedence forests); "suppl." marks a statement of the supplementary material. The
 numbers of the statements in the current manuscript are listed
 [at the end](#numbering).
 
@@ -102,11 +102,11 @@ and still check them; the labels below refer to the manuscript v2.3 (tag
 | strongest reduced costs on MineLib | `fix_variables` → `rc_engine.cpp:rc_tree128` (128-bit tree engine; every value of the campaign is exact, field `exact` of `experiments/campaign/results/runs.jsonl`) | `TFX:test_128_bit_engine_matches_64_bit_engine` |
 | `tab:minelib`, `tab:minelibcases` and the text of `sec:minelib` | `experiments/campaign/run.py` (one run), `run_campaign.sh`, `certify_incumbents.py`, `stats.py`, `tables.py` → `experiments/results/tables/campaign_*.tex`; the rows of `tab:minelibcases` as printed in v3.1 (with the median preprocessing time, and `*`, `**`, `--` for one, two, no solved run) by `tools/minelib_cases_table.py` → `experiments/results/tables/minelib_cases.tex` | `tools/check_tables.py` regenerates the tables from `experiments/campaign/results/runs.jsonl` and compares them with the committed ones (CI) |
 | random-forest experiment (in the manuscript up to v2.3, not in v3) | `experiments/forest_fixing.py`, `forest_fixing_table.py` → `experiments/results/tables/forest_fixing*.tex` | `tools/check_tables.py` (CI) |
-| PCKP benchmark numbers of `sec:benchmark` and `sec:implementation` | `experiments/literature_fixing.py`, `rc_timing.py`, `bb_fixing.py`, then `literature_fixing_table.py`, `bb_table.py` | `tools/check_tables.py` (CI) |
+| PCKP benchmark numbers of `sec:benchmark` | `experiments/literature_fixing.py`, `rc_timing.py`, `bb_fixing.py`, then `literature_fixing_table.py`, `bb_table.py` | `tools/check_tables.py` (CI) |
 
 ## Checks in the package and checks made later
 
-- **In the package (release v1.1.1).** The tests of `tests/` (`make test`,
+- **In the package (release v1.1.2).** The tests of `tests/` (`make test`,
   run by the CI), the integrity check of the frozen code
   (`tools/verify_snapshot.py`) and the regeneration of every table from the
   raw results (`tools/check_tables.py`). The tests and the library are a
