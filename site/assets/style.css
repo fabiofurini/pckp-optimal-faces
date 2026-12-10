@@ -400,7 +400,8 @@ a.ex-card .go{display:block;margin-top:14px;font-size:13px;color:var(--red)}
 /* authors under the page title */
 /* home page: short title as h1 (smaller than the other h1) and what it is about as a subtitle */
 h1.h1-paper{font-size:clamp(38px,4.4vw,60px);line-height:1.08;letter-spacing:-.035em}
-.h1-subtitle{font-family:var(--serif);font-size:clamp(20px,1.9vw,26px);line-height:1.25;letter-spacing:-.015em;margin:.4em 0 0;max-width:22em}
+.h1-subtitle{font-family:var(--serif);font-size:clamp(20px,1.9vw,26px);line-height:1.25;letter-spacing:-.015em;margin:.4em 0 0;max-width:22em;text-wrap:balance}
+.h1-subtitle abbr{text-decoration:none;cursor:help}
 .hero-authors{font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--ink);margin:18px 0 22px}
 .hero-authors a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 @media(max-width:760px){.hero-authors{font-size:17px}}
