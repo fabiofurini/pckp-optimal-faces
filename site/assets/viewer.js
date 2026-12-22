@@ -75,10 +75,10 @@
     $('v-gap').textContent = fmt(c.gap, c.gap < 0.1 ? 3 : 2) + '%';
     $('v-dug').textContent = fmt(dug);
     $('v-h').textContent = `${fmt(c.h - 1)} + θ`;
-    const t = g => c.time[g] === null ? 'not solved' : fmt(c.time[g], 1) + ' s';
-    $('v-runs').innerHTML = `<tr><td>Gurobi alone</td><td class="num">–</td><td class="num">${t('BASE')}</td></tr>` +
-      `<tr><td>canonical reduced costs</td><td class="num">${fmt(c.fixed['RC-H'], 1)}%</td><td class="num">${t('RC-H')}</td></tr>` +
-      `<tr><td>strongest reduced costs</td><td class="num">${fmt(c.fixed['BEST-H'], 1)}%</td><td class="num">${t('BEST-H')}</td></tr>`;
+    const t = g => c.time[g] !== null ? fmt(c.time[g], 1) + ' s' : (c.partial || {})[g] !== undefined ? fmt(c.partial[g], 1) + ' s, one seed' : 'not solved';
+    const row = (what, g) => `<tr><td>${what}</td><td class="num">${g === 'BASE' ? '–' : fmt(c.fixed[g], 1) + '%'}</td><td class="num">${t(g)}</td></tr>`;
+    $('v-runs').innerHTML = row('Gurobi alone', 'BASE') + row('UP', 'UP') + row('KNOWN', 'KNOWN-H') +
+      row('canonical', 'RC-H') + row('strongest', 'BEST-H') + row('<b>BESTK</b>', 'BESTK-H');
     $('m-stats').innerHTML = `<div><b>${fmt(mine.n)}</b><span>blocks</span></div><div><b>${fmt(mine.m)}</b><span>precedences</span></div>` +
       `<div><b>${fmt(mine.k)}</b><span>macroitems</span></div><div><b>${fmt(mine.q)}</b><span>of positive value</span></div>`;
     $('m-title').textContent = NAME(mine.name) + '.';

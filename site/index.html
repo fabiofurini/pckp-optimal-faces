@@ -59,8 +59,8 @@
     <span class="strip-intro">The study</span>
     <div><strong data-n="litInstances">23</strong><span>instances of the classical benchmark</span></div>
     <div><strong data-n="mines">10</strong><span>MineLib instances, <span data-n="blocks">530,890</span> blocks in all</span></div>
-    <div><strong data-n="guAllCases">50</strong><span>MineLib test cases — 5 configurations, 3 random seeds</span></div>
-    <div><strong>×<span data-n="guBestHSpeedup">2.38</span></strong><span>faster on the eight large MineLib instances after fixing (shifted geometric mean)</span></div>
+    <div><strong data-n="CasesAll">50</strong><span>MineLib test cases — 8 configurations, 2 random seeds</span></div>
+    <div><strong>×<span data-n="SpeedupBestKH">2.21</span></strong><span>faster on the eight large MineLib instances after fixing (shifted geometric mean)</span></div>
   </div>
 </div>
 
@@ -129,8 +129,8 @@
     </div>
     <div class="three" style="padding-top:0">
       <div><h3>Benchmark</h3><p>On the <span data-n="litInstances">23</span> instances of the classical benchmark, the dual solution returned by an LP solver fixes at most <span data-n="litZsolverMax">3.7</span>% of the items left out by the LP. With the optimal value as lower bound, the strongest reduced costs fix <span data-n="litTelZbestMin">38</span>–<span data-n="litTelZbestMax">95</span>% of them on the telecommunication instances, and up to <span data-n="litMinZbestMax">47</span>% on the mining ones.</p></div>
-      <div><h3>Mines</h3><p>On <span data-n="guInstances">8</span> large MineLib instances at five capacities (<span data-n="guCases">40</span> cases), fixing with a simple heuristic bound removes <span data-n="guBestHFixed">54.0</span>% of the variables on average, against <span data-n="guRcHFixed">5.1</span>% with the canonical reduced costs.</p></div>
-      <div><h3>Solver</h3><p>Gurobi then solves <span data-n="guBestHSolved">95</span> of <span data-n="guRuns">120</span> runs instead of <span data-n="guBaseSolved">84</span>, and the shifted geometric mean of the solution times, preprocessing included, drops by a factor of <span data-n="guBestHSpeedup">2.38</span>.</p></div>
+      <div><h3>Mines</h3><p>On <span data-n="largeMines">8</span> large MineLib instances at five capacities (<span data-n="Cases">40</span> cases), with a simple heuristic bound, the strongest reduced costs together with the ultimate pit and the closure-weight test fix <span data-n="FixBestKH">65.9</span>% of the variables on average, against <span data-n="FixKnownH">58.8</span>% with block pegging in their place and <span data-n="FixRcH">5.1</span>% with the canonical reduced costs.</p></div>
+      <div><h3>Solver</h3><p>Gurobi then solves <span data-n="SolvedBestKH">60</span> of <span data-n="Runs">80</span> runs instead of <span data-n="SolvedBase">46</span>, and the shifted geometric mean of the solution times, preprocessing included, drops by a factor of <span data-n="SpeedupBestKH">2.21</span>, against <span data-n="SpeedupKnownH">1.86</span> with block pegging.</p></div>
     </div>
     <p class="note"><a href="results.html">All the results, instance by instance →</a></p>
   </div>

@@ -290,3 +290,25 @@ A += ["\\bottomrule", "\\end{tabular}"]
 if True:
     open(os.path.join(PAPER, "tab_cases_v32.tex"), "w").write("\n".join(A) + "\n")
 print("\n".join(T))
+
+# ------------------------------------------------------------------ per-case data of the website (tools/build_site_data.py)
+SITE = {}
+for k in cases_all:
+    e = {"fixed": {}, "time": {}, "solved": {}}
+    for g in CONFIGS:
+        oc = [outcome(k[0], k[1], g, s) for s in SEEDS]
+        v = fixed(k, g)
+        e["fixed"][g] = None if v is None else round(v, 1)
+        if any(o is None for o in oc):
+            e["time"][g], e["solved"][g] = None, None
+            continue
+        ns = sum(o[0] for o in oc)
+        e["solved"][g] = ns
+        e["time"][g] = round(st.median(o[1] for o in oc), 1) if ns == len(SEEDS) else None
+        if 0 < ns < len(SEEDS):        # as Table A.1: the largest time of the solved seeds, marked
+            e.setdefault("partial", {})[g] = round(max(o[1] for o in oc if o[0]), 1)
+    e["easy"] = all(outcome(k[0], k[1], "BASE", s)[0] and outcome(k[0], k[1], "BASE", s)[1] <= 10 for s in SEEDS)
+    SITE[f"{k[0]} {k[1]}"] = e
+with open(os.path.join(PAPER, "cases_v32.json"), "w") as f:
+    json.dump({"seeds": list(SEEDS), "time_limit": TL, "configs": CONFIGS, "cases": SITE}, f, indent=1, sort_keys=True)
+    f.write("\n")

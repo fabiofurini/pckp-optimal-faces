@@ -4,9 +4,11 @@ ten MineLib mines of the campaign, with their macroitems and their best solution
     ./get_instances.sh                  # the MineLib instances (once)
     python tools/build_site_data.py     # writes site/data/site-data.js and site/data/mines/*.js
 
-Nothing is rerun.  The numbers quoted by the site are the macros of the paper, read from
-``experiments/results/tables/*_macros.tex``; the per-case results come from the raw results of
-the campaign (``experiments/campaign/results``).  For each mine the script computes the
+Nothing is rerun.  The numbers quoted by the site are the macros of version 3.2 of the paper, read
+from ``experiments/campaign_v32/tables`` and ``experiments/campaign_v32/benchmark_i5/tables``; the
+per-case results come from ``experiments/campaign_v32/tables/cases_v32.json`` (written by
+``analyze_v32.py`` from the raw results of the v3.2 campaign).  The best integer plans are those of
+the version 3.1 campaign (``experiments/campaign/results``), which define the strong lower bound.  For each mine the script computes the
 canonical sequence and certifies it in exact arithmetic (as the campaign does before fixing),
 and takes for each capacity the best solution of the campaign, the one that defines the
 strong lower bound in ``strong_lb.tsv``.  Each solution is checked again here (every
@@ -42,10 +44,12 @@ from forest_fixing_table import summarize as forest_summary                 # no
 from certify_incumbents import certify                                    # noqa: E402
 
 OUT = os.path.join(ROOT, "site", "data")
-TABLES = os.path.join(ROOT, "experiments", "results", "tables")
+V32 = os.path.join(ROOT, "experiments", "campaign_v32")
+TABLES = os.path.join(V32, "benchmark_i5", "tables")
+BENCH = os.path.join(V32, "benchmark_i5")
 CAMPAIGN = os.path.join(ROOT, "experiments", "campaign")
 MINELIB = os.path.join(ROOT, "instances_raw", "minelib")
-CONFIGS = ("BASE", "RC-H", "BEST-H", "RC-S", "BEST-S")
+CASES_V32 = json.load(open(os.path.join(V32, "tables", "cases_v32.json")))
 
 
 def macros():
@@ -55,6 +59,9 @@ def macros():
         if f.endswith("_macros.tex"):
             for name, val in re.findall(r"\\newcommand\{\\(\w+)\}\{\\gen\{(.*)\}\}", open(os.path.join(TABLES, f)).read()):
                 out[name] = val.replace("{,}", ",")
+    for f in ("numbers_v32_data.tex", "numbers_highs_i7.tex"):
+        for name, val in re.findall(r"\\newcommand\{\\(\w+)\}\{([^{}]*)\}", open(os.path.join(V32, "tables", f)).read()):
+            out[name] = val
     return out
 
 
@@ -68,7 +75,7 @@ def example():
 
 def benchmark():
     """Per instance of the PCKP benchmark: our results only (the data are not ours)."""
-    rows = [r for r in csv.DictReader(l for l in open(os.path.join(ROOT, "experiments", "results", "literature_fixing.csv"))
+    rows = [r for r in csv.DictReader(l for l in open(os.path.join(BENCH, "literature_fixing.csv"))
                                       if not l.startswith("#")) if r["status"] == "ok"]
     pct = lambda r, k: round(100 * int(r[k]) / int(r["Z"]), 1) if int(r["Z"]) else 0.0
     out = []
@@ -87,7 +94,7 @@ def forests():
     """The nine classes of random forests, aggregated and rounded exactly as in Table S1 of version v2.3 of the paper
     (experiments/forest_fixing_table.py): shares of the items of Z and F over the 30 instances of a class
     taken together, mean gaps, and the shares of instances with k0 > 1 and with no critical class."""
-    rows = [r for r in csv.DictReader(l for l in open(os.path.join(ROOT, "experiments", "results", "forest_fixing.csv"))
+    rows = [r for r in csv.DictReader(l for l in open(os.path.join(BENCH, "forest_fixing.csv"))
                                       if not l.startswith("#"))]
     out = []
     for s in forest_summary(rows)[0]:
@@ -154,16 +161,14 @@ def mine(name, cases, runs, strong):
         assert certify(inst, x, float(cap)) == s["exact"], (name, c["cap"])
         bits.append(np.packbits(x))
         xs.append(x)
-        key = lambda g, sd: runs[(name, c["cap"], g, sd)]
-        med = {g: stats.median_run([key(g, sd) for sd in stats.SEEDS]) for g in CONFIGS}
+        v32 = CASES_V32["cases"][f"{name} {c['cap']}"]
         out_cases.append({
             "alpha": c["alpha"], "c": float(cap) / scale, "h": h, "theta": float(theta),
             "zlp": float(zlp) / scale, "best": float(s["exact"]) / scale, "proven": s["proven"],
             "source": src, "dug": int(x.sum()), "inLP": int(np.sum(r_of < h - 1)),
             "gap": float(100 * (zlp - s["exact"]) / abs(s["exact"])),
-            "fixed": {g: round(stats.fixed_share(runs, c, g), 1) for g in CONFIGS},
-            "time": {g: (round(med[g]["time"], 1) if med[g]["outcome"] == "solved" else None) for g in CONFIGS},
-            "easy": stats.easy(runs, c)})
+            "fixed": v32["fixed"], "time": v32["time"], "solved": v32["solved"],
+            "partial": v32.get("partial", {}), "easy": v32["easy"]})
     # thumbnail: per column (x, y), the top of the model and the bottom of the best pit at alpha = 0.25
     X, Y = int(xyz[:, 0].max()) + 1, int(xyz[:, 1].max()) + 1
     top = np.zeros((X, Y), dtype=np.uint8)

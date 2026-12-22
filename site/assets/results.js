@@ -14,26 +14,33 @@ function sortable(table, rows, cols, initial){
 }
 document.addEventListener('DOMContentLoaded', () => {
   const t = (x, d = 1) => x === null || x === undefined ? '<span class="muted">not solved</span>' : fmt(x, d);
-  // summary of the campaign, as in Table 1 of the paper
-  const cfg = [['BASE', 'Base', 'Gurobi alone'], ['RC-H', 'RcH', 'canonical reduced costs, heuristic bound'], ['BEST-H', 'BestH', 'strongest reduced costs, heuristic bound'],
+  // summary of the campaign, as in Table 2 of the paper
+  const cfg = [['BASE', 'Base', 'Gurobi alone'], ['UP', 'Up', 'ultimate pit'],
+               ['KNOWN-H', 'KnownH', 'ultimate pit, closure-weight test, block pegging'],
+               ['RC-H', 'RcH', 'canonical reduced costs, heuristic bound'], ['BEST-H', 'BestH', 'strongest reduced costs, heuristic bound'],
+               ['BESTK-H', 'BestKH', 'ultimate pit, closure-weight test, strongest reduced costs'],
                ['RC-S', 'RcS', 'canonical reduced costs, strong bound'], ['BEST-S', 'BestS', 'strongest reduced costs, strong bound']];
   document.querySelector('#summary tbody').innerHTML = cfg.map(([g, k, what]) =>
-    `<tr><td>${what}</td><td class="num">${g === 'BASE' ? '–' : M['gu' + k + 'Fixed'] + '%'}</td><td class="num">${g === 'BASE' ? '–' : M['gu' + k + 'Prep'] + ' s'}</td><td class="num">${M['gu' + k + 'Solved']} / ${M.guRuns}</td>` +
-    `<td class="num">${M['gu' + k + 'Sgm']} s</td><td class="num">${g === 'BASE' ? '–' : '×' + M['gu' + k + 'Speedup']}</td></tr>`).join('');
-  // the 50 cases
+    `<tr><td>${g === 'BESTK-H' ? '<b>' + what + '</b>' : what}</td><td class="num">${g === 'BASE' ? '–' : M['Fix' + k] + '%'}</td><td class="num">${g === 'BASE' ? '–' : M['Prep' + k] + ' s'}</td><td class="num">${M['Solved' + k]} / ${M.Runs}</td>` +
+    `<td class="num">${M['Sgm' + k]} s</td><td class="num">${g === 'BASE' ? '–' : '×' + M['Speedup' + k]}</td></tr>`).join('');
+  // the 50 cases, as in Table A.1 of the paper
   const cases = [];
   for (const m of D.mines) for (const c of m.cases) cases.push(Object.assign({mine: m.name, n: m.n, small: m.n < 10000}, c));
-  const fastest = c => { const v = ['BASE', 'RC-H', 'BEST-H'].map(g => c.time[g]).filter(x => x !== null); return v.length ? Math.min(...v) : null; };
-  const tcell = g => c => { const v = c.time[g]; return v !== null && v === fastest(c) ? `<b>${fmt(v, 1)}</b>` : t(v); };
+  const T = ['BASE', 'KNOWN-H', 'BESTK-H'];
+  const fastest = c => { const v = T.map(g => c.time[g]).filter(x => x !== null); return v.length > 1 ? Math.min(...v) : null; };
+  const tcell = g => c => { const v = c.time[g]; if (v !== null) return v === fastest(c) ? `<b>${fmt(v, 1)}</b>` : fmt(v, 1);
+    const p = (c.partial || {})[g]; return p !== undefined ? fmt(p, 1) + '*' : t(null); };
+  const fcell = g => c => fmt(c.fixed[g], 1) + '%';
   sortable(document.getElementById('cases'), cases, [
-    {label: 'Mine', get: c => c.mine, show: c => `<a href="viewer.html?mine=${c.mine}&alpha=${c.alpha}" style="text-decoration:underline">${NAME(c.mine)}</a>${c.small ? ' <span class="muted">*</span>' : ''}`},
+    {label: 'Mine', get: c => c.mine, show: c => `<a href="viewer.html?mine=${c.mine}&alpha=${c.alpha}" style="text-decoration:underline">${NAME(c.mine)}</a>${c.small ? ' <span class="muted">†</span>' : ''}`},
     {label: '<span style="text-transform:none">α</span>', num: true, get: c => c.alpha},
     {label: 'Blocks', num: true, get: c => c.n, show: c => fmt(c.n)},
-    {label: 'Fixed, canonical', num: true, get: c => c.fixed['RC-H'], show: c => fmt(c.fixed['RC-H'], 1) + '%'},
-    {label: 'Fixed, strongest', num: true, get: c => c.fixed['BEST-H'], show: c => fmt(c.fixed['BEST-H'], 1) + '%'},
-    {label: 'Gurobi alone (s)', num: true, get: c => c.time.BASE, show: tcell('BASE'), title: 'median of three seeds'},
-    {label: 'canonical (s)', num: true, get: c => c.time['RC-H'], show: tcell('RC-H')},
-    {label: 'strongest (s)', num: true, get: c => c.time['BEST-H'], show: tcell('BEST-H')},
+    {label: 'Fixed, UP', num: true, get: c => c.fixed.UP, show: fcell('UP')},
+    {label: 'KNOWN', num: true, get: c => c.fixed['KNOWN-H'], show: fcell('KNOWN-H')},
+    {label: 'BESTK', num: true, get: c => c.fixed['BESTK-H'], show: c => `<b>${fcell('BESTK-H')(c)}</b>`},
+    {label: 'Gurobi alone (s)', num: true, get: c => c.time.BASE, show: tcell('BASE'), title: 'mean of two seeds'},
+    {label: 'KNOWN (s)', num: true, get: c => c.time['KNOWN-H'], show: tcell('KNOWN-H')},
+    {label: 'BESTK (s)', num: true, get: c => c.time['BESTK-H'], show: tcell('BESTK-H')},
     {label: 'Gap', num: true, get: c => c.gap, show: c => fmt(c.gap, 3) + '%', title: 'between the best fractional value and the best integer plan'},
     {label: 'Best plan', get: c => c.proven ? 0 : 1, show: c => c.proven ? '<span class="st optimal">proven</span>' : '<span class="st best">best found</span>'},
   ]);

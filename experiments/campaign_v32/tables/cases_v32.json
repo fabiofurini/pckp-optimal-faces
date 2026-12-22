@@ -1,0 +1,1675 @@
+{
+ "cases": {
+  "kd f0.05": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 28.8,
+    "BEST-S": 44.1,
+    "BESTK-H": 38.4,
+    "KNOWN-H": 31.1,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 14.1
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 0,
+    "BEST-S": 0,
+    "BESTK-H": 0,
+    "KNOWN-H": 0,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": null,
+    "BEST-S": null,
+    "BESTK-H": null,
+    "KNOWN-H": null,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "kd f0.1": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 35.0,
+    "BEST-S": 75.1,
+    "BESTK-H": 43.5,
+    "KNOWN-H": 35.2,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 14.1
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 89.4,
+    "BEST-H": 64.5,
+    "BEST-S": 11.3,
+    "BESTK-H": 67.2,
+    "KNOWN-H": 43.5,
+    "RC-H": 90.9,
+    "RC-S": 73.2,
+    "UP": 86.6
+   }
+  },
+  "kd f0.25": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 91.4,
+    "BEST-S": 97.3,
+    "BESTK-H": 91.6,
+    "KNOWN-H": 77.9,
+    "RC-H": 18.1,
+    "RC-S": 59.4,
+    "UP": 14.1
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 0,
+    "BEST-S": 0,
+    "BESTK-H": 0,
+    "KNOWN-H": 0,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": null,
+    "BEST-S": null,
+    "BESTK-H": null,
+    "KNOWN-H": null,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "kd f0.5": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 71.8,
+    "BEST-S": 98.5,
+    "BESTK-H": 76.5,
+    "KNOWN-H": 65.2,
+    "RC-H": 0.0,
+    "RC-S": 76.9,
+    "UP": 14.1
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 25.3,
+    "BEST-H": 12.3,
+    "BEST-S": 25.7,
+    "BESTK-H": 11.8,
+    "KNOWN-H": 8.5,
+    "RC-H": 26.9,
+    "RC-S": 5.9,
+    "UP": 30.5
+   }
+  },
+  "kd f0.75": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 0.8,
+    "BEST-S": 51.2,
+    "BESTK-H": 14.9,
+    "KNOWN-H": 14.1,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 14.1
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 259.1,
+    "BEST-H": 263.3,
+    "BEST-S": 93.4,
+    "BESTK-H": 269.2,
+    "KNOWN-H": 284.8,
+    "RC-H": 260.3,
+    "RC-S": 260.5,
+    "UP": 292.5
+   }
+  },
+  "marvin f0.05": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 54.3,
+    "BEST-S": 71.2,
+    "BESTK-H": 87.9,
+    "KNOWN-H": 87.5,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 84.0
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 22.1,
+    "BEST-H": 20.0,
+    "BEST-S": 14.2,
+    "BESTK-H": 18.2,
+    "KNOWN-H": 18.8,
+    "RC-H": 25.2,
+    "RC-S": 25.1,
+    "UP": 22.1
+   }
+  },
+  "marvin f0.1": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 48.2,
+    "BEST-S": 73.3,
+    "BESTK-H": 86.4,
+    "KNOWN-H": 85.9,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 84.0
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 26.6,
+    "BEST-H": 24.6,
+    "BEST-S": 13.1,
+    "BESTK-H": 22.3,
+    "KNOWN-H": 22.2,
+    "RC-H": 29.3,
+    "RC-S": 29.3,
+    "UP": 26.0
+   }
+  },
+  "marvin f0.25": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 67.3,
+    "BEST-S": 91.7,
+    "BESTK-H": 90.0,
+    "KNOWN-H": 86.7,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 84.0
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 18.7,
+    "BEST-H": 7.4,
+    "BEST-S": 4.2,
+    "BESTK-H": 8.4,
+    "KNOWN-H": 8.4,
+    "RC-H": 21.4,
+    "RC-S": 21.3,
+    "UP": 15.5
+   }
+  },
+  "marvin f0.5": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 75.3,
+    "BEST-S": 95.9,
+    "BESTK-H": 93.0,
+    "KNOWN-H": 89.8,
+    "RC-H": 0.0,
+    "RC-S": 86.9,
+    "UP": 84.0
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 12.5,
+    "BEST-H": 4.2,
+    "BEST-S": 3.6,
+    "BESTK-H": 4.8,
+    "KNOWN-H": 5.3,
+    "RC-H": 15.2,
+    "RC-S": 4.6,
+    "UP": 10.0
+   }
+  },
+  "marvin f0.75": {
+   "easy": true,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 81.6,
+    "BEST-S": 94.7,
+    "BESTK-H": 95.6,
+    "KNOWN-H": 93.1,
+    "RC-H": 0.0,
+    "RC-S": 81.0,
+    "UP": 84.0
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 9.2,
+    "BEST-H": 4.1,
+    "BEST-S": 3.8,
+    "BESTK-H": 4.5,
+    "KNOWN-H": 4.7,
+    "RC-H": 11.8,
+    "RC-S": 5.3,
+    "UP": 8.0
+   }
+  },
+  "mclaughlin_limit f0.05": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 21.4,
+    "BEST-S": 21.4,
+    "BESTK-H": 23.2,
+    "KNOWN-H": 18.6,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 2.2
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 0,
+    "BEST-S": 0,
+    "BESTK-H": 0,
+    "KNOWN-H": 0,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": null,
+    "BEST-S": null,
+    "BESTK-H": null,
+    "KNOWN-H": null,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "mclaughlin_limit f0.1": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 80.7,
+    "BEST-S": 99.7,
+    "BESTK-H": 81.1,
+    "KNOWN-H": 74.5,
+    "RC-H": 0.0,
+    "RC-S": 98.3,
+    "UP": 2.2
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 0,
+    "RC-S": 2,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": 25.0,
+    "BEST-S": 23.9,
+    "BESTK-H": 27.5,
+    "KNOWN-H": 29.7,
+    "RC-H": null,
+    "RC-S": 23.6,
+    "UP": null
+   }
+  },
+  "mclaughlin_limit f0.25": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 34.2,
+    "BEST-S": 98.0,
+    "BESTK-H": 35.7,
+    "KNOWN-H": 21.3,
+    "RC-H": 0.0,
+    "RC-S": 80.8,
+    "UP": 2.2
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 0,
+    "BEST-S": 2,
+    "BESTK-H": 0,
+    "KNOWN-H": 0,
+    "RC-H": 0,
+    "RC-S": 2,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": null,
+    "BEST-S": 25.8,
+    "BESTK-H": null,
+    "KNOWN-H": null,
+    "RC-H": null,
+    "RC-S": 228.1,
+    "UP": null
+   }
+  },
+  "mclaughlin_limit f0.5": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 67.8,
+    "BEST-S": 92.2,
+    "BESTK-H": 68.6,
+    "KNOWN-H": 52.2,
+    "RC-H": 0.0,
+    "RC-S": 12.0,
+    "UP": 2.2
+   },
+   "partial": {
+    "KNOWN-H": 163.0
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 1,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": 116.1,
+    "BEST-S": 29.1,
+    "BESTK-H": 118.6,
+    "KNOWN-H": null,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "mclaughlin_limit f0.75": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 68.0,
+    "BEST-S": 97.6,
+    "BESTK-H": 69.2,
+    "KNOWN-H": 52.2,
+    "RC-H": 0.0,
+    "RC-S": 52.8,
+    "UP": 2.2
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 0,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": 124.3,
+    "BEST-S": 28.6,
+    "BESTK-H": 114.8,
+    "KNOWN-H": null,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "newman1 f0.05": {
+   "easy": true,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 94.1,
+    "BEST-S": 98.6,
+    "BESTK-H": 94.2,
+    "KNOWN-H": 88.4,
+    "RC-H": 1.2,
+    "RC-S": 96.7,
+    "UP": 0.1
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 0.1,
+    "BEST-H": 0.4,
+    "BEST-S": 0.4,
+    "BESTK-H": 0.4,
+    "KNOWN-H": 0.4,
+    "RC-H": 0.4,
+    "RC-S": 0.4,
+    "UP": 0.5
+   }
+  },
+  "newman1 f0.1": {
+   "easy": true,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 2.1,
+    "BEST-S": 10.0,
+    "BESTK-H": 47.1,
+    "KNOWN-H": 45.9,
+    "RC-H": 0.0,
+    "RC-S": 1.0,
+    "UP": 0.1
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 0.1,
+    "BEST-H": 0.5,
+    "BEST-S": 0.4,
+    "BESTK-H": 0.4,
+    "KNOWN-H": 0.4,
+    "RC-H": 0.5,
+    "RC-S": 0.4,
+    "UP": 0.4
+   }
+  },
+  "newman1 f0.25": {
+   "easy": true,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 0.0,
+    "BEST-S": 0.0,
+    "BESTK-H": 28.3,
+    "KNOWN-H": 28.3,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 0.1
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 0.7,
+    "BEST-H": 1.0,
+    "BEST-S": 1.0,
+    "BESTK-H": 0.9,
+    "KNOWN-H": 0.9,
+    "RC-H": 1.0,
+    "RC-S": 1.0,
+    "UP": 0.9
+   }
+  },
+  "newman1 f0.5": {
+   "easy": true,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 0.0,
+    "BEST-S": 0.0,
+    "BESTK-H": 12.5,
+    "KNOWN-H": 12.5,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 0.1
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 0.3,
+    "BEST-H": 0.7,
+    "BEST-S": 0.6,
+    "BESTK-H": 0.6,
+    "KNOWN-H": 0.6,
+    "RC-H": 0.7,
+    "RC-S": 0.6,
+    "UP": 0.7
+   }
+  },
+  "newman1 f0.75": {
+   "easy": true,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 0.0,
+    "BEST-S": 0.0,
+    "BESTK-H": 3.6,
+    "KNOWN-H": 3.6,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 0.1
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 0.9,
+    "BEST-H": 1.2,
+    "BEST-S": 1.2,
+    "BESTK-H": 1.0,
+    "KNOWN-H": 1.0,
+    "RC-H": 1.2,
+    "RC-S": 1.2,
+    "UP": 1.1
+   }
+  },
+  "p4hd f0.05": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 95.2,
+    "BEST-S": 99.9,
+    "BESTK-H": 96.3,
+    "KNOWN-H": 90.1,
+    "RC-H": 26.2,
+    "RC-S": 99.4,
+    "UP": 29.6
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 551.3,
+    "BEST-H": 7.2,
+    "BEST-S": 6.8,
+    "BESTK-H": 6.9,
+    "KNOWN-H": 6.9,
+    "RC-H": 414.7,
+    "RC-S": 6.9,
+    "UP": 482.4
+   }
+  },
+  "p4hd f0.1": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 74.8,
+    "BEST-S": 99.5,
+    "BESTK-H": 79.4,
+    "KNOWN-H": 71.9,
+    "RC-H": 0.0,
+    "RC-S": 96.0,
+    "UP": 29.6
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 52.0,
+    "BEST-H": 7.2,
+    "BEST-S": 7.0,
+    "BESTK-H": 7.0,
+    "KNOWN-H": 8.4,
+    "RC-H": 51.1,
+    "RC-S": 6.2,
+    "UP": 535.2
+   }
+  },
+  "p4hd f0.25": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 3.6,
+    "BEST-S": 88.5,
+    "BESTK-H": 30.7,
+    "KNOWN-H": 29.6,
+    "RC-H": 0.0,
+    "RC-S": 1.8,
+    "UP": 29.6
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 143.6,
+    "BEST-H": 567.6,
+    "BEST-S": 8.5,
+    "BESTK-H": 505.1,
+    "KNOWN-H": 539.1,
+    "RC-H": 147.4,
+    "RC-S": 144.6,
+    "UP": 556.2
+   }
+  },
+  "p4hd f0.5": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 2.8,
+    "BEST-S": 37.3,
+    "BESTK-H": 30.8,
+    "KNOWN-H": 29.6,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 29.6
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 0,
+    "BEST-S": 0,
+    "BESTK-H": 0,
+    "KNOWN-H": 0,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": null,
+    "BEST-S": null,
+    "BESTK-H": null,
+    "KNOWN-H": null,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "p4hd f0.75": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 72.3,
+    "BEST-S": 99.5,
+    "BESTK-H": 80.6,
+    "KNOWN-H": 63.8,
+    "RC-H": 0.0,
+    "RC-S": 95.6,
+    "UP": 29.6
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 77.6,
+    "BEST-H": 10.0,
+    "BEST-S": 7.2,
+    "BESTK-H": 10.2,
+    "KNOWN-H": 15.2,
+    "RC-H": 85.8,
+    "RC-S": 7.7,
+    "UP": 239.0
+   }
+  },
+  "sm2 f0.05": {
+   "easy": true,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 88.7,
+    "BEST-S": 98.7,
+    "BESTK-H": 93.0,
+    "KNOWN-H": 92.1,
+    "RC-H": 0.0,
+    "RC-S": 97.5,
+    "UP": 81.4
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 1.3,
+    "BEST-H": 4.9,
+    "BEST-S": 4.4,
+    "BESTK-H": 4.7,
+    "KNOWN-H": 4.4,
+    "RC-H": 5.0,
+    "RC-S": 4.5,
+    "UP": 4.7
+   }
+  },
+  "sm2 f0.1": {
+   "easy": true,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 98.3,
+    "BEST-S": 99.8,
+    "BESTK-H": 98.4,
+    "KNOWN-H": 98.0,
+    "RC-H": 96.2,
+    "RC-S": 99.6,
+    "UP": 81.4
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 1.5,
+    "BEST-H": 6.1,
+    "BEST-S": 6.0,
+    "BESTK-H": 5.7,
+    "KNOWN-H": 5.5,
+    "RC-H": 6.0,
+    "RC-S": 5.3,
+    "UP": 5.9
+   }
+  },
+  "sm2 f0.25": {
+   "easy": true,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 35.2,
+    "BEST-S": 98.5,
+    "BESTK-H": 81.7,
+    "KNOWN-H": 81.6,
+    "RC-H": 0.0,
+    "RC-S": 95.7,
+    "UP": 81.4
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 1.9,
+    "BEST-H": 5.8,
+    "BEST-S": 4.8,
+    "BESTK-H": 5.6,
+    "KNOWN-H": 5.1,
+    "RC-H": 6.5,
+    "RC-S": 4.7,
+    "UP": 5.1
+   }
+  },
+  "sm2 f0.5": {
+   "easy": true,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 89.3,
+    "BEST-S": 99.1,
+    "BESTK-H": 93.3,
+    "KNOWN-H": 90.9,
+    "RC-H": 0.7,
+    "RC-S": 97.0,
+    "UP": 81.4
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 1.4,
+    "BEST-H": 5.4,
+    "BEST-S": 5.1,
+    "BESTK-H": 5.4,
+    "KNOWN-H": 4.8,
+    "RC-H": 5.7,
+    "RC-S": 4.9,
+    "UP": 5.2
+   }
+  },
+  "sm2 f0.75": {
+   "easy": true,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 92.4,
+    "BEST-S": 99.5,
+    "BESTK-H": 95.5,
+    "KNOWN-H": 93.5,
+    "RC-H": 3.0,
+    "RC-S": 98.1,
+    "UP": 81.4
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 1.1,
+    "BEST-H": 4.8,
+    "BEST-S": 5.0,
+    "BESTK-H": 4.8,
+    "KNOWN-H": 4.7,
+    "RC-H": 5.2,
+    "RC-S": 4.9,
+    "UP": 4.9
+   }
+  },
+  "w23 f0.05": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 85.7,
+    "BEST-S": 99.6,
+    "BESTK-H": 89.3,
+    "KNOWN-H": 85.5,
+    "RC-H": 0.0,
+    "RC-S": 97.0,
+    "UP": 33.9
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 51.8,
+    "BEST-H": 14.4,
+    "BEST-S": 10.4,
+    "BESTK-H": 15.1,
+    "KNOWN-H": 15.9,
+    "RC-H": 59.7,
+    "RC-S": 18.7,
+    "UP": 40.1
+   }
+  },
+  "w23 f0.1": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 74.4,
+    "BEST-S": 99.1,
+    "BESTK-H": 81.2,
+    "KNOWN-H": 75.6,
+    "RC-H": 0.0,
+    "RC-S": 51.3,
+    "UP": 33.9
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 112.9,
+    "BEST-H": 21.2,
+    "BEST-S": 18.4,
+    "BESTK-H": 17.2,
+    "KNOWN-H": 29.8,
+    "RC-H": 120.8,
+    "RC-S": 47.0,
+    "UP": 84.3
+   }
+  },
+  "w23 f0.25": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 0.4,
+    "BEST-S": 20.5,
+    "BESTK-H": 35.0,
+    "KNOWN-H": 35.0,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 33.9
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 0,
+    "BEST-S": 0,
+    "BESTK-H": 0,
+    "KNOWN-H": 0,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": null,
+    "BEST-S": null,
+    "BESTK-H": null,
+    "KNOWN-H": null,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "w23 f0.5": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 0.0,
+    "BEST-S": 5.3,
+    "BESTK-H": 33.9,
+    "KNOWN-H": 33.9,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 33.9
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 0,
+    "BEST-S": 0,
+    "BESTK-H": 0,
+    "KNOWN-H": 0,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": null,
+    "BEST-S": null,
+    "BESTK-H": null,
+    "KNOWN-H": null,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "w23 f0.75": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 60.9,
+    "BEST-S": 99.3,
+    "BESTK-H": 75.9,
+    "KNOWN-H": 55.9,
+    "RC-H": 0.0,
+    "RC-S": 48.1,
+    "UP": 33.9
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 521.7,
+    "BEST-H": 24.0,
+    "BEST-S": 11.6,
+    "BESTK-H": 25.3,
+    "KNOWN-H": 58.0,
+    "RC-H": 530.2,
+    "RC-S": 261.1,
+    "UP": 421.0
+   }
+  },
+  "zuck_large f0.05": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 95.2,
+    "BEST-S": 99.8,
+    "BESTK-H": 95.2,
+    "KNOWN-H": 87.8,
+    "RC-H": 31.7,
+    "RC-S": 99.0,
+    "UP": 0.0
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 146.9,
+    "BEST-H": 16.2,
+    "BEST-S": 15.5,
+    "BESTK-H": 16.5,
+    "KNOWN-H": 15.7,
+    "RC-H": 82.9,
+    "RC-S": 15.1,
+    "UP": 159.3
+   }
+  },
+  "zuck_large f0.1": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 95.9,
+    "BEST-S": 99.1,
+    "BESTK-H": 95.9,
+    "KNOWN-H": 87.4,
+    "RC-H": 27.3,
+    "RC-S": 91.4,
+    "UP": 0.0
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 0,
+    "BEST-S": 0,
+    "BESTK-H": 0,
+    "KNOWN-H": 0,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": null,
+    "BEST-S": null,
+    "BESTK-H": null,
+    "KNOWN-H": null,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "zuck_large f0.25": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 8.4,
+    "BEST-S": 32.0,
+    "BESTK-H": 8.4,
+    "KNOWN-H": 2.9,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 0.0
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 0,
+    "BEST-S": 0,
+    "BESTK-H": 0,
+    "KNOWN-H": 0,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": null,
+    "BEST-S": null,
+    "BESTK-H": null,
+    "KNOWN-H": null,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "zuck_large f0.5": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 82.3,
+    "BEST-S": 99.7,
+    "BESTK-H": 82.3,
+    "KNOWN-H": 66.4,
+    "RC-H": 0.0,
+    "RC-S": 90.3,
+    "UP": 0.0
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 0,
+    "RC-S": 2,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": 23.2,
+    "BEST-S": 19.0,
+    "BESTK-H": 23.2,
+    "KNOWN-H": 29.6,
+    "RC-H": null,
+    "RC-S": 25.4,
+    "UP": null
+   }
+  },
+  "zuck_large f0.75": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 44.8,
+    "BEST-S": 99.6,
+    "BESTK-H": 44.8,
+    "KNOWN-H": 24.8,
+    "RC-H": 0.0,
+    "RC-S": 97.8,
+    "UP": 0.0
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 0,
+    "RC-S": 2,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": 93.8,
+    "BEST-S": 17.6,
+    "BESTK-H": 94.4,
+    "KNOWN-H": 195.4,
+    "RC-H": null,
+    "RC-S": 18.2,
+    "UP": null
+   }
+  },
+  "zuck_medium f0.05": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 9.5,
+    "BEST-S": 31.1,
+    "BESTK-H": 40.3,
+    "KNOWN-H": 40.2,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 6.5
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 165.3,
+    "BEST-H": 164.8,
+    "BEST-S": 134.5,
+    "BESTK-H": 63.8,
+    "KNOWN-H": 54.0,
+    "RC-H": 169.9,
+    "RC-S": 169.8,
+    "UP": 158.9
+   }
+  },
+  "zuck_medium f0.1": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 4.9,
+    "BEST-S": 10.9,
+    "BESTK-H": 31.3,
+    "KNOWN-H": 31.3,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 6.5
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 0,
+    "BEST-S": 0,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": null,
+    "BEST-S": null,
+    "BESTK-H": 361.7,
+    "KNOWN-H": 377.5,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "zuck_medium f0.25": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 0.8,
+    "BEST-S": 6.5,
+    "BESTK-H": 20.1,
+    "KNOWN-H": 20.1,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 6.5
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 0,
+    "BEST-S": 0,
+    "BESTK-H": 0,
+    "KNOWN-H": 0,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": null,
+    "BEST-S": null,
+    "BESTK-H": null,
+    "KNOWN-H": null,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "zuck_medium f0.5": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 45.7,
+    "BEST-S": 89.4,
+    "BESTK-H": 49.4,
+    "KNOWN-H": 12.7,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 6.5
+   },
+   "partial": {
+    "UP": 411.0
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 1
+   },
+   "time": {
+    "BASE": 371.4,
+    "BEST-H": 52.3,
+    "BEST-S": 8.2,
+    "BESTK-H": 64.1,
+    "KNOWN-H": 293.7,
+    "RC-H": 375.5,
+    "RC-S": 375.3,
+    "UP": null
+   }
+  },
+  "zuck_medium f0.75": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 73.2,
+    "BEST-S": 85.9,
+    "BESTK-H": 76.8,
+    "KNOWN-H": 65.9,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 6.5
+   },
+   "solved": {
+    "BASE": 0,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 0,
+    "RC-S": 0,
+    "UP": 0
+   },
+   "time": {
+    "BASE": null,
+    "BEST-H": 22.5,
+    "BEST-S": 10.0,
+    "BESTK-H": 33.5,
+    "KNOWN-H": 51.8,
+    "RC-H": null,
+    "RC-S": null,
+    "UP": null
+   }
+  },
+  "zuck_small f0.05": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 28.9,
+    "BEST-S": 49.7,
+    "BESTK-H": 33.1,
+    "KNOWN-H": 24.5,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 0.0
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 25.8,
+    "BEST-H": 15.3,
+    "BEST-S": 7.6,
+    "BESTK-H": 13.4,
+    "KNOWN-H": 18.3,
+    "RC-H": 26.9,
+    "RC-S": 26.9,
+    "UP": 24.3
+   }
+  },
+  "zuck_small f0.1": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 22.7,
+    "BEST-S": 51.0,
+    "BESTK-H": 25.3,
+    "KNOWN-H": 16.9,
+    "RC-H": 0.0,
+    "RC-S": 0.0,
+    "UP": 0.0
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 41.9,
+    "BEST-H": 17.3,
+    "BEST-S": 8.7,
+    "BESTK-H": 16.9,
+    "KNOWN-H": 34.0,
+    "RC-H": 42.8,
+    "RC-S": 42.8,
+    "UP": 46.0
+   }
+  },
+  "zuck_small f0.25": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 78.9,
+    "BEST-S": 93.0,
+    "BESTK-H": 78.9,
+    "KNOWN-H": 63.2,
+    "RC-H": 0.0,
+    "RC-S": 38.3,
+    "UP": 0.0
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 24.9,
+    "BEST-H": 1.8,
+    "BEST-S": 1.6,
+    "BESTK-H": 1.8,
+    "KNOWN-H": 2.0,
+    "RC-H": 26.1,
+    "RC-S": 13.3,
+    "UP": 25.6
+   }
+  },
+  "zuck_small f0.5": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 76.1,
+    "BEST-S": 94.4,
+    "BESTK-H": 76.1,
+    "KNOWN-H": 58.2,
+    "RC-H": 0.0,
+    "RC-S": 61.7,
+    "UP": 0.0
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 18.5,
+    "BEST-H": 1.7,
+    "BEST-S": 1.5,
+    "BESTK-H": 1.7,
+    "KNOWN-H": 2.2,
+    "RC-H": 19.6,
+    "RC-S": 3.2,
+    "UP": 18.9
+   }
+  },
+  "zuck_small f0.75": {
+   "easy": false,
+   "fixed": {
+    "BASE": 0.0,
+    "BEST-H": 75.7,
+    "BEST-S": 94.2,
+    "BESTK-H": 75.7,
+    "KNOWN-H": 60.8,
+    "RC-H": 0.0,
+    "RC-S": 39.5,
+    "UP": 0.0
+   },
+   "solved": {
+    "BASE": 2,
+    "BEST-H": 2,
+    "BEST-S": 2,
+    "BESTK-H": 2,
+    "KNOWN-H": 2,
+    "RC-H": 2,
+    "RC-S": 2,
+    "UP": 2
+   },
+   "time": {
+    "BASE": 11.7,
+    "BEST-H": 1.7,
+    "BEST-S": 1.4,
+    "BESTK-H": 1.8,
+    "KNOWN-H": 2.6,
+    "RC-H": 12.7,
+    "RC-S": 5.5,
+    "UP": 10.8
+   }
+  }
+ },
+ "configs": [
+  "BASE",
+  "UP",
+  "KNOWN-H",
+  "RC-H",
+  "BEST-H",
+  "BESTK-H",
+  "RC-S",
+  "BEST-S"
+ ],
+ "seeds": [
+  1,
+  2
+ ],
+ "time_limit": 600.0
+}

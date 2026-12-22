@@ -12,6 +12,7 @@ const M = D.macros || {};
   const mines = D.mines || [];
   const n = Object.assign({}, M, {
     mines: mines.length,
+    largeMines: mines.filter(m => m.n > 10000).length,
     blocks: fmt(mines.reduce((s, m) => s + m.n, 0)),
     arcs: fmt(mines.reduce((s, m) => s + m.m, 0)),
     macroitems: fmt(mines.reduce((s, m) => s + m.k, 0)),
