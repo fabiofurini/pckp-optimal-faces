@@ -37,22 +37,28 @@ passed to an integer programming solver.
 
 ## Key results
 
+Version 3.2 of the paper; raw results and machines in
+[`experiments/campaign_v32/`](experiments/campaign_v32).
+
 - **Speed.** The strongest reduced costs of all items of the 23 benchmark
-  instances take 2.3 s in total. Solving one maximum closure per item takes
-  125 s.
+  instances take 3.0 s in total. Solving one maximum closure per item takes
+  155 s (Intel Core i5-14500T).
 - **Fixing power.** Against the integer optimum, they fix 38–95 % of the null
-  region on the telecommunication instances. The dual optimum returned by
+  region on the telecommunication instances. The dual optimal solution returned by
   HiGHS fixes at most 3.7 %.
 - **Fixing before the solver.** On 40 open-pit cases (eight MineLib instances
-  at five capacities; Gurobi 13, one thread, 1800 s end to end, 3 seeds),
-  fixing with the strongest reduced costs and the macroitem heuristic fixes
-  54.0 % of the variables on average; the canonical reduced costs fix 5.1 %.
-  - The solved runs rise from 84 to 95 of 120.
-  - The shifted geometric mean of the times falls from 198.6 s to 83.4 s, a
-    speedup of 2.38. With the canonical reduced costs it is 217.8 s.
-  - The fixing is not beneficial on the cases that Gurobi solves in a few
-    seconds, nor on every hard one:
-    [details](docs/experiments.md#minelib-fixing-campaign).
+  at five capacities; Gurobi 13, one thread, 600 s end to end, 2 seeds, i5-14500T),
+  with the macroitem heuristic as lower bound:
+  - the ultimate pit, the closure-weight test and the strongest reduced costs fix
+    65.9 % of the variables, against 58.8 % with block pegging in place of the
+    strongest reduced costs;
+  - the shifted geometric mean of Gurobi's times falls from 149.1 s to 67.4 s
+    (speedup 2.21), against 80.2 s with block pegging (a factor of 1.19);
+  - the fixing does not pay off on the cases that Gurobi solves in a few
+    seconds: [details](experiments/campaign_v32/README.md).
+- **HiGHS** (separate experiment on an Intel Core i7-12700). On the 33 of 40 cases
+  in which HiGHS solves the LP within 1800 s, the reduced costs of its dual
+  optimal solution fix 7.8 % of the variables, the strongest ones 53.8 %.
 
 ## Documentation
 
@@ -61,6 +67,7 @@ passed to an integer programming solver.
 | [Architecture](docs/architecture.md) | the algorithmic framework, where each part lives, the provenance of the frozen code |
 | [Reproducing](docs/reproducing.md) | installation, the instances, the commands for every table, figure and experiment |
 | [Experiments and results](docs/experiments.md) | protocols and summary results |
+| [Experiments of version 3.2](experiments/campaign_v32/README.md) | the two machines, the classical fixing techniques, the campaign of the submitted version |
 | [Statements and tests](docs/correspondence.md) | each statement of the paper, the code that implements it and the test that checks it |
 | [C++ engine](docs/engine.md) | the incremental maximum-flow engine, its integer scaling, its measured times |
 | [Website](https://fabiofurini.github.io/pckp-optimal-faces/) | static site in [`site/`](site), published by GitHub Pages; its data are written by `tools/build_site_data.py` from the raw results (nothing is rerun) |
@@ -68,8 +75,8 @@ passed to an integer programming solver.
 ## Quick start
 
 ```bash
-git clone --branch v1.1.2 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces
-cd pckp-optimal-faces  # release v1.1.2, the one cited by the paper
+git clone --branch v1.2.0 --depth 1 https://github.com/fabiofurini/pckp-optimal-faces
+cd pckp-optimal-faces  # release v1.2.0, the one cited by the paper
 pip install -e ".[fast,test]"
 ./get_instances.sh    # benchmark and MineLib instances from their sources, checksummed
 make test             # the mathematical and engine tests, no solver needed

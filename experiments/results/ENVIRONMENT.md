@@ -1,5 +1,19 @@
 # Environment of the reported runs
 
+The experiments were run on two machines, independently: no number of the
+paper combines measurements of both.
+
+| paper version | machine | results |
+|---|---|---|
+| **3.2 (submitted)** | Intel Core i5-14500T, 14 GB | [`../campaign_v32/`](../campaign_v32): MineLib campaign with the classical fixing techniques, static counts, PCKP benchmark, random forests, branch and bound |
+| **3.2 (submitted)** | Intel Core i7-12700, 32 GB | [`minelib_screening_highs/`](minelib_screening_highs) and [`../campaign/results/runs.jsonl`](../campaign/results/runs.jsonl): comparison with the dual optimal solution of HiGHS only (Section 6.3) |
+| 3.1 (release v1.1.2) | both, as below | the files of this folder and [`../campaign/results/`](../campaign/results) |
+
+The environment of the version 3.2 runs on the i5 is in
+[`../campaign_v32/README.md`](../campaign_v32/README.md). The rest of this page
+describes the runs of version 3.1.
+
+
 All runs use **one thread**. The first line or lines of each CSV record the
 software versions and the platform of the run.
 

@@ -2,6 +2,11 @@
 
 # Experiments and results
 
+> **Version 3.2 of the paper.** The experiments of the submitted version, with
+> the classical fixing techniques and the machine of each result, are described
+> in [`experiments/campaign_v32/`](../experiments/campaign_v32/README.md). This
+> page describes the experiments of version 3.1 (release v1.1.2).
+
 Contents:
 - [PCKP benchmark](#pckp-benchmark)
 - [Random precedence forests](#random-precedence-forests)
