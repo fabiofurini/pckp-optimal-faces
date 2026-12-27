@@ -51,7 +51,8 @@ Block pegging is computed in floating point with a relative safety margin of
 | [`all_i7.jsonl`](all_i7.jsonl) | the static counts, 50 cases × 2 lower bounds |
 | [`screening_i7/`](screening_i7) | `minelib_screening.py --grid-only`: maximum flows and seconds of the fixing phase |
 | [`benchmark_i7/`](benchmark_i7) | `make experiments-benchmark`: PCKP benchmark, random forests, branch and bound |
-| [`analyze_v32.py`](analyze_v32.py) | writes `tables/numbers_v32_data.tex`, `tab_minelib_v32.tex`, `tab_cases_v32.tex` |
+| [`analyze_v32.py`](analyze_v32.py) | writes `tables/numbers_v32_data.tex`, `tab_minelib_v32.tex` (Table 2), `tab_cases_v32.tex` (Table A.1) |
+| [`fig_profiles_v32.py`](fig_profiles_v32.py) | writes `tables/fig_profiles_v32.pdf` (Figure 3: runs solved within t and performance profile) and `tables/numbers_v32_profile.tex`; needs matplotlib and LaTeX |
 | [`bench_macros_v32.py`](bench_macros_v32.py) | writes `tables/numbers_v32_bench.tex` (Section 6.2) |
 | [`highs_i7_macros.py`](highs_i7_macros.py) | writes `tables/numbers_highs_i7.tex` (HiGHS comparison) |
 | [`tables/`](tables) | the files that the paper inputs, as generated |
@@ -83,6 +84,7 @@ From the raw results, without rerunning anything:
 ```bash
 cd experiments/campaign_v32
 python3 analyze_v32.py
+python3 fig_profiles_v32.py
 python3 bench_macros_v32.py
 python3 highs_i7_macros.py
 ```

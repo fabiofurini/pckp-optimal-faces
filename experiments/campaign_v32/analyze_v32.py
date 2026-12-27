@@ -1,7 +1,8 @@
 """Tables and numbers of the v3.2 experiments.
 
   python3 analyze_v32.py [--partial]   the paper: the i7-12700 campaign of 26-27 Dec 2026
-                                       (campaign_i7.jsonl, screening_i7/, all_i7.jsonl; 1200 s, seeds 1-3),
+                                       (campaign_i7.jsonl, screening_i7/, all_i7.jsonl; 1200 s, seeds 1-3;
+                                       KNOWN-S and BESTK-S from campaign_i7_s.jsonl, 27 Dec 2026),
                                        written to tables/
   python3 analyze_v32.py --i5          the earlier i5-14500T campaign of 22 Dec 2026, kept for reference
                                        (campaign_v32.jsonl, screening_i5/, all.jsonl; 600 s, seeds 1-2),
@@ -39,15 +40,19 @@ if "--seed1" in sys.argv:
 if "--seeds" in sys.argv:
     SEEDS = tuple(int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(","))
 CONFIGS = ["BASE", "UP", "KNOWN-H", "RC-H", "BEST-H", "BESTK-H", "RC-S", "BEST-S"]
+if not I5:
+    # KNOWN-S and BESTK-S: added on 27 Dec 2026, after the campaign, same machine and protocol (queue_s.txt)
+    CONFIGS += ["KNOWN-S", "BESTK-S"]
 ORDER = ["mclaughlin_limit", "sm2", "w23", "marvin", "p4hd", "kd", "zuck_large", "zuck_medium",
          "zuck_small", "newman1"]
 CAPS = ["f0.05", "f0.1", "f0.25", "f0.5", "f0.75"]
 PARTIAL = "--partial" in sys.argv
 
 runs = {}
-for l in open(os.path.join(HERE, RUNS)):
-    r = json.loads(l)
-    runs[(r["instance"], r["cap"], r["config"], r["seed"])] = r
+for f in [RUNS] + ([] if I5 else ["campaign_i7_s.jsonl"]):
+    for l in open(os.path.join(HERE, f)):
+        r = json.loads(l)
+        runs[(r["instance"], r["cap"], r["config"], r["seed"])] = r
 size = {}
 for l in open(os.path.join(HERE, "..", "campaign", "cases.tsv")):
     if l.strip() and not l.startswith("#"):
@@ -149,7 +154,9 @@ print(f"BESTK-H vs KNOWN-H: {wk} runs only BESTK, {kw} only KNOWN; vs BASE: {wb}
 # ------------------------------------------------------------------ numbers for the text
 mac = {}
 for g, k in (("BASE", "Base"), ("UP", "Up"), ("KNOWN-H", "KnownH"), ("RC-H", "RcH"), ("BEST-H", "BestH"),
-             ("BESTK-H", "BestKH"), ("RC-S", "RcS"), ("BEST-S", "BestS")):
+             ("BESTK-H", "BestKH"), ("RC-S", "RcS"), ("BEST-S", "BestS"), ("KNOWN-S", "KnownS"), ("BESTK-S", "BestKS")):
+    if g not in sm:
+        continue
     v = sm[g]
     mac[f"Fix{k}"] = fmt(v["fixed"])
     mac[f"Prep{k}"] = fmt(v["prep"])
@@ -229,8 +236,10 @@ if True:
 
 # ------------------------------------------------------------------ Table 2
 rows = [("BASE", None), ("UP", None), ("KNOWN-H", None), ("RC-H", None), ("BEST-H", None), ("BESTK-H", None),
-        ("mid", "Strong LB (idealized scenario)"), ("RC-S", None), ("BEST-S", None)]
-groups = [["BASE", "UP", "KNOWN-H", "RC-H", "BEST-H", "BESTK-H"], ["RC-S", "BEST-S"]]
+        ("mid", "Strong LB (idealized scenario)"), ("KNOWN-S", None), ("RC-S", None), ("BEST-S", None),
+        ("BESTK-S", None)]
+rows = [(g, t) for g, t in rows if g == "mid" or g in CONFIGS]
+groups = [["BASE", "UP", "KNOWN-H", "RC-H", "BEST-H", "BESTK-H"], [g for g in ("KNOWN-S", "RC-S", "BEST-S", "BESTK-S") if g in CONFIGS]]
 best = {}
 for grp in groups:
     for col, f in (("solved", max), ("sgm", min), ("speedup", max)):
@@ -267,6 +276,7 @@ def thou(x):
 
 
 def tcell(k, g):
+    """(cell, rank): rank = (fewer seeds solved is worse, then longer time), None if nothing is solved."""
     oc = [outcome(k[0], k[1], g, s) for s in SEEDS]
     if any(o is None for o in oc):
         return "n/a", None
@@ -275,10 +285,10 @@ def tcell(k, g):
         return "--", None
     if ns == len(SEEDS):
         m = st.median(o[1] for o in oc)
-        return fmt(m), m
+        return fmt(m), (-ns, round(m, 1))
     solved = sorted(o[1] for o in oc if o[0])
     m = solved[-1]
-    return fmt(m) + ("\\rlap{$^{**}$}" if ns == 2 else "\\rlap{$^{*}$}"), None
+    return fmt(m) + ("\\rlap{$^{**}$}" if ns == 2 else "\\rlap{$^{*}$}"), (-ns, round(m, 1))
 
 
 for idx, inst in enumerate(ORDER):
@@ -294,8 +304,9 @@ for idx, inst in enumerate(ORDER):
             v = fixed(k, g)
             fx.append("n/a" if v is None else fmt(v))
         cells = [tcell(k, g) for g in ("BASE", "KNOWN-H", "BESTK-H")]
+        # bold: the configuration that solves the case with the most seeds and, among these, in the least time
         vals = [c[1] for c in cells if c[1] is not None]
-        bestv = min(vals) if len(vals) > 1 else None
+        bestv = min(vals) if vals else None
         tc = [("\\textbf{" + c[0] + "}") if (bestv is not None and c[1] == bestv) else c[0] for c in cells]
         A.append(head + " & " + " & ".join(fx) + " & " + " & ".join(tc) + "\\\\")
 A += ["\\bottomrule", "\\end{tabular}"]

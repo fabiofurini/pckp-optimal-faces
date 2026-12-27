@@ -7,6 +7,7 @@ and nothing in the repository is overwritten.  Exit status 1 on a difference.
     python tools/check_tables.py
 """
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -43,7 +44,8 @@ with tempfile.TemporaryDirectory() as tmp:
     # version 3.2 of the paper: experiments/campaign_v32/tables (i7 campaign, PCKP benchmark and HiGHS
     # comparison, all on the i7-12700) and, for reference, tables_i5 (the earlier i5-14500T campaign)
     V = os.path.join(root, "experiments", "campaign_v32")
-    for sub, extra, scripts in (("tables", [], ("analyze_v32.py", "bench_macros_v32.py", "highs_i7_macros.py")),
+    for sub, extra, scripts in (("tables", [], ("analyze_v32.py", "fig_profiles_v32.py", "bench_macros_v32.py",
+                                                "highs_i7_macros.py")),
                                 ("tables_i5", ["--i5"], ("analyze_v32.py", "bench_macros_v32.py"))):
         t32 = o("v32_" + sub)
         os.makedirs(t32)
@@ -51,7 +53,16 @@ with tempfile.TemporaryDirectory() as tmp:
             subprocess.run([py, os.path.join(V, s)] + extra, check=True, stdout=subprocess.DEVNULL,
                            env=dict(os.environ, V32_TABLES=t32))
         for f in sorted(os.listdir(t32)):
-            same = strip(os.path.join(V, sub, f)) == strip(os.path.join(t32, f))
+            if f.endswith(".pdf"):     # the figure: same rendering (the embedded font subsets get random
+                # names, so the bytes differ from run to run); its numbers are in numbers_v32_profile.tex
+                if shutil.which("pdftoppm") is None:
+                    print("skipped  campaign_v32/" + sub + "/" + f + " (pdftoppm not found)")
+                    continue
+                png = lambda p: subprocess.run(["pdftoppm", "-r", "100", "-png", "-singlefile", p],
+                                               check=True, capture_output=True).stdout
+                same = png(os.path.join(V, sub, f)) == png(os.path.join(t32, f))
+            else:
+                same = strip(os.path.join(V, sub, f)) == strip(os.path.join(t32, f))
             print(("same     " if same else "DIFFERS  ") + "campaign_v32/" + sub + "/" + f)
             bad += not same
 print("all tables reproduced" if not bad else f"{bad} table(s) differ")
