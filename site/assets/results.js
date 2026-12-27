@@ -19,17 +19,24 @@ document.addEventListener('DOMContentLoaded', () => {
                ['KNOWN-H', 'KnownH', 'ultimate pit, closure-weight test, block pegging'],
                ['RC-H', 'RcH', 'canonical reduced costs, heuristic bound'], ['BEST-H', 'BestH', 'strongest reduced costs, heuristic bound'],
                ['BESTK-H', 'BestKH', 'ultimate pit, closure-weight test, strongest reduced costs'],
-               ['RC-S', 'RcS', 'canonical reduced costs, strong bound'], ['BEST-S', 'BestS', 'strongest reduced costs, strong bound']];
+               ['KNOWN-S', 'KnownS', 'ultimate pit, closure-weight test, block pegging, strong bound'],
+               ['RC-S', 'RcS', 'canonical reduced costs, strong bound'], ['BEST-S', 'BestS', 'strongest reduced costs, strong bound'],
+               ['BESTK-S', 'BestKS', 'ultimate pit, closure-weight test, strongest reduced costs, strong bound']];
   document.querySelector('#summary tbody').innerHTML = cfg.map(([g, k, what]) =>
+    (g === 'KNOWN-S' ? '<tr><td colspan="6" class="muted"><em>Strong bound, an idealised setting: given in the text of the paper, not in its Table 2</em></td></tr>' : '') +
     `<tr><td>${g === 'BESTK-H' ? '<b>' + what + '</b>' : what}</td><td class="num">${g === 'BASE' ? '–' : M['Fix' + k] + '%'}</td><td class="num">${g === 'BASE' ? '–' : M['Prep' + k] + ' s'}</td><td class="num">${M['Solved' + k]} / ${M.Runs}</td>` +
     `<td class="num">${M['Sgm' + k]} s</td><td class="num">${g === 'BASE' ? '–' : '×' + M['Speedup' + k]}</td></tr>`).join('');
   // the 50 cases, as in Table A.1 of the paper
   const cases = [];
   for (const m of D.mines) for (const c of m.cases) cases.push(Object.assign({mine: m.name, n: m.n, small: m.n < 10000}, c));
   const T = ['BASE', 'KNOWN-H', 'BESTK-H'];
-  const fastest = c => { const v = T.map(g => c.time[g]).filter(x => x !== null); return v.length > 1 ? Math.min(...v) : null; };
-  const tcell = g => c => { const v = c.time[g]; if (v !== null) return v === fastest(c) ? `<b>${fmt(v, 1)}</b>` : fmt(v, 1);
-    const p = (c.partial || {})[g]; return p !== undefined ? fmt(p, 1) + (c.solved[g] === 2 ? '**' : '*') : t(null); };
+  // bold, as in the paper: the configuration that solves the case with the most seeds and, among these, in the least time
+  const rank = (c, g) => { const s = c.solved[g]; if (!s) return null; const v = c.time[g] !== null ? c.time[g] : (c.partial || {})[g]; return [-s, Math.round(10 * v)]; };
+  const best = (c, g) => { const r = rank(c, g); if (r === null) return false;
+    return T.every(h => { const q = rank(c, h); return q === null || r[0] < q[0] || (r[0] === q[0] && r[1] <= q[1]); }); };
+  const tcell = g => c => { const v = c.time[g], p = (c.partial || {})[g];
+    const s = v !== null ? fmt(v, 1) : p !== undefined ? fmt(p, 1) + (c.solved[g] === 2 ? '**' : '*') : null;
+    return s === null ? t(null) : best(c, g) ? `<b>${s}</b>` : s; };
   const fcell = g => c => fmt(c.fixed[g], 1) + '%';
   sortable(document.getElementById('cases'), cases, [
     {label: 'Mine', get: c => c.mine, show: c => `<a href="viewer.html?mine=${c.mine}&alpha=${c.alpha}" style="text-decoration:underline">${NAME(c.mine)}</a>${c.small ? ' <span class="muted">†</span>' : ''}`},

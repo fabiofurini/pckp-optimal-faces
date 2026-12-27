@@ -53,7 +53,7 @@
     <div class="visual">
       <div class="vis-top"><span>Inside each item: b<sub>i</sub> = p<sub>i</sub> − λ<sub>h</sub> w<sub>i</sub>; on each arc: its flow</span><span class="live-tag">recomputed in your browser</span></div>
       <svg id="ex-graph" role="img" aria-label="The running example with the values b_i and the flows of the chosen dual solution"></svg>
-      <p class="explain">Dashed grey arcs join different regions (level crossing): they carry no flow in any dual optimum (<span data-ref="thm:dualface">Theorem 5</span>). On H the flows are forced; on F the flow ranges over an interval, on Z over a triangle.</p>
+      <p class="explain">Dashed grey arcs join different regions (level crossing): they carry no flow in any dual optimum (<span data-ref="thm:dualface">Theorem 4</span>). On H the flows are forced; on F the flow ranges over an interval, on Z over a triangle.</p>
       <div class="scroll"><table class="data" style="font-size:14px">
         <thead><tr><th>Item</th><th>Region</th><th class="num">b<sub>i</sub></th><th class="num">divergence</th><th class="num">reduced cost here</th><th class="num">canonical</th><th class="num">strongest</th></tr></thead>
         <tbody id="rows"></tbody>
@@ -66,7 +66,7 @@
 <section class="alt">
   <div class="wrap section" style="padding-top:70px">
     <div class="section-head">
-      <div><p class="eyebrow"><span data-ref="lem:residual">Lemma 5</span> and <span data-ref="thm:dualdim">Theorem 6</span></p><h2>One dual optimum shows the <em>classes.</em></h2></div>
+      <div><p class="eyebrow"><span data-ref="lem:residual">Lemma 4</span> and <span data-ref="thm:dualdim">Theorem 7</span></p><h2>One dual optimum shows the <em>classes.</em></h2></div>
       <p>The inseparability classes of the split macroitem, which give the dimension of the primal face, can be read from any single dual optimum: they are the strongly connected components of its residual graph on H. The arcs between different classes carry no flow in any dual optimum, so the dimension of the dual face is given by the same classes.</p>
     </div>
     <div id="classes" class="explain" style="max-width:900px"></div>
@@ -76,15 +76,15 @@
 <section class="wrap section" style="padding-bottom:90px" aria-labelledby="cmp-title">
   <div class="section-head" style="margin-bottom:24px">
     <div><p class="eyebrow">Running example of the paper</p><h2 id="cmp-title">The values of Figure <em>3.</em></h2></div>
-    <p>The values reported in the paper for this example (<span data-ref="fig:dualface">Figure 3</span>), next to the same quantities computed from the data of the instance: the three flow polyhedra of <span data-ref="thm:dualface">Theorem 5</span> are built from the arcs and the values b<sub>i</sub>, and their vertices are enumerated in exact arithmetic.</p>
+    <p>The values reported in the paper for this example (<span data-ref="fig:dualface">Figure 2</span>), next to the same quantities computed from the data of the instance: the three flow polyhedra of <span data-ref="thm:dualface">Theorem 4</span> are built from the arcs and the values b<sub>i</sub>, and their vertices are enumerated in exact arithmetic.</p>
   </div>
   <div class="scroll"><table class="data">
     <thead><tr><th>Quantity</th><th><span class="paper-tag">Paper</span></th><th><span class="live-tag">Computed</span></th><th>Equal</th></tr></thead>
     <tbody id="cmp"></tbody>
   </table></div>
   <details class="help"><summary>Method</summary><div>
-    <p><strong>The face.</strong> By <span data-ref="thm:dualface">Theorem 5</span>, a dual solution is optimal exactly when λ = λ<sub>h</sub>, the level-crossing arcs carry no flow, and on each region the flows satisfy div<sub>i</sub>(α) = b<sub>i</sub> on H, div<sub>i</sub>(α) ≤ b<sub>i</sub> on F (with μ<sub>i</sub> = b<sub>i</sub> − div<sub>i</sub>(α)), div<sub>i</sub>(α) ≥ b<sub>i</sub> on Z. The page writes these inequalities for the arcs inside each region, enumerates the vertices of the three polyhedra in rational arithmetic, and computes their dimensions as the rank of the vertex differences.</p>
-    <p><strong>Strongest reduced costs.</strong> The largest value of each reduced cost over the face is computed twice: as the maximum over the vertices of the face, and by the closure formulas of <span data-ref="prop:reduced">Proposition 4</span>, s*<sub>i</sub> = min λ<sub>h</sub> w(C) − p(C) over the closed subsets C of Z containing i, μ*<sub>i</sub> = min p(T) − λ<sub>h</sub> w(T) over the subsets T of F containing i that contain every item of F requiring one of their members. Both are shown and compared.</p>
+    <p><strong>The face.</strong> By <span data-ref="thm:dualface">Theorem 4</span>, a dual solution is optimal exactly when λ = λ<sub>h</sub>, the level-crossing arcs carry no flow, and on each region the flows satisfy div<sub>i</sub>(α) = b<sub>i</sub> on H, div<sub>i</sub>(α) ≤ b<sub>i</sub> on F (with μ<sub>i</sub> = b<sub>i</sub> − div<sub>i</sub>(α)), div<sub>i</sub>(α) ≥ b<sub>i</sub> on Z. The page writes these inequalities for the arcs inside each region, enumerates the vertices of the three polyhedra in rational arithmetic, and computes their dimensions as the rank of the vertex differences.</p>
+    <p><strong>Strongest reduced costs.</strong> The largest value of each reduced cost over the face is computed twice: as the maximum over the vertices of the face, and by the closure formulas of <span data-ref="prop:reduced">Proposition 5</span>, s*<sub>i</sub> = min λ<sub>h</sub> w(C) − p(C) over the closed subsets C of Z containing i, μ*<sub>i</sub> = min p(T) − λ<sub>h</sub> w(T) over the subsets T of F containing i that contain every item of F requiring one of their members. Both are shown and compared.</p>
     <p><strong>Fixing.</strong> These values bound every integer plan: with the integer optimum 5 known, an item is fixed when its reduced cost exceeds 7 − 5 = 2, so on this small example even the strongest values, equal to 2, fix nothing; on the eight large MineLib instances of the paper, with a heuristic lower bound, they fix 54.0% of the variables on average. Fixing removes only plans worse than the known one, so every optimal integer plan is kept. The strongest values are not the exact decrease of the bound when a variable is fixed, which re-optimization (strong fixing) can compute at the cost of one LP per variable.</p>
   </div></details>
 </section>

@@ -235,11 +235,9 @@ if True:
     open(os.path.join(PAPER, "numbers_v32_data.tex"), "w").write("\n".join(lines) + "\n")
 
 # ------------------------------------------------------------------ Table 2
-rows = [("BASE", None), ("UP", None), ("KNOWN-H", None), ("RC-H", None), ("BEST-H", None), ("BESTK-H", None),
-        ("mid", "Strong LB (idealized scenario)"), ("KNOWN-S", None), ("RC-S", None), ("BEST-S", None),
-        ("BESTK-S", None)]
-rows = [(g, t) for g, t in rows if g == "mid" or g in CONFIGS]
-groups = [["BASE", "UP", "KNOWN-H", "RC-H", "BEST-H", "BESTK-H"], [g for g in ("KNOWN-S", "RC-S", "BEST-S", "BESTK-S") if g in CONFIGS]]
+# heuristic lower bound only: the strong-bound configurations (idealized) are reported in the text
+rows = [("BASE", None), ("UP", None), ("KNOWN-H", None), ("RC-H", None), ("BEST-H", None), ("BESTK-H", None)]
+groups = [["BASE", "UP", "KNOWN-H", "RC-H", "BEST-H", "BESTK-H"]]
 best = {}
 for grp in groups:
     for col, f in (("solved", max), ("sgm", min), ("speedup", max)):

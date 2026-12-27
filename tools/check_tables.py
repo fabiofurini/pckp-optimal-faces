@@ -44,20 +44,25 @@ with tempfile.TemporaryDirectory() as tmp:
     # version 3.2 of the paper: experiments/campaign_v32/tables (i7 campaign, PCKP benchmark and HiGHS
     # comparison, all on the i7-12700) and, for reference, tables_i5 (the earlier i5-14500T campaign)
     V = os.path.join(root, "experiments", "campaign_v32")
-    for sub, extra, scripts in (("tables", [], ("analyze_v32.py", "fig_profiles_v32.py", "bench_macros_v32.py",
-                                                "highs_i7_macros.py")),
+    # the figure of Section 6.3 needs matplotlib, LaTeX and pdftoppm (to compare renderings); without them
+    # only its numbers are regenerated and compared
+    import importlib.util
+    figure = (importlib.util.find_spec("matplotlib") is not None and shutil.which("latex") is not None
+              and shutil.which("pdftoppm") is not None)
+    fig = ["fig_profiles_v32.py"] + ([] if figure else ["--numbers-only"])
+    for sub, extra, scripts in (("tables", [], ("analyze_v32.py", fig, "bench_macros_v32.py", "highs_i7_macros.py")),
                                 ("tables_i5", ["--i5"], ("analyze_v32.py", "bench_macros_v32.py"))):
         t32 = o("v32_" + sub)
         os.makedirs(t32)
         for s in scripts:
-            subprocess.run([py, os.path.join(V, s)] + extra, check=True, stdout=subprocess.DEVNULL,
+            s, args = (s[0], s[1:]) if isinstance(s, list) else (s, [])
+            subprocess.run([py, os.path.join(V, s)] + args + extra, check=True, stdout=subprocess.DEVNULL,
                            env=dict(os.environ, V32_TABLES=t32))
+        if sub == "tables" and not figure:
+            print("skipped  campaign_v32/tables/fig_profiles_v32.pdf (needs matplotlib, LaTeX and pdftoppm)")
         for f in sorted(os.listdir(t32)):
             if f.endswith(".pdf"):     # the figure: same rendering (the embedded font subsets get random
                 # names, so the bytes differ from run to run); its numbers are in numbers_v32_profile.tex
-                if shutil.which("pdftoppm") is None:
-                    print("skipped  campaign_v32/" + sub + "/" + f + " (pdftoppm not found)")
-                    continue
                 png = lambda p: subprocess.run(["pdftoppm", "-r", "100", "-png", "-singlefile", p],
                                                check=True, capture_output=True).stdout
                 same = png(os.path.join(V, sub, f)) == png(os.path.join(t32, f))
