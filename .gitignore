@@ -8,3 +8,6 @@ cpp/build/
 instances_raw
 downloads/
 rerun/
+
+# scratch folders of the benchmark scripts
+tmp/
