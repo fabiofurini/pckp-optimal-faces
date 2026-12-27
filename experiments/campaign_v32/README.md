@@ -30,10 +30,10 @@ from the best known integer value):
 |---|---|
 | `BASE` | nothing |
 | `UP` | the items outside the ultimate pit, to 0 |
-| `KNOWN-H` | `UP` + closure-weight test (w(cl(i)) > c, to 0) + block pegging with the canonical dual solution |
+| `KNOWN-H`, `KNOWN-S` | `UP` + closure-weight test (w(cl(i)) > c, to 0) + block pegging with the canonical dual solution |
 | `RC-H`, `RC-S` | canonical reduced costs |
 | `BEST-H`, `BEST-S` | strongest reduced costs (exact, THRESHOLD) |
-| `BESTK-H` | `UP` + closure-weight test + strongest reduced costs |
+| `BESTK-H`, `BESTK-S` | `UP` + closure-weight test + strongest reduced costs |
 
 Block pegging is computed in floating point with a relative safety margin of
 1e-7. The strongest reduced costs are certified in exact arithmetic.
@@ -46,6 +46,7 @@ Block pegging is computed in floating point with a relative safety margin of
 | [`queue3.txt`](queue3.txt) | the queue of the campaign: 50 cases (the 40 above and the 10 of the two smaller instances) × 8 configurations × 3 seeds |
 | [`run_i7.sh`](run_i7.sh), [`sched_i7.py`](sched_i7.py) | the whole run on the i7 and its scheduler |
 | [`campaign_i7.jsonl`](campaign_i7.jsonl), [`campaign_i7.log`](campaign_i7.log), [`run_i7.log`](run_i7.log) | one line per run, and the logs |
+| [`queue_s.txt`](queue_s.txt), [`campaign_i7_s.jsonl`](campaign_i7_s.jsonl), [`campaign_i7_s.log`](campaign_i7_s.log) | `KNOWN-S` and `BESTK-S` (added on 27 Dec 2026, same protocol): the queue, 50 cases × 2 configurations × 3 seeds, the runs and the log |
 | [`static_fixing.py`](static_fixing.py), [`cone.cpp`](cone.cpp) | static counts of the variables fixed by each technique, no Gurobi |
 | [`all_i7.jsonl`](all_i7.jsonl) | the static counts, 50 cases × 2 lower bounds |
 | [`screening_i7/`](screening_i7) | `minelib_screening.py --grid-only`: maximum flows and seconds of the fixing phase |
@@ -61,7 +62,8 @@ Block pegging is computed in floating point with a relative safety margin of
 - 40 cases: the eight MineLib instances with more than 10 000 blocks, at five
   capacities (Table A.1 also reports the two smaller instances, 50 cases in all).
 - Seeds 1, 2 and 3: seeds 1 and 2 ran first, seed 3 afterwards, and the paper
-  uses all three.
+  uses all three. `KNOWN-S` and `BESTK-S` ran on 27 Dec 2026, after the
+  campaign, on the same machine and with the same rules (`queue_s.txt`).
 - Gurobi 13.0.3, one thread, `MemLimit` 4 GB, 1200 s end to end (reading,
   preprocessing and solution), no start solution, no cutoff.
 - At most eight runs at a time, each pinned to one of the eight performance cores
@@ -91,5 +93,6 @@ The runs themselves need Gurobi and the MineLib instances (`../../get_instances.
 g++ -O2 -shared -fPIC -o libcone.so cone.cpp      # for static_fixing.py
 python3 static_fixing.py > all.jsonl
 python3 pilot.py <instance> <capacity> <configuration> <seed>
-./run_i7.sh                                       # the whole run (edit DEADLINE in sched_i7.py first)
+./run_i7.sh                                       # the whole run (set SCHED_DEADLINE first)
+SCHED_QUEUE=queue_s.txt python3 sched_i7.py campaign_i7_s.jsonl campaign_i7_s.log 1,2,3   # KNOWN-S, BESTK-S
 ```

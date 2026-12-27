@@ -14,7 +14,8 @@ OUT, LOG = sys.argv[1], sys.argv[2]
 CORES = [0, 2, 4, 6, 8, 10, 12, 14]
 START_GB, KILL_GB, TL, MEM = 3.5, 0.8, "1200", "4"
 WORK = os.environ.get("NODEFILE_DIR", os.path.join(HERE, "nodefiles"))   # on disk: Gurobi node files must not go to tmpfs
-DEADLINE = datetime.datetime(2026, 12, 27, 11, 30)
+DEADLINE = datetime.datetime.fromisoformat(os.environ.get("SCHED_DEADLINE", "2026-12-27T11:30"))
+QUEUE = os.environ.get("SCHED_QUEUE", "queue3.txt")      # queue_s.txt: KNOWN-S and BESTK-S (27 Dec 2026)
 def avail_gb():
     for l in open("/proc/meminfo"):
         if l.startswith("MemAvailable:"):
@@ -24,7 +25,7 @@ def log(msg):
         f.write(time.strftime("%H:%M:%S ") + msg + "\n")
 def tag(j): return "_".join(j)
 SEEDS = set(sys.argv[3].split(","))
-queue = [j for j in (l.rstrip("\n").split("\t") for l in open(os.path.join(HERE, "queue3.txt")) if l.strip()) if j[3] in SEEDS]
+queue = [j for j in (l.rstrip("\n").split("\t") for l in open(os.path.join(HERE, QUEUE)) if l.strip()) if j[3] in SEEDS]
 def recorded():
     s = set()
     if os.path.exists(OUT):
@@ -33,7 +34,7 @@ def recorded():
     return s
 running = {}       # core -> (proc, job, t0, fo_path)
 killed = {}       # tag -> number of kills
-log(f"sched_i7 start: seeds {sys.argv[3]}, {len(queue)} jobs, TL {TL}s, mem {MEM} GB, deadline {DEADLINE}, avail {avail_gb():.1f} GB")
+log(f"sched_i7 start: queue {QUEUE}, seeds {sys.argv[3]}, {len(queue)} jobs, TL {TL}s, mem {MEM} GB, deadline {DEADLINE}, avail {avail_gb():.1f} GB")
 while True:
     for core, (p, job, t0, fpath) in list(running.items()):
         if p.poll() is not None:

@@ -3,6 +3,7 @@
   UP          fix to 0 the items outside the ultimate pit M_q
   KNOWN-H     UP + closure-weight test + block pegging with the canonical dual (LB = heuristic)
   BESTK-H     UP + closure-weight test + strongest reduced costs (THRESHOLD, exact; LB = heuristic)
+  KNOWN-S, BESTK-S   the same two with the strong lower bound S (strong_lb.tsv) instead of the heuristic
 Block pegging is in floating point with a safety margin (it only fixes when Theta exceeds
 Delta by a relative 1e-7)."""
 import sys, os, json, time, hashlib
@@ -44,12 +45,12 @@ def main():
     row["path_s"] = time.perf_counter() - clock
     lev = path.level_of_item(n)
     lam = np.asarray(path.ratios, float)
-    fix0 = lam[lev - 1] <= 0 if config in ("UP", "KNOWN-H", "BESTK-H") else np.zeros(n, bool)
+    fix0 = lam[lev - 1] <= 0 if config in ("UP", "KNOWN-H", "BESTK-H", "KNOWN-S", "BESTK-S") else np.zeros(n, bool)
     fix1 = np.zeros(n, bool)
     row["up"] = int(fix0.sum())
     if config != "UP":
         greq = csr(n, a[:, 0], a[:, 1])
-        if config in ("KNOWN-H", "BESTK-H"):
+        if config in ("KNOWN-H", "BESTK-H", "KNOWN-S", "BESTK-S"):
             t = time.perf_counter()
             cw, _ = cone(n, greq, inst.w, c, np.ones(n, np.uint8))
             row["cw_s"] = time.perf_counter() - t
@@ -65,7 +66,7 @@ def main():
         delta = float(exact_lp_value(inst, sol, c) - lb)
         row.update(lb=float(lb), delta=delta)
         t = time.perf_counter()
-        if config == "KNOWN-H":
+        if config in ("KNOWN-H", "KNOWN-S"):
             h = int(lev[np.flatnonzero(sol.H)[0]])
             rcf = inst.w * np.abs(lam[lev - 1] - lam[h - 1])
             thr = delta * (1 + 1e-7) + 1e-7
@@ -73,7 +74,7 @@ def main():
             bz, _ = cone(n, greq, rcf, thr, sol.Z.astype(np.uint8))
             bf, _ = cone(n, gsucc, rcf, thr, sol.F.astype(np.uint8))
             fix0 |= bz; fix1 |= bf
-        elif config in ("BESTK-H", "BEST-H", "RC-H", "BEST-S", "RC-S"):
+        elif config in ("BESTK-H", "BEST-H", "RC-H", "BEST-S", "RC-S", "BESTK-S"):
             fx = fix_variables(inst, path, c, lb, "rc" if config.startswith("RC") else "threshold")
             fix0 |= fx.fixed0; fix1 |= fx.fixed1
         else:
