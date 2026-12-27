@@ -5,7 +5,7 @@ ten MineLib mines of the campaign, with their macroitems and their best solution
     python tools/build_site_data.py     # writes site/data/site-data.js and site/data/mines/*.js
 
 Nothing is rerun.  The numbers quoted by the site are the macros of version 3.2 of the paper, read
-from ``experiments/campaign_v32/tables`` and ``experiments/campaign_v32/benchmark_i5/tables``; the
+from ``experiments/campaign_v32/tables`` and ``experiments/campaign_v32/benchmark_i7/tables``; the
 per-case results come from ``experiments/campaign_v32/tables/cases_v32.json`` (written by
 ``analyze_v32.py`` from the raw results of the v3.2 campaign).  The best integer plans are those of
 the version 3.1 campaign (``experiments/campaign/results``), which define the strong lower bound.  For each mine the script computes the
@@ -45,8 +45,8 @@ from certify_incumbents import certify                                    # noqa
 
 OUT = os.path.join(ROOT, "site", "data")
 V32 = os.path.join(ROOT, "experiments", "campaign_v32")
-TABLES = os.path.join(V32, "benchmark_i5", "tables")
-BENCH = os.path.join(V32, "benchmark_i5")
+TABLES = os.path.join(V32, "benchmark_i7", "tables")
+BENCH = os.path.join(V32, "benchmark_i7")
 CAMPAIGN = os.path.join(ROOT, "experiments", "campaign")
 MINELIB = os.path.join(ROOT, "instances_raw", "minelib")
 CASES_V32 = json.load(open(os.path.join(V32, "tables", "cases_v32.json")))

@@ -1,0 +1,2428 @@
+17:38:43 sched_i7 start: seeds 1,2, 800 jobs, TL 1200s, mem 4 GB, deadline 2026-12-27 11:30:00, avail 29.6 GB
+17:38:43 launch mclaughlin_limit_f0.75_BASE_1 core 0 (avail 29.6 GB, running 1)
+17:38:49 launch mclaughlin_limit_f0.75_RC-H_1 core 2 (avail 27.8 GB, running 2)
+17:38:55 launch zuck_medium_f0.5_BASE_1 core 4 (avail 27.2 GB, running 3)
+17:39:01 launch zuck_medium_f0.5_RC-H_1 core 6 (avail 26.3 GB, running 4)
+17:39:07 done mclaughlin_limit_f0.75_RC-H_1 core 2 18s
+17:39:07 done zuck_medium_f0.5_RC-H_1 core 6 6s
+17:39:07 launch mclaughlin_limit_f0.75_BEST-H_1 core 2 (avail 26.6 GB, running 3)
+17:39:13 launch zuck_medium_f0.5_BEST-H_1 core 6 (avail 26.3 GB, running 4)
+17:39:19 launch zuck_medium_f0.5_RC-S_1 core 8 (avail 26.1 GB, running 5)
+17:39:25 done zuck_medium_f0.5_RC-S_1 core 8 6s
+17:39:25 launch zuck_medium_f0.5_BEST-S_1 core 8 (avail 24.9 GB, running 5)
+17:39:31 launch zuck_medium_f0.5_UP_1 core 10 (avail 22.0 GB, running 6)
+17:39:37 done mclaughlin_limit_f0.75_BASE_1 core 0 54s
+17:39:37 done zuck_medium_f0.5_BEST-S_1 core 8 12s
+17:39:37 launch mclaughlin_limit_f0.75_RC-S_1 core 0 (avail 25.0 GB, running 5)
+17:39:43 launch zuck_medium_f0.5_KNOWN-H_1 core 8 (avail 24.5 GB, running 6)
+17:39:58 done zuck_medium_f0.5_BEST-H_1 core 6 45s
+17:39:58 launch zuck_medium_f0.5_BESTK-H_1 core 6 (avail 23.0 GB, running 6)
+17:40:21 sched_i7 start: seeds 1,2, 800 jobs, TL 1200s, mem 4 GB, deadline 2026-12-27 11:30:00, avail 20.7 GB
+17:40:21 launch mclaughlin_limit_f0.75_BEST-H_1 core 0 (avail 20.7 GB, running 1)
+17:40:27 launch mclaughlin_limit_f0.75_RC-S_1 core 2 (avail 22.2 GB, running 2)
+17:40:28 FAILED mclaughlin_limit_f0.75_BEST-H_1 rc=0: 
+17:40:28 launch mclaughlin_limit_f0.75_BEST-H_1 core 2 (avail 21.7 GB, running 6)
+17:41:00 sched_i7 start: seeds 1,2, 800 jobs, TL 1200s, mem 4 GB, deadline 2026-12-27 11:30:00, avail 29.6 GB
+17:41:00 launch mclaughlin_limit_f0.75_BEST-H_1 core 0 (avail 29.6 GB, running 1)
+17:41:06 launch mclaughlin_limit_f0.75_RC-S_1 core 2 (avail 29.2 GB, running 2)
+17:41:12 launch zuck_medium_f0.5_BASE_1 core 4 (avail 28.9 GB, running 3)
+17:41:18 launch zuck_medium_f0.5_UP_1 core 6 (avail 27.6 GB, running 4)
+17:41:24 launch zuck_medium_f0.5_KNOWN-H_1 core 8 (avail 24.1 GB, running 5)
+17:41:30 launch zuck_medium_f0.5_BESTK-H_1 core 10 (avail 23.7 GB, running 6)
+17:41:36 launch w23_f0.75_BASE_1 core 12 (avail 22.9 GB, running 7)
+17:42:24 done mclaughlin_limit_f0.75_BEST-H_1 core 0 84s
+17:42:24 launch mclaughlin_limit_f0.75_BEST-S_1 core 0 (avail 22.1 GB, running 7)
+17:42:30 done zuck_medium_f0.5_BESTK-H_1 core 10 60s
+17:42:30 launch w23_f0.75_RC-H_1 core 10 (avail 22.9 GB, running 7)
+17:42:42 done w23_f0.75_RC-H_1 core 10 12s
+17:42:42 launch w23_f0.75_BEST-H_1 core 10 (avail 22.3 GB, running 7)
+17:42:54 done mclaughlin_limit_f0.75_BEST-S_1 core 0 30s
+17:42:54 launch mclaughlin_limit_f0.75_BASE_1 core 0 (avail 22.4 GB, running 7)
+17:43:06 done w23_f0.75_BEST-H_1 core 10 24s
+17:43:06 launch zuck_medium_f0.5_RC-H_1 core 10 (avail 20.4 GB, running 7)
+17:43:15 done zuck_medium_f0.5_RC-H_1 core 10 9s
+17:43:15 launch zuck_medium_f0.5_BEST-H_1 core 10 (avail 19.7 GB, running 7)
+17:44:19 done zuck_medium_f0.5_BEST-H_1 core 10 63s
+17:44:19 launch zuck_medium_f0.5_RC-S_1 core 10 (avail 19.9 GB, running 7)
+17:44:28 done zuck_medium_f0.5_RC-S_1 core 10 9s
+17:44:28 launch zuck_medium_f0.5_BEST-S_1 core 10 (avail 19.8 GB, running 7)
+17:44:43 done zuck_medium_f0.5_BEST-S_1 core 10 15s
+17:44:43 launch w23_f0.75_RC-S_1 core 10 (avail 17.9 GB, running 7)
+17:44:49 done mclaughlin_limit_f0.75_BASE_1 core 0 114s
+17:44:49 launch mclaughlin_limit_f0.75_RC-H_1 core 0 (avail 21.6 GB, running 7)
+17:45:13 done mclaughlin_limit_f0.75_RC-H_1 core 0 24s
+17:45:13 launch mclaughlin_limit_f0.75_UP_1 core 0 (avail 21.2 GB, running 7)
+17:45:55 done zuck_medium_f0.5_KNOWN-H_1 core 8 270s
+17:45:55 launch w23_f0.75_BEST-S_1 core 8 (avail 20.6 GB, running 7)
+17:46:10 done w23_f0.75_BEST-S_1 core 8 15s
+17:46:10 launch w23_f0.75_UP_1 core 8 (avail 20.5 GB, running 7)
+17:46:58 done zuck_medium_f0.5_BASE_1 core 4 345s
+17:46:58 launch w23_f0.75_KNOWN-H_1 core 4 (avail 19.3 GB, running 7)
+17:47:04 done zuck_medium_f0.5_UP_1 core 6 345s
+17:47:04 done mclaughlin_limit_f0.75_UP_1 core 0 111s
+17:47:04 launch mclaughlin_limit_f0.75_KNOWN-H_1 core 0 (avail 24.3 GB, running 6)
+17:47:10 launch w23_f0.75_BESTK-H_1 core 6 (avail 23.9 GB, running 7)
+17:47:37 done w23_f0.75_BESTK-H_1 core 6 27s
+17:47:37 launch zuck_large_f0.75_BASE_1 core 6 (avail 21.9 GB, running 7)
+17:47:52 done w23_f0.75_KNOWN-H_1 core 4 54s
+17:47:52 launch zuck_large_f0.75_RC-H_1 core 4 (avail 21.7 GB, running 7)
+17:48:07 done zuck_large_f0.75_RC-H_1 core 4 15s
+17:48:07 launch zuck_large_f0.75_BEST-H_1 core 4 (avail 20.9 GB, running 7)
+17:48:22 done w23_f0.75_RC-S_1 core 10 219s
+17:48:22 launch zuck_large_f0.75_RC-S_1 core 10 (avail 21.4 GB, running 7)
+17:48:43 done zuck_large_f0.75_RC-S_1 core 10 21s
+17:48:43 launch zuck_large_f0.75_BEST-S_1 core 10 (avail 21.0 GB, running 7)
+17:49:04 done zuck_large_f0.75_BEST-S_1 core 10 21s
+17:49:04 launch zuck_large_f0.75_UP_1 core 10 (avail 20.7 GB, running 7)
+17:49:19 done zuck_large_f0.75_UP_1 core 10 15s
+17:49:19 launch zuck_large_f0.75_KNOWN-H_1 core 10 (avail 20.8 GB, running 7)
+17:49:40 done zuck_large_f0.75_BEST-H_1 core 4 93s
+17:49:40 launch zuck_large_f0.75_BESTK-H_1 core 4 (avail 20.8 GB, running 7)
+17:49:52 done w23_f0.75_BASE_1 core 12 496s
+17:49:52 launch zuck_small_f0.5_BASE_1 core 12 (avail 21.5 GB, running 7)
+17:50:10 done zuck_small_f0.5_BASE_1 core 12 18s
+17:50:10 launch zuck_small_f0.5_RC-H_1 core 12 (avail 21.1 GB, running 7)
+17:50:16 done zuck_small_f0.5_RC-H_1 core 12 6s
+17:50:16 launch zuck_small_f0.5_BEST-H_1 core 12 (avail 20.7 GB, running 7)
+17:50:22 done zuck_small_f0.5_BEST-H_1 core 12 6s
+17:50:22 launch zuck_small_f0.5_RC-S_1 core 12 (avail 20.6 GB, running 7)
+17:50:28 done zuck_small_f0.5_RC-S_1 core 12 6s
+17:50:28 launch zuck_small_f0.5_BEST-S_1 core 12 (avail 20.5 GB, running 7)
+17:50:34 done zuck_small_f0.5_BEST-S_1 core 12 6s
+17:50:34 launch zuck_small_f0.5_UP_1 core 12 (avail 20.5 GB, running 7)
+17:50:55 done zuck_small_f0.5_UP_1 core 12 21s
+17:50:55 launch zuck_small_f0.5_KNOWN-H_1 core 12 (avail 20.4 GB, running 7)
+17:51:01 done mclaughlin_limit_f0.75_RC-S_1 core 2 595s
+17:51:01 done mclaughlin_limit_f0.75_KNOWN-H_1 core 0 237s
+17:51:01 done zuck_small_f0.5_KNOWN-H_1 core 12 6s
+17:51:01 launch mclaughlin_limit_f0.75_BESTK-H_1 core 0 (avail 24.8 GB, running 5)
+17:51:07 done zuck_large_f0.75_BESTK-H_1 core 4 87s
+17:51:07 launch mclaughlin_limit_f0.5_BASE_1 core 2 (avail 25.7 GB, running 5)
+17:51:13 launch zuck_small_f0.5_BESTK-H_1 core 4 (avail 24.7 GB, running 6)
+17:51:19 done zuck_small_f0.5_BESTK-H_1 core 4 6s
+17:51:19 launch p4hd_f0.75_BASE_1 core 4 (avail 23.6 GB, running 6)
+17:51:25 launch p4hd_f0.75_RC-H_1 core 12 (avail 23.2 GB, running 7)
+17:52:19 done zuck_large_f0.75_KNOWN-H_1 core 10 180s
+17:52:19 launch p4hd_f0.75_BEST-H_1 core 10 (avail 21.6 GB, running 7)
+17:52:31 done p4hd_f0.75_BEST-H_1 core 10 12s
+17:52:31 launch p4hd_f0.75_RC-S_1 core 10 (avail 20.9 GB, running 7)
+17:52:37 done p4hd_f0.75_BASE_1 core 4 78s
+17:52:37 launch p4hd_f0.75_BEST-S_1 core 4 (avail 20.4 GB, running 7)
+17:52:43 done mclaughlin_limit_f0.5_BASE_1 core 2 96s
+17:52:43 done p4hd_f0.75_RC-S_1 core 10 12s
+17:52:43 launch mclaughlin_limit_f0.5_RC-H_1 core 2 (avail 23.6 GB, running 6)
+17:52:49 done w23_f0.75_UP_1 core 8 400s
+17:52:49 done mclaughlin_limit_f0.75_BESTK-H_1 core 0 108s
+17:52:49 done p4hd_f0.75_RC-H_1 core 12 84s
+17:52:49 done p4hd_f0.75_BEST-S_1 core 4 12s
+17:52:49 launch mclaughlin_limit_f0.5_BEST-H_1 core 0 (avail 27.6 GB, running 3)
+17:52:55 launch p4hd_f0.75_UP_1 core 4 (avail 27.4 GB, running 4)
+17:53:01 done mclaughlin_limit_f0.5_RC-H_1 core 2 18s
+17:53:01 launch mclaughlin_limit_f0.5_RC-S_1 core 2 (avail 27.2 GB, running 4)
+17:53:07 launch p4hd_f0.75_KNOWN-H_1 core 8 (avail 26.0 GB, running 5)
+17:53:13 launch p4hd_f0.75_BESTK-H_1 core 10 (avail 24.9 GB, running 6)
+17:53:19 launch zuck_large_f0.5_BASE_1 core 12 (avail 23.7 GB, running 7)
+17:53:25 done p4hd_f0.75_KNOWN-H_1 core 8 18s
+17:53:25 done p4hd_f0.75_BESTK-H_1 core 10 12s
+17:53:25 launch zuck_large_f0.5_RC-H_1 core 8 (avail 22.7 GB, running 6)
+17:53:31 launch zuck_large_f0.5_BEST-H_1 core 10 (avail 22.5 GB, running 7)
+17:53:40 done zuck_large_f0.5_RC-H_1 core 8 15s
+17:53:40 launch zuck_large_f0.5_RC-S_1 core 8 (avail 21.7 GB, running 7)
+17:53:55 done zuck_large_f0.5_BEST-H_1 core 10 24s
+17:53:55 launch zuck_large_f0.5_BEST-S_1 core 10 (avail 21.6 GB, running 7)
+17:54:04 done zuck_large_f0.5_RC-S_1 core 8 24s
+17:54:04 launch zuck_large_f0.5_UP_1 core 8 (avail 21.9 GB, running 7)
+17:54:13 done zuck_large_f0.5_BEST-S_1 core 10 18s
+17:54:13 launch zuck_large_f0.5_KNOWN-H_1 core 10 (avail 21.7 GB, running 7)
+17:54:19 done zuck_large_f0.5_UP_1 core 8 15s
+17:54:19 launch zuck_large_f0.5_BESTK-H_1 core 8 (avail 21.7 GB, running 7)
+17:54:40 done mclaughlin_limit_f0.5_BEST-H_1 core 0 111s
+17:54:40 done zuck_large_f0.5_KNOWN-H_1 core 10 27s
+17:54:40 launch mclaughlin_limit_f0.5_BEST-S_1 core 0 (avail 21.8 GB, running 6)
+17:54:46 done zuck_large_f0.5_BESTK-H_1 core 8 27s
+17:54:46 launch zuck_small_f0.25_BASE_1 core 8 (avail 21.9 GB, running 6)
+17:54:52 launch zuck_small_f0.25_RC-H_1 core 10 (avail 21.7 GB, running 7)
+17:54:58 done zuck_small_f0.25_RC-H_1 core 10 6s
+17:54:58 launch zuck_small_f0.25_BEST-H_1 core 10 (avail 21.8 GB, running 7)
+17:55:04 done zuck_small_f0.25_BEST-H_1 core 10 6s
+17:55:04 launch zuck_small_f0.25_RC-S_1 core 10 (avail 20.9 GB, running 7)
+17:55:10 done zuck_small_f0.25_BASE_1 core 8 24s
+17:55:10 launch zuck_small_f0.25_BEST-S_1 core 8 (avail 20.5 GB, running 7)
+17:55:16 done mclaughlin_limit_f0.5_BEST-S_1 core 0 36s
+17:55:16 done zuck_small_f0.25_RC-S_1 core 10 12s
+17:55:16 done zuck_small_f0.25_BEST-S_1 core 8 6s
+17:55:16 launch mclaughlin_limit_f0.5_UP_1 core 0 (avail 22.3 GB, running 5)
+17:55:23 launch zuck_small_f0.25_UP_1 core 8 (avail 22.0 GB, running 6)
+17:55:29 launch zuck_small_f0.25_KNOWN-H_1 core 10 (avail 21.8 GB, running 7)
+17:55:35 done zuck_small_f0.25_KNOWN-H_1 core 10 6s
+17:55:35 launch zuck_small_f0.25_BESTK-H_1 core 10 (avail 21.9 GB, running 7)
+17:55:41 done zuck_small_f0.25_BESTK-H_1 core 10 6s
+17:55:41 launch zuck_small_f0.75_BASE_1 core 10 (avail 20.3 GB, running 7)
+17:55:47 done zuck_small_f0.25_UP_1 core 8 24s
+17:55:47 launch zuck_small_f0.75_RC-H_1 core 8 (avail 20.1 GB, running 7)
+17:55:53 done zuck_small_f0.75_BASE_1 core 10 12s
+17:55:53 done zuck_small_f0.75_RC-H_1 core 8 6s
+17:55:53 launch zuck_small_f0.75_BEST-H_1 core 8 (avail 20.4 GB, running 6)
+17:55:59 done zuck_small_f0.75_BEST-H_1 core 8 6s
+17:55:59 launch zuck_small_f0.75_RC-S_1 core 8 (avail 20.4 GB, running 6)
+17:56:05 done zuck_small_f0.75_RC-S_1 core 8 6s
+17:56:05 launch zuck_small_f0.75_BEST-S_1 core 8 (avail 20.2 GB, running 6)
+17:56:11 done zuck_small_f0.75_BEST-S_1 core 8 6s
+17:56:11 launch zuck_small_f0.75_UP_1 core 8 (avail 20.3 GB, running 6)
+17:56:17 done p4hd_f0.75_UP_1 core 4 201s
+17:56:17 launch zuck_small_f0.75_KNOWN-H_1 core 4 (avail 20.8 GB, running 6)
+17:56:23 done zuck_small_f0.75_UP_1 core 8 12s
+17:56:23 done zuck_small_f0.75_KNOWN-H_1 core 4 6s
+17:56:23 launch zuck_small_f0.75_BESTK-H_1 core 4 (avail 21.0 GB, running 5)
+17:56:29 done zuck_small_f0.75_BESTK-H_1 core 4 6s
+17:56:29 launch kd_f0.5_BASE_1 core 4 (avail 20.9 GB, running 5)
+17:56:35 done zuck_large_f0.75_BASE_1 core 6 538s
+17:56:35 launch kd_f0.5_RC-H_1 core 6 (avail 22.2 GB, running 5)
+17:56:41 done kd_f0.5_RC-H_1 core 6 6s
+17:56:41 launch kd_f0.5_BEST-H_1 core 6 (avail 20.4 GB, running 5)
+17:56:47 done mclaughlin_limit_f0.5_UP_1 core 0 90s
+17:56:47 launch mclaughlin_limit_f0.5_KNOWN-H_1 core 0 (avail 24.0 GB, running 5)
+17:56:53 done kd_f0.5_BASE_1 core 4 24s
+17:56:53 launch kd_f0.5_RC-S_1 core 4 (avail 24.1 GB, running 5)
+17:56:59 done kd_f0.5_BEST-H_1 core 6 18s
+17:56:59 done kd_f0.5_RC-S_1 core 4 6s
+17:56:59 launch kd_f0.5_BEST-S_1 core 4 (avail 24.2 GB, running 4)
+17:57:05 launch kd_f0.5_UP_1 core 6 (avail 24.1 GB, running 5)
+17:57:11 launch kd_f0.5_KNOWN-H_1 core 8 (avail 22.1 GB, running 6)
+17:57:17 launch kd_f0.5_BESTK-H_1 core 10 (avail 21.9 GB, running 7)
+17:57:23 done kd_f0.5_KNOWN-H_1 core 8 12s
+17:57:23 launch zuck_medium_f0.75_BASE_1 core 8 (avail 21.9 GB, running 7)
+17:57:32 done kd_f0.5_UP_1 core 6 27s
+17:57:32 launch zuck_medium_f0.75_RC-H_1 core 6 (avail 20.9 GB, running 7)
+17:57:38 done kd_f0.5_BEST-S_1 core 4 39s
+17:57:38 done kd_f0.5_BESTK-H_1 core 10 21s
+17:57:38 done zuck_medium_f0.75_RC-H_1 core 6 6s
+17:57:38 launch zuck_medium_f0.75_BEST-H_1 core 4 (avail 21.5 GB, running 5)
+17:57:44 launch zuck_medium_f0.75_RC-S_1 core 6 (avail 21.3 GB, running 6)
+17:57:50 done zuck_medium_f0.75_RC-S_1 core 6 6s
+17:57:50 launch zuck_medium_f0.75_BEST-S_1 core 6 (avail 20.7 GB, running 6)
+17:57:56 launch zuck_medium_f0.75_UP_1 core 10 (avail 20.6 GB, running 7)
+17:58:02 done zuck_medium_f0.75_BEST-H_1 core 4 24s
+17:58:02 done zuck_medium_f0.75_BEST-S_1 core 6 12s
+17:58:02 launch zuck_medium_f0.75_KNOWN-H_1 core 4 (avail 21.0 GB, running 6)
+17:58:08 launch zuck_medium_f0.75_BESTK-H_1 core 6 (avail 20.3 GB, running 7)
+17:58:41 done zuck_medium_f0.75_BESTK-H_1 core 6 33s
+17:58:41 launch zuck_small_f0.05_BASE_1 core 6 (avail 17.9 GB, running 7)
+17:58:50 done zuck_medium_f0.75_KNOWN-H_1 core 4 48s
+17:58:50 launch zuck_small_f0.05_RC-H_1 core 4 (avail 19.1 GB, running 7)
+17:58:56 done zuck_small_f0.05_RC-H_1 core 4 6s
+17:58:56 launch zuck_small_f0.05_BEST-H_1 core 4 (avail 19.0 GB, running 7)
+17:59:05 done mclaughlin_limit_f0.5_KNOWN-H_1 core 0 138s
+17:59:05 done zuck_small_f0.05_BASE_1 core 6 24s
+17:59:05 launch mclaughlin_limit_f0.5_BESTK-H_1 core 0 (avail 21.6 GB, running 6)
+17:59:11 done zuck_small_f0.05_BEST-H_1 core 4 15s
+17:59:11 launch zuck_small_f0.05_RC-S_1 core 4 (avail 20.6 GB, running 6)
+17:59:17 done zuck_small_f0.05_RC-S_1 core 4 6s
+17:59:17 launch zuck_small_f0.05_BEST-S_1 core 4 (avail 20.7 GB, running 6)
+17:59:23 launch zuck_small_f0.05_UP_1 core 6 (avail 20.6 GB, running 7)
+17:59:29 done zuck_medium_f0.75_BASE_1 core 8 126s
+17:59:29 done zuck_small_f0.05_BEST-S_1 core 4 12s
+17:59:29 launch zuck_small_f0.05_KNOWN-H_1 core 4 (avail 22.2 GB, running 6)
+17:59:35 launch zuck_small_f0.05_BESTK-H_1 core 8 (avail 20.9 GB, running 7)
+17:59:47 done zuck_small_f0.05_UP_1 core 6 24s
+17:59:47 done zuck_small_f0.05_KNOWN-H_1 core 4 18s
+17:59:47 done zuck_small_f0.05_BESTK-H_1 core 8 12s
+17:59:47 launch zuck_large_f0.1_BASE_1 core 4 (avail 21.0 GB, running 5)
+17:59:53 done zuck_large_f0.5_BASE_1 core 12 394s
+17:59:53 launch zuck_large_f0.1_RC-H_1 core 6 (avail 21.9 GB, running 5)
+17:59:59 done zuck_medium_f0.75_UP_1 core 10 123s
+17:59:59 launch zuck_large_f0.1_BEST-H_1 core 8 (avail 23.2 GB, running 5)
+18:00:05 launch zuck_large_f0.1_RC-S_1 core 10 (avail 22.0 GB, running 6)
+18:00:11 launch zuck_large_f0.1_BEST-S_1 core 12 (avail 21.5 GB, running 7)
+18:00:41 done mclaughlin_limit_f0.5_BESTK-H_1 core 0 96s
+18:00:41 launch mclaughlin_limit_f0.25_BASE_1 core 0 (avail 21.4 GB, running 7)
+18:01:59 done mclaughlin_limit_f0.25_BASE_1 core 0 78s
+18:01:59 launch mclaughlin_limit_f0.25_RC-H_1 core 0 (avail 19.1 GB, running 7)
+18:02:20 done mclaughlin_limit_f0.25_RC-H_1 core 0 21s
+18:02:20 launch mclaughlin_limit_f0.25_BEST-H_1 core 0 (avail 19.2 GB, running 7)
+18:04:29 done mclaughlin_limit_f0.25_BEST-H_1 core 0 129s
+18:04:29 launch mclaughlin_limit_f0.25_RC-S_1 core 0 (avail 19.1 GB, running 7)
+18:07:12 done mclaughlin_limit_f0.25_RC-S_1 core 0 162s
+18:07:12 launch mclaughlin_limit_f0.25_BEST-S_1 core 0 (avail 18.7 GB, running 7)
+18:07:36 done mclaughlin_limit_f0.25_BEST-S_1 core 0 24s
+18:07:36 launch mclaughlin_limit_f0.25_UP_1 core 0 (avail 18.5 GB, running 7)
+18:08:42 done mclaughlin_limit_f0.25_UP_1 core 0 66s
+18:08:42 launch mclaughlin_limit_f0.25_KNOWN-H_1 core 0 (avail 18.2 GB, running 7)
+18:09:36 done zuck_large_f0.1_BASE_1 core 4 589s
+18:09:36 launch zuck_large_f0.1_UP_1 core 4 (avail 17.9 GB, running 7)
+18:09:48 done zuck_large_f0.1_UP_1 core 4 12s
+18:09:48 launch zuck_large_f0.1_KNOWN-H_1 core 4 (avail 17.4 GB, running 7)
+18:12:45 done mclaughlin_limit_f0.25_KNOWN-H_1 core 0 243s
+18:12:45 launch mclaughlin_limit_f0.25_BESTK-H_1 core 0 (avail 18.8 GB, running 7)
+18:13:06 done mclaughlin_limit_f0.5_RC-S_1 core 2 1205s
+18:13:06 launch mclaughlin_limit_f0.1_BASE_1 core 2 (avail 21.7 GB, running 7)
+18:14:03 done mclaughlin_limit_f0.1_BASE_1 core 2 57s
+18:14:03 launch mclaughlin_limit_f0.1_RC-H_1 core 2 (avail 19.6 GB, running 7)
+18:14:36 done mclaughlin_limit_f0.25_BESTK-H_1 core 0 111s
+18:14:36 launch mclaughlin_limit_f0.1_BEST-H_1 core 0 (avail 19.8 GB, running 7)
+18:15:00 done mclaughlin_limit_f0.1_BEST-H_1 core 0 24s
+18:15:00 launch mclaughlin_limit_f0.1_RC-S_1 core 0 (avail 19.8 GB, running 7)
+18:15:22 done mclaughlin_limit_f0.1_RC-H_1 core 2 78s
+18:15:22 launch mclaughlin_limit_f0.1_BEST-S_1 core 2 (avail 20.3 GB, running 7)
+18:15:28 done mclaughlin_limit_f0.1_RC-S_1 core 0 27s
+18:15:28 launch mclaughlin_limit_f0.1_UP_1 core 0 (avail 21.6 GB, running 7)
+18:15:46 done mclaughlin_limit_f0.1_BEST-S_1 core 2 24s
+18:15:46 launch mclaughlin_limit_f0.1_KNOWN-H_1 core 2 (avail 20.7 GB, running 7)
+18:16:13 done mclaughlin_limit_f0.1_KNOWN-H_1 core 2 27s
+18:16:13 launch mclaughlin_limit_f0.1_BESTK-H_1 core 2 (avail 19.7 GB, running 7)
+18:16:40 done mclaughlin_limit_f0.1_UP_1 core 0 72s
+18:16:40 done mclaughlin_limit_f0.1_BESTK-H_1 core 2 27s
+18:16:40 launch mclaughlin_limit_f0.05_BASE_1 core 0 (avail 21.8 GB, running 6)
+18:16:46 launch mclaughlin_limit_f0.05_RC-H_1 core 2 (avail 20.7 GB, running 7)
+18:17:04 done mclaughlin_limit_f0.05_RC-H_1 core 2 18s
+18:17:04 launch mclaughlin_limit_f0.05_BEST-H_1 core 2 (avail 19.9 GB, running 7)
+18:19:58 done zuck_large_f0.1_RC-H_1 core 6 1205s
+18:19:58 launch zuck_large_f0.1_BESTK-H_1 core 6 (avail 17.4 GB, running 7)
+18:20:04 done zuck_large_f0.1_BEST-H_1 core 8 1205s
+18:20:04 launch zuck_small_f0.1_BASE_1 core 8 (avail 18.6 GB, running 7)
+18:20:10 done zuck_large_f0.1_RC-S_1 core 10 1205s
+18:20:10 launch zuck_small_f0.1_RC-H_1 core 10 (avail 19.9 GB, running 7)
+18:20:16 done zuck_large_f0.1_BEST-S_1 core 12 1205s
+18:20:16 done zuck_small_f0.1_RC-H_1 core 10 6s
+18:20:16 launch zuck_small_f0.1_BEST-H_1 core 10 (avail 20.7 GB, running 6)
+18:20:22 launch zuck_small_f0.1_RC-S_1 core 12 (avail 20.5 GB, running 7)
+18:20:28 done zuck_small_f0.1_RC-S_1 core 12 6s
+18:20:28 launch zuck_small_f0.1_BEST-S_1 core 12 (avail 20.4 GB, running 7)
+18:20:34 done zuck_small_f0.1_BEST-H_1 core 10 18s
+18:20:34 launch zuck_small_f0.1_UP_1 core 10 (avail 20.4 GB, running 7)
+18:20:40 done zuck_small_f0.1_BEST-S_1 core 12 12s
+18:20:40 launch zuck_small_f0.1_KNOWN-H_1 core 12 (avail 20.3 GB, running 7)
+18:20:46 done zuck_small_f0.1_BASE_1 core 8 42s
+18:20:46 launch zuck_small_f0.1_BESTK-H_1 core 8 (avail 20.4 GB, running 7)
+18:21:04 done zuck_small_f0.1_BESTK-H_1 core 8 18s
+18:21:04 launch kd_f0.1_BASE_1 core 8 (avail 20.0 GB, running 7)
+18:21:13 done zuck_small_f0.1_KNOWN-H_1 core 12 33s
+18:21:13 launch kd_f0.1_RC-H_1 core 12 (avail 19.9 GB, running 7)
+18:21:19 done zuck_small_f0.1_UP_1 core 10 45s
+18:21:19 done kd_f0.1_RC-H_1 core 12 6s
+18:21:19 launch kd_f0.1_BEST-H_1 core 10 (avail 20.2 GB, running 6)
+18:21:25 launch kd_f0.1_RC-S_1 core 12 (avail 20.0 GB, running 7)
+18:22:07 done kd_f0.1_BASE_1 core 8 63s
+18:22:07 launch kd_f0.1_BEST-S_1 core 8 (avail 19.4 GB, running 7)
+18:22:16 done kd_f0.1_BEST-H_1 core 10 57s
+18:22:16 launch kd_f0.1_UP_1 core 10 (avail 19.5 GB, running 7)
+18:22:22 done mclaughlin_limit_f0.05_BEST-H_1 core 2 319s
+18:22:22 done kd_f0.1_BEST-S_1 core 8 15s
+18:22:22 launch mclaughlin_limit_f0.05_RC-S_1 core 2 (avail 22.0 GB, running 6)
+18:22:28 launch kd_f0.1_KNOWN-H_1 core 8 (avail 21.8 GB, running 7)
+18:22:34 done kd_f0.1_RC-S_1 core 12 69s
+18:22:34 launch kd_f0.1_BESTK-H_1 core 12 (avail 22.1 GB, running 7)
+18:22:40 done mclaughlin_limit_f0.05_RC-S_1 core 2 18s
+18:22:40 launch mclaughlin_limit_f0.05_BEST-S_1 core 2 (avail 22.0 GB, running 7)
+18:23:04 done kd_f0.1_KNOWN-H_1 core 8 36s
+18:23:04 launch p4hd_f0.1_BASE_1 core 8 (avail 21.5 GB, running 7)
+18:23:28 done kd_f0.1_UP_1 core 10 72s
+18:23:28 launch p4hd_f0.1_RC-H_1 core 10 (avail 20.0 GB, running 7)
+18:23:34 done kd_f0.1_BESTK-H_1 core 12 60s
+18:23:34 launch p4hd_f0.1_BEST-H_1 core 12 (avail 19.8 GB, running 7)
+18:23:43 done p4hd_f0.1_BEST-H_1 core 12 9s
+18:23:43 launch p4hd_f0.1_RC-S_1 core 12 (avail 19.3 GB, running 7)
+18:23:52 done p4hd_f0.1_RC-S_1 core 12 9s
+18:23:52 launch p4hd_f0.1_BEST-S_1 core 12 (avail 19.3 GB, running 7)
+18:23:58 done p4hd_f0.1_BASE_1 core 8 54s
+18:23:58 launch p4hd_f0.1_UP_1 core 8 (avail 19.7 GB, running 7)
+18:24:04 done p4hd_f0.1_BEST-S_1 core 12 12s
+18:24:04 launch p4hd_f0.1_KNOWN-H_1 core 12 (avail 19.6 GB, running 7)
+18:24:16 done p4hd_f0.1_KNOWN-H_1 core 12 12s
+18:24:16 launch p4hd_f0.1_BESTK-H_1 core 12 (avail 18.1 GB, running 7)
+18:24:22 done p4hd_f0.1_RC-H_1 core 10 54s
+18:24:22 launch zuck_large_f0.05_BASE_1 core 10 (avail 19.1 GB, running 7)
+18:24:28 done p4hd_f0.1_BESTK-H_1 core 12 12s
+18:24:28 launch zuck_large_f0.05_RC-H_1 core 12 (avail 18.5 GB, running 7)
+18:25:50 done zuck_large_f0.05_RC-H_1 core 12 81s
+18:25:50 launch zuck_large_f0.05_BEST-H_1 core 12 (avail 17.9 GB, running 7)
+18:26:08 done zuck_large_f0.05_BEST-H_1 core 12 18s
+18:26:08 launch zuck_large_f0.05_RC-S_1 core 12 (avail 17.9 GB, running 7)
+18:26:26 done zuck_large_f0.05_RC-S_1 core 12 18s
+18:26:26 launch zuck_large_f0.05_BEST-S_1 core 12 (avail 17.9 GB, running 7)
+18:26:44 done zuck_large_f0.05_BEST-S_1 core 12 18s
+18:26:44 launch zuck_large_f0.05_UP_1 core 12 (avail 17.5 GB, running 7)
+18:26:50 done zuck_large_f0.05_BASE_1 core 10 147s
+18:26:50 launch zuck_large_f0.05_KNOWN-H_1 core 10 (avail 19.1 GB, running 7)
+18:26:59 done zuck_large_f0.05_UP_1 core 12 15s
+18:26:59 launch zuck_large_f0.05_BESTK-H_1 core 12 (avail 19.3 GB, running 7)
+18:27:08 done zuck_large_f0.05_KNOWN-H_1 core 10 18s
+18:27:08 launch p4hd_f0.05_BASE_1 core 10 (avail 19.1 GB, running 7)
+18:27:17 done zuck_large_f0.05_BESTK-H_1 core 12 18s
+18:27:17 launch p4hd_f0.05_RC-H_1 core 12 (avail 18.8 GB, running 7)
+18:29:02 done mclaughlin_limit_f0.05_BEST-S_1 core 2 382s
+18:29:02 launch mclaughlin_limit_f0.05_UP_1 core 2 (avail 20.4 GB, running 7)
+18:29:53 done zuck_large_f0.1_KNOWN-H_1 core 4 1205s
+18:29:53 launch p4hd_f0.05_BEST-H_1 core 4 (avail 20.0 GB, running 7)
+18:30:02 done p4hd_f0.05_BEST-H_1 core 4 9s
+18:30:02 launch p4hd_f0.05_RC-S_1 core 4 (avail 19.9 GB, running 7)
+18:30:11 done p4hd_f0.05_RC-S_1 core 4 9s
+18:30:11 launch p4hd_f0.05_BEST-S_1 core 4 (avail 19.9 GB, running 7)
+18:30:20 done p4hd_f0.05_BEST-S_1 core 4 9s
+18:30:20 launch p4hd_f0.05_UP_1 core 4 (avail 19.8 GB, running 7)
+18:32:11 done p4hd_f0.1_UP_1 core 8 493s
+18:32:11 launch p4hd_f0.05_KNOWN-H_1 core 8 (avail 18.2 GB, running 7)
+18:32:20 done p4hd_f0.05_KNOWN-H_1 core 8 9s
+18:32:20 launch p4hd_f0.05_BESTK-H_1 core 8 (avail 18.2 GB, running 7)
+18:32:29 done p4hd_f0.05_BESTK-H_1 core 8 9s
+18:32:29 launch newman1_f0.05_BASE_1 core 8 (avail 18.2 GB, running 7)
+18:32:35 done newman1_f0.05_BASE_1 core 8 6s
+18:32:35 launch newman1_f0.05_RC-H_1 core 8 (avail 18.3 GB, running 7)
+18:32:41 done newman1_f0.05_RC-H_1 core 8 6s
+18:32:41 launch newman1_f0.05_BEST-H_1 core 8 (avail 18.3 GB, running 7)
+18:32:47 done newman1_f0.05_BEST-H_1 core 8 6s
+18:32:47 launch newman1_f0.05_RC-S_1 core 8 (avail 18.4 GB, running 7)
+18:32:53 done newman1_f0.05_RC-S_1 core 8 6s
+18:32:53 launch newman1_f0.05_BEST-S_1 core 8 (avail 18.3 GB, running 7)
+18:32:59 done newman1_f0.05_BEST-S_1 core 8 6s
+18:32:59 launch newman1_f0.05_UP_1 core 8 (avail 18.3 GB, running 7)
+18:33:06 done newman1_f0.05_UP_1 core 8 6s
+18:33:06 launch newman1_f0.05_KNOWN-H_1 core 8 (avail 18.4 GB, running 7)
+18:33:12 done newman1_f0.05_KNOWN-H_1 core 8 6s
+18:33:12 launch newman1_f0.05_BESTK-H_1 core 8 (avail 18.4 GB, running 7)
+18:33:18 done newman1_f0.05_BESTK-H_1 core 8 6s
+18:33:18 launch w23_f0.1_BASE_1 core 8 (avail 18.4 GB, running 7)
+18:33:39 done mclaughlin_limit_f0.05_BASE_1 core 0 1019s
+18:33:39 done p4hd_f0.05_RC-H_1 core 12 382s
+18:33:39 launch mclaughlin_limit_f0.05_KNOWN-H_1 core 0 (avail 22.1 GB, running 6)
+18:33:45 launch w23_f0.1_RC-H_1 core 12 (avail 21.8 GB, running 7)
+18:33:57 done w23_f0.1_RC-H_1 core 12 12s
+18:33:57 launch w23_f0.1_BEST-H_1 core 12 (avail 21.7 GB, running 7)
+18:34:21 done w23_f0.1_BEST-H_1 core 12 24s
+18:34:21 launch w23_f0.1_RC-S_1 core 12 (avail 19.8 GB, running 7)
+18:35:12 done w23_f0.1_RC-S_1 core 12 51s
+18:35:12 launch w23_f0.1_BEST-S_1 core 12 (avail 18.8 GB, running 7)
+18:35:24 done w23_f0.1_BASE_1 core 8 126s
+18:35:24 launch w23_f0.1_UP_1 core 8 (avail 19.2 GB, running 7)
+18:35:33 done w23_f0.1_BEST-S_1 core 12 21s
+18:35:33 launch w23_f0.1_KNOWN-H_1 core 12 (avail 19.4 GB, running 7)
+18:35:48 done p4hd_f0.05_BASE_1 core 10 520s
+18:35:48 launch w23_f0.1_BESTK-H_1 core 10 (avail 19.3 GB, running 7)
+18:36:09 done w23_f0.1_BESTK-H_1 core 10 21s
+18:36:09 launch zuck_large_f0.25_BASE_1 core 10 (avail 19.2 GB, running 7)
+18:36:18 done w23_f0.1_KNOWN-H_1 core 12 45s
+18:36:18 launch zuck_large_f0.25_RC-H_1 core 12 (avail 19.0 GB, running 7)
+18:36:33 done zuck_large_f0.25_RC-H_1 core 12 15s
+18:36:33 launch zuck_large_f0.25_BEST-H_1 core 12 (avail 18.1 GB, running 7)
+18:36:48 done w23_f0.1_UP_1 core 8 84s
+18:36:48 launch zuck_large_f0.25_RC-S_1 core 8 (avail 18.8 GB, running 7)
+18:37:03 done zuck_large_f0.25_RC-S_1 core 8 15s
+18:37:03 launch zuck_large_f0.25_BEST-S_1 core 8 (avail 18.9 GB, running 7)
+18:37:18 done mclaughlin_limit_f0.05_KNOWN-H_1 core 0 220s
+18:37:18 launch mclaughlin_limit_f0.05_BESTK-H_1 core 0 (avail 21.5 GB, running 7)
+18:37:51 done p4hd_f0.05_UP_1 core 4 451s
+18:37:51 launch zuck_large_f0.25_UP_1 core 4 (avail 19.9 GB, running 7)
+18:38:06 done zuck_large_f0.25_UP_1 core 4 15s
+18:38:06 launch zuck_large_f0.25_KNOWN-H_1 core 4 (avail 19.1 GB, running 7)
+18:40:04 done zuck_large_f0.1_BESTK-H_1 core 6 1206s
+18:40:04 launch zuck_large_f0.25_BESTK-H_1 core 6 (avail 17.7 GB, running 7)
+18:41:10 done mclaughlin_limit_f0.05_BESTK-H_1 core 0 232s
+18:41:10 launch mclaughlin_limit_f0.75_BASE_2 core 0 (avail 19.5 GB, running 7)
+18:43:10 done mclaughlin_limit_f0.75_BASE_2 core 0 120s
+18:43:10 launch mclaughlin_limit_f0.75_RC-H_2 core 0 (avail 18.8 GB, running 7)
+18:43:34 done mclaughlin_limit_f0.75_RC-H_2 core 0 24s
+18:43:34 launch mclaughlin_limit_f0.75_BEST-H_2 core 0 (avail 18.8 GB, running 7)
+18:46:04 done mclaughlin_limit_f0.75_BEST-H_2 core 0 150s
+18:46:04 launch mclaughlin_limit_f0.75_RC-S_2 core 0 (avail 18.7 GB, running 7)
+18:48:20 done zuck_large_f0.25_KNOWN-H_1 core 4 613s
+18:48:20 launch w23_f0.05_BASE_1 core 4 (avail 17.5 GB, running 7)
+18:49:08 done mclaughlin_limit_f0.05_UP_1 core 2 1206s
+18:49:08 launch mclaughlin_limit_f0.75_BEST-S_2 core 2 (avail 20.3 GB, running 7)
+18:49:38 done w23_f0.05_BASE_1 core 4 78s
+18:49:38 launch w23_f0.05_RC-H_1 core 4 (avail 19.4 GB, running 7)
+18:49:44 done mclaughlin_limit_f0.75_BEST-S_2 core 2 36s
+18:49:44 launch mclaughlin_limit_f0.75_UP_2 core 2 (avail 20.9 GB, running 7)
+18:49:50 done w23_f0.05_RC-H_1 core 4 12s
+18:49:50 launch w23_f0.05_BEST-H_1 core 4 (avail 20.5 GB, running 7)
+18:50:11 done w23_f0.05_BEST-H_1 core 4 21s
+18:50:11 launch w23_f0.05_RC-S_1 core 4 (avail 19.6 GB, running 7)
+18:50:32 done w23_f0.05_RC-S_1 core 4 21s
+18:50:32 launch w23_f0.05_BEST-S_1 core 4 (avail 19.1 GB, running 7)
+18:50:50 done w23_f0.05_BEST-S_1 core 4 18s
+18:50:50 launch w23_f0.05_UP_1 core 4 (avail 19.1 GB, running 7)
+18:51:47 done mclaughlin_limit_f0.75_UP_2 core 2 123s
+18:51:47 launch mclaughlin_limit_f0.75_KNOWN-H_2 core 2 (avail 20.3 GB, running 7)
+18:51:53 done w23_f0.05_UP_1 core 4 63s
+18:51:53 launch w23_f0.05_KNOWN-H_1 core 4 (avail 20.3 GB, running 7)
+18:52:17 done w23_f0.05_KNOWN-H_1 core 4 24s
+18:52:17 launch w23_f0.05_BESTK-H_1 core 4 (avail 19.9 GB, running 7)
+18:52:38 done w23_f0.05_BESTK-H_1 core 4 21s
+18:52:38 launch marvin_f0.25_BASE_1 core 4 (avail 18.9 GB, running 7)
+18:53:05 done marvin_f0.25_BASE_1 core 4 27s
+18:53:05 launch marvin_f0.25_RC-H_1 core 4 (avail 18.9 GB, running 7)
+18:53:11 done marvin_f0.25_RC-H_1 core 4 6s
+18:53:11 launch marvin_f0.25_BEST-H_1 core 4 (avail 18.9 GB, running 7)
+18:53:23 done marvin_f0.25_BEST-H_1 core 4 12s
+18:53:23 launch marvin_f0.25_RC-S_1 core 4 (avail 19.0 GB, running 7)
+18:53:29 done marvin_f0.25_RC-S_1 core 4 6s
+18:53:29 launch marvin_f0.25_BEST-S_1 core 4 (avail 19.0 GB, running 7)
+18:53:38 done marvin_f0.25_BEST-S_1 core 4 9s
+18:53:38 launch marvin_f0.25_UP_1 core 4 (avail 18.9 GB, running 7)
+18:54:02 done marvin_f0.25_UP_1 core 4 24s
+18:54:02 launch marvin_f0.25_KNOWN-H_1 core 4 (avail 19.0 GB, running 7)
+18:54:08 done zuck_large_f0.25_BASE_1 core 10 1079s
+18:54:08 launch marvin_f0.25_BESTK-H_1 core 10 (avail 20.1 GB, running 7)
+18:54:14 done marvin_f0.25_KNOWN-H_1 core 4 12s
+18:54:14 launch marvin_f0.5_BASE_1 core 4 (avail 20.3 GB, running 7)
+18:54:20 done marvin_f0.25_BESTK-H_1 core 10 12s
+18:54:20 launch marvin_f0.5_RC-H_1 core 10 (avail 20.1 GB, running 7)
+18:54:26 done marvin_f0.5_RC-H_1 core 10 6s
+18:54:26 launch marvin_f0.5_BEST-H_1 core 10 (avail 20.0 GB, running 7)
+18:54:35 done marvin_f0.5_BASE_1 core 4 21s
+18:54:35 done marvin_f0.5_BEST-H_1 core 10 9s
+18:54:35 launch marvin_f0.5_RC-S_1 core 4 (avail 20.5 GB, running 6)
+18:54:41 launch marvin_f0.5_BEST-S_1 core 10 (avail 20.0 GB, running 7)
+18:54:47 done marvin_f0.5_RC-S_1 core 4 12s
+18:54:47 launch marvin_f0.5_UP_1 core 4 (avail 20.1 GB, running 7)
+18:54:53 done mclaughlin_limit_f0.75_KNOWN-H_2 core 2 186s
+18:54:53 done marvin_f0.5_BEST-S_1 core 10 12s
+18:54:53 launch mclaughlin_limit_f0.75_BESTK-H_2 core 2 (avail 22.1 GB, running 6)
+18:54:59 launch marvin_f0.5_KNOWN-H_1 core 10 (avail 21.6 GB, running 7)
+18:55:05 done marvin_f0.5_UP_1 core 4 18s
+18:55:06 launch marvin_f0.5_BESTK-H_1 core 4 (avail 22.0 GB, running 7)
+18:55:12 done marvin_f0.5_KNOWN-H_1 core 10 12s
+18:55:12 launch marvin_f0.75_BASE_1 core 10 (avail 22.1 GB, running 7)
+18:55:18 done marvin_f0.5_BESTK-H_1 core 4 12s
+18:55:18 launch marvin_f0.75_RC-H_1 core 4 (avail 21.9 GB, running 7)
+18:55:24 done marvin_f0.75_RC-H_1 core 4 6s
+18:55:24 launch marvin_f0.75_BEST-H_1 core 4 (avail 21.6 GB, running 7)
+18:55:30 done marvin_f0.75_BASE_1 core 10 18s
+18:55:30 launch marvin_f0.75_RC-S_1 core 10 (avail 21.0 GB, running 7)
+18:55:36 done marvin_f0.75_BEST-H_1 core 4 12s
+18:55:36 launch marvin_f0.75_BEST-S_1 core 4 (avail 20.4 GB, running 7)
+18:55:42 done marvin_f0.75_RC-S_1 core 10 12s
+18:55:42 launch marvin_f0.75_UP_1 core 10 (avail 20.3 GB, running 7)
+18:55:48 done marvin_f0.75_BEST-S_1 core 4 12s
+18:55:48 launch marvin_f0.75_KNOWN-H_1 core 4 (avail 20.3 GB, running 7)
+18:55:54 done marvin_f0.75_UP_1 core 10 12s
+18:55:54 launch marvin_f0.75_BESTK-H_1 core 10 (avail 20.4 GB, running 7)
+18:56:00 done marvin_f0.75_KNOWN-H_1 core 4 12s
+18:56:00 launch sm2_f0.5_BASE_1 core 4 (avail 20.5 GB, running 7)
+18:56:06 done marvin_f0.75_BESTK-H_1 core 10 12s
+18:56:06 done sm2_f0.5_BASE_1 core 4 6s
+18:56:06 launch sm2_f0.5_RC-H_1 core 4 (avail 20.7 GB, running 6)
+18:56:12 launch sm2_f0.5_BEST-H_1 core 10 (avail 20.6 GB, running 7)
+18:56:18 done sm2_f0.5_RC-H_1 core 4 12s
+18:56:18 launch sm2_f0.5_RC-S_1 core 4 (avail 20.5 GB, running 7)
+18:56:24 done sm2_f0.5_BEST-H_1 core 10 12s
+18:56:24 launch sm2_f0.5_BEST-S_1 core 10 (avail 20.6 GB, running 7)
+18:56:30 done sm2_f0.5_RC-S_1 core 4 12s
+18:56:30 launch sm2_f0.5_UP_1 core 4 (avail 20.5 GB, running 7)
+18:56:36 done sm2_f0.5_BEST-S_1 core 10 12s
+18:56:36 launch sm2_f0.5_KNOWN-H_1 core 10 (avail 20.5 GB, running 7)
+18:56:42 done sm2_f0.5_UP_1 core 4 12s
+18:56:42 launch sm2_f0.5_BESTK-H_1 core 4 (avail 20.5 GB, running 7)
+18:56:48 done mclaughlin_limit_f0.75_BESTK-H_2 core 2 114s
+18:56:48 done sm2_f0.5_KNOWN-H_1 core 10 12s
+18:56:48 launch mclaughlin_limit_f0.5_BASE_2 core 2 (avail 22.2 GB, running 6)
+18:56:54 done zuck_large_f0.25_BEST-H_1 core 12 1221s
+18:56:54 done sm2_f0.5_BESTK-H_1 core 4 12s
+18:56:54 launch sm2_f0.75_BASE_1 core 4 (avail 23.0 GB, running 5)
+18:57:00 done sm2_f0.75_BASE_1 core 4 6s
+18:57:00 launch sm2_f0.75_RC-H_1 core 4 (avail 21.9 GB, running 5)
+18:57:06 done zuck_large_f0.25_BEST-S_1 core 8 1203s
+18:57:06 launch sm2_f0.75_BEST-H_1 core 8 (avail 23.6 GB, running 5)
+18:57:12 done sm2_f0.75_RC-H_1 core 4 12s
+18:57:12 launch sm2_f0.75_RC-S_1 core 4 (avail 23.7 GB, running 5)
+18:57:18 done sm2_f0.75_BEST-H_1 core 8 12s
+18:57:18 launch sm2_f0.75_BEST-S_1 core 8 (avail 23.5 GB, running 5)
+18:57:24 done sm2_f0.75_RC-S_1 core 4 12s
+18:57:24 launch sm2_f0.75_UP_1 core 4 (avail 23.5 GB, running 5)
+18:57:30 done sm2_f0.75_BEST-S_1 core 8 12s
+18:57:30 launch sm2_f0.75_KNOWN-H_1 core 8 (avail 23.5 GB, running 5)
+18:57:36 done sm2_f0.75_UP_1 core 4 12s
+18:57:36 launch sm2_f0.75_BESTK-H_1 core 4 (avail 23.5 GB, running 5)
+18:57:42 done sm2_f0.75_KNOWN-H_1 core 8 12s
+18:57:42 launch p4hd_f0.25_BASE_1 core 8 (avail 23.5 GB, running 5)
+18:57:48 done sm2_f0.75_BESTK-H_1 core 4 12s
+18:57:48 launch p4hd_f0.25_RC-H_1 core 4 (avail 23.1 GB, running 5)
+18:57:54 done p4hd_f0.25_RC-H_1 core 4 6s
+18:57:54 launch p4hd_f0.25_BEST-H_1 core 4 (avail 21.8 GB, running 5)
+18:58:00 done mclaughlin_limit_f0.5_BASE_2 core 2 72s
+18:58:00 launch mclaughlin_limit_f0.5_RC-H_2 core 2 (avail 24.8 GB, running 5)
+18:58:06 done mclaughlin_limit_f0.75_RC-S_2 core 0 722s
+18:58:06 launch mclaughlin_limit_f0.5_BEST-H_2 core 0 (avail 26.7 GB, running 5)
+18:58:12 launch p4hd_f0.25_RC-S_1 core 10 (avail 26.1 GB, running 6)
+18:58:18 done mclaughlin_limit_f0.5_RC-H_2 core 2 18s
+18:58:18 launch mclaughlin_limit_f0.5_RC-S_2 core 2 (avail 26.1 GB, running 6)
+18:58:24 launch p4hd_f0.25_BEST-S_1 core 12 (avail 25.5 GB, running 7)
+18:58:36 done p4hd_f0.25_BEST-S_1 core 12 12s
+18:58:36 launch p4hd_f0.25_UP_1 core 12 (avail 23.5 GB, running 7)
+19:00:03 done mclaughlin_limit_f0.5_BEST-H_2 core 0 117s
+19:00:03 launch mclaughlin_limit_f0.5_BEST-S_2 core 0 (avail 21.7 GB, running 7)
+19:00:09 done zuck_large_f0.25_BESTK-H_1 core 6 1206s
+19:00:09 launch p4hd_f0.25_KNOWN-H_1 core 6 (avail 21.9 GB, running 7)
+19:00:36 done p4hd_f0.25_BASE_1 core 8 174s
+19:00:36 done p4hd_f0.25_RC-S_1 core 10 144s
+19:00:36 launch p4hd_f0.25_BESTK-H_1 core 8 (avail 21.8 GB, running 6)
+19:00:42 done mclaughlin_limit_f0.5_BEST-S_2 core 0 39s
+19:00:42 launch mclaughlin_limit_f0.5_UP_2 core 0 (avail 23.0 GB, running 6)
+19:00:48 launch newman1_f0.1_BASE_1 core 10 (avail 22.9 GB, running 7)
+19:00:54 done newman1_f0.1_BASE_1 core 10 6s
+19:00:54 launch newman1_f0.1_RC-H_1 core 10 (avail 22.6 GB, running 7)
+19:01:00 done newman1_f0.1_RC-H_1 core 10 6s
+19:01:00 launch newman1_f0.1_BEST-H_1 core 10 (avail 22.5 GB, running 7)
+19:01:06 done newman1_f0.1_BEST-H_1 core 10 6s
+19:01:06 launch newman1_f0.1_RC-S_1 core 10 (avail 21.2 GB, running 7)
+19:01:12 done newman1_f0.1_RC-S_1 core 10 6s
+19:01:12 launch newman1_f0.1_BEST-S_1 core 10 (avail 20.5 GB, running 7)
+19:01:18 done newman1_f0.1_BEST-S_1 core 10 6s
+19:01:18 launch newman1_f0.1_UP_1 core 10 (avail 20.6 GB, running 7)
+19:01:24 done newman1_f0.1_UP_1 core 10 6s
+19:01:24 launch newman1_f0.1_KNOWN-H_1 core 10 (avail 20.7 GB, running 7)
+19:01:30 done newman1_f0.1_KNOWN-H_1 core 10 6s
+19:01:30 launch newman1_f0.1_BESTK-H_1 core 10 (avail 20.5 GB, running 7)
+19:01:36 done newman1_f0.1_BESTK-H_1 core 10 6s
+19:01:36 launch sm2_f0.05_BASE_1 core 10 (avail 20.6 GB, running 7)
+19:01:42 done sm2_f0.05_BASE_1 core 10 6s
+19:01:42 launch sm2_f0.05_RC-H_1 core 10 (avail 20.5 GB, running 7)
+19:01:51 done sm2_f0.05_RC-H_1 core 10 9s
+19:01:51 launch sm2_f0.05_BEST-H_1 core 10 (avail 20.6 GB, running 7)
+19:02:03 done sm2_f0.05_BEST-H_1 core 10 12s
+19:02:03 launch sm2_f0.05_RC-S_1 core 10 (avail 20.5 GB, running 7)
+19:02:12 done sm2_f0.05_RC-S_1 core 10 9s
+19:02:12 launch sm2_f0.05_BEST-S_1 core 10 (avail 20.6 GB, running 7)
+19:02:24 done sm2_f0.05_BEST-S_1 core 10 12s
+19:02:24 launch sm2_f0.05_UP_1 core 10 (avail 20.1 GB, running 7)
+19:02:33 done sm2_f0.05_UP_1 core 10 9s
+19:02:33 launch sm2_f0.05_KNOWN-H_1 core 10 (avail 18.7 GB, running 7)
+19:02:39 done mclaughlin_limit_f0.5_UP_2 core 0 117s
+19:02:40 launch mclaughlin_limit_f0.5_KNOWN-H_2 core 0 (avail 22.4 GB, running 7)
+19:02:46 done sm2_f0.05_KNOWN-H_1 core 10 12s
+19:02:46 launch sm2_f0.05_BESTK-H_1 core 10 (avail 22.0 GB, running 7)
+19:02:58 done sm2_f0.05_BESTK-H_1 core 10 12s
+19:02:58 launch kd_f0.75_BASE_1 core 10 (avail 22.3 GB, running 7)
+19:06:46 done p4hd_f0.25_BEST-H_1 core 4 532s
+19:06:46 launch kd_f0.75_RC-H_1 core 4 (avail 20.2 GB, running 7)
+19:06:52 done kd_f0.75_RC-H_1 core 4 6s
+19:06:52 launch kd_f0.75_BEST-H_1 core 4 (avail 20.1 GB, running 7)
+19:07:37 done p4hd_f0.25_UP_1 core 12 541s
+19:07:37 launch kd_f0.75_RC-S_1 core 12 (avail 20.6 GB, running 7)
+19:07:43 done kd_f0.75_RC-S_1 core 12 6s
+19:07:43 launch kd_f0.75_BEST-S_1 core 12 (avail 20.5 GB, running 7)
+19:08:07 done mclaughlin_limit_f0.5_KNOWN-H_2 core 0 328s
+19:08:07 launch mclaughlin_limit_f0.5_BESTK-H_2 core 0 (avail 22.9 GB, running 7)
+19:08:31 done kd_f0.75_BASE_1 core 10 334s
+19:08:31 launch kd_f0.75_UP_1 core 10 (avail 23.2 GB, running 7)
+19:09:20 done p4hd_f0.25_KNOWN-H_1 core 6 550s
+19:09:20 done p4hd_f0.25_BESTK-H_1 core 8 523s
+19:09:20 launch kd_f0.75_KNOWN-H_1 core 6 (avail 22.8 GB, running 6)
+19:09:26 done kd_f0.75_BEST-S_1 core 12 102s
+19:09:26 launch kd_f0.75_BESTK-H_1 core 8 (avail 22.7 GB, running 6)
+19:09:32 launch sm2_f0.1_BASE_1 core 12 (avail 22.6 GB, running 7)
+19:09:38 done sm2_f0.1_BASE_1 core 12 6s
+19:09:38 launch sm2_f0.1_RC-H_1 core 12 (avail 22.2 GB, running 7)
+19:09:47 done sm2_f0.1_RC-H_1 core 12 9s
+19:09:47 launch sm2_f0.1_BEST-H_1 core 12 (avail 21.9 GB, running 7)
+19:09:56 done sm2_f0.1_BEST-H_1 core 12 9s
+19:09:56 launch sm2_f0.1_RC-S_1 core 12 (avail 21.9 GB, running 7)
+19:10:05 done sm2_f0.1_RC-S_1 core 12 9s
+19:10:05 launch sm2_f0.1_BEST-S_1 core 12 (avail 21.7 GB, running 7)
+19:10:11 done mclaughlin_limit_f0.5_BESTK-H_2 core 0 123s
+19:10:11 launch mclaughlin_limit_f0.25_BASE_2 core 0 (avail 23.3 GB, running 7)
+19:10:17 done sm2_f0.1_BEST-S_1 core 12 12s
+19:10:17 launch sm2_f0.1_UP_1 core 12 (avail 22.6 GB, running 7)
+19:10:26 done sm2_f0.1_UP_1 core 12 9s
+19:10:26 launch sm2_f0.1_KNOWN-H_1 core 12 (avail 21.3 GB, running 7)
+19:10:35 done sm2_f0.1_KNOWN-H_1 core 12 9s
+19:10:35 launch sm2_f0.1_BESTK-H_1 core 12 (avail 21.4 GB, running 7)
+19:10:44 done sm2_f0.1_BESTK-H_1 core 12 9s
+19:10:44 launch marvin_f0.05_BASE_1 core 12 (avail 21.4 GB, running 7)
+19:11:11 done marvin_f0.05_BASE_1 core 12 27s
+19:11:11 launch marvin_f0.05_RC-H_1 core 12 (avail 21.5 GB, running 7)
+19:11:17 done kd_f0.75_BEST-H_1 core 4 265s
+19:11:17 done marvin_f0.05_RC-H_1 core 12 6s
+19:11:17 launch marvin_f0.05_BEST-H_1 core 4 (avail 22.0 GB, running 6)
+19:11:23 launch marvin_f0.05_RC-S_1 core 12 (avail 21.6 GB, running 7)
+19:11:29 done marvin_f0.05_RC-S_1 core 12 6s
+19:11:29 launch marvin_f0.05_BEST-S_1 core 12 (avail 21.5 GB, running 7)
+19:11:38 done marvin_f0.05_BEST-H_1 core 4 21s
+19:11:38 launch marvin_f0.05_UP_1 core 4 (avail 21.6 GB, running 7)
+19:11:47 done marvin_f0.05_BEST-S_1 core 12 18s
+19:11:47 launch marvin_f0.05_KNOWN-H_1 core 12 (avail 21.2 GB, running 7)
+19:11:59 done mclaughlin_limit_f0.25_BASE_2 core 0 108s
+19:11:59 launch mclaughlin_limit_f0.25_RC-H_2 core 0 (avail 23.0 GB, running 7)
+19:12:05 done marvin_f0.05_UP_1 core 4 27s
+19:12:05 launch marvin_f0.05_BESTK-H_1 core 4 (avail 22.9 GB, running 7)
+19:12:11 done marvin_f0.05_KNOWN-H_1 core 12 24s
+19:12:11 launch marvin_f0.1_BASE_1 core 12 (avail 23.4 GB, running 7)
+19:12:20 done mclaughlin_limit_f0.25_RC-H_2 core 0 21s
+19:12:20 launch mclaughlin_limit_f0.25_BEST-H_2 core 0 (avail 23.2 GB, running 7)
+19:12:26 done marvin_f0.05_BESTK-H_1 core 4 21s
+19:12:26 launch marvin_f0.1_RC-H_1 core 4 (avail 23.1 GB, running 7)
+19:12:32 done marvin_f0.1_RC-H_1 core 4 6s
+19:12:32 launch marvin_f0.1_BEST-H_1 core 4 (avail 23.1 GB, running 7)
+19:12:44 done marvin_f0.1_BASE_1 core 12 33s
+19:12:44 launch marvin_f0.1_RC-S_1 core 12 (avail 23.2 GB, running 7)
+19:12:50 done marvin_f0.1_RC-S_1 core 12 6s
+19:12:50 launch marvin_f0.1_BEST-S_1 core 12 (avail 23.1 GB, running 7)
+19:13:02 done marvin_f0.1_BEST-H_1 core 4 30s
+19:13:02 launch marvin_f0.1_UP_1 core 4 (avail 23.3 GB, running 7)
+19:13:08 done marvin_f0.1_BEST-S_1 core 12 18s
+19:13:08 launch marvin_f0.1_KNOWN-H_1 core 12 (avail 22.5 GB, running 7)
+19:13:32 done marvin_f0.1_KNOWN-H_1 core 12 24s
+19:13:32 launch marvin_f0.1_BESTK-H_1 core 12 (avail 21.7 GB, running 7)
+19:13:38 done marvin_f0.1_UP_1 core 4 36s
+19:13:38 launch sm2_f0.25_BASE_1 core 4 (avail 22.0 GB, running 7)
+19:13:44 done kd_f0.75_UP_1 core 10 313s
+19:13:44 done sm2_f0.25_BASE_1 core 4 6s
+19:13:44 launch sm2_f0.25_RC-H_1 core 4 (avail 22.2 GB, running 6)
+19:13:50 done kd_f0.75_BESTK-H_1 core 8 265s
+19:13:50 launch sm2_f0.25_BEST-H_1 core 8 (avail 22.7 GB, running 6)
+19:13:56 done marvin_f0.1_BESTK-H_1 core 12 24s
+19:13:56 done sm2_f0.25_RC-H_1 core 4 12s
+19:13:56 launch sm2_f0.25_RC-S_1 core 4 (avail 22.9 GB, running 5)
+19:14:02 done sm2_f0.25_BEST-H_1 core 8 12s
+19:14:02 launch sm2_f0.25_BEST-S_1 core 8 (avail 22.8 GB, running 5)
+19:14:08 done sm2_f0.25_RC-S_1 core 4 12s
+19:14:08 launch sm2_f0.25_UP_1 core 4 (avail 22.9 GB, running 5)
+19:14:14 done kd_f0.75_KNOWN-H_1 core 6 295s
+19:14:14 done sm2_f0.25_BEST-S_1 core 8 12s
+19:14:14 launch sm2_f0.25_KNOWN-H_1 core 6 (avail 23.5 GB, running 4)
+19:14:20 done sm2_f0.25_UP_1 core 4 12s
+19:14:20 launch sm2_f0.25_BESTK-H_1 core 4 (avail 23.4 GB, running 4)
+19:14:26 done sm2_f0.25_KNOWN-H_1 core 6 12s
+19:14:26 launch w23_f0.5_BASE_1 core 6 (avail 23.5 GB, running 4)
+19:14:32 done sm2_f0.25_BESTK-H_1 core 4 12s
+19:14:32 launch w23_f0.5_RC-H_1 core 4 (avail 23.1 GB, running 4)
+19:14:38 done mclaughlin_limit_f0.25_BEST-H_2 core 0 138s
+19:14:38 launch mclaughlin_limit_f0.25_RC-S_2 core 0 (avail 25.1 GB, running 4)
+19:14:44 done w23_f0.5_RC-H_1 core 4 12s
+19:14:44 launch w23_f0.5_BEST-H_1 core 4 (avail 24.8 GB, running 4)
+19:14:50 launch w23_f0.5_RC-S_1 core 8 (avail 24.7 GB, running 5)
+19:14:56 launch w23_f0.5_BEST-S_1 core 10 (avail 23.8 GB, running 6)
+19:15:02 done w23_f0.5_RC-S_1 core 8 12s
+19:15:02 launch w23_f0.5_UP_1 core 8 (avail 22.9 GB, running 6)
+19:15:08 launch w23_f0.5_KNOWN-H_1 core 12 (avail 22.5 GB, running 7)
+19:15:17 done w23_f0.5_BEST-H_1 core 4 33s
+19:15:17 launch w23_f0.5_BESTK-H_1 core 4 (avail 22.0 GB, running 7)
+19:18:15 done mclaughlin_limit_f0.25_RC-S_2 core 0 217s
+19:18:15 launch mclaughlin_limit_f0.25_BEST-S_2 core 0 (avail 21.6 GB, running 7)
+19:18:24 done mclaughlin_limit_f0.5_RC-S_2 core 2 1206s
+19:18:24 launch mclaughlin_limit_f0.25_UP_2 core 2 (avail 24.7 GB, running 7)
+19:18:48 done mclaughlin_limit_f0.25_BEST-S_2 core 0 33s
+19:18:48 launch mclaughlin_limit_f0.25_KNOWN-H_2 core 0 (avail 23.8 GB, running 7)
+19:20:21 done mclaughlin_limit_f0.25_UP_2 core 2 117s
+19:20:21 launch mclaughlin_limit_f0.25_BESTK-H_2 core 2 (avail 22.7 GB, running 7)
+19:23:16 done mclaughlin_limit_f0.25_BESTK-H_2 core 2 175s
+19:23:16 launch mclaughlin_limit_f0.1_BASE_2 core 2 (avail 21.3 GB, running 7)
+19:26:01 done mclaughlin_limit_f0.1_BASE_2 core 2 165s
+19:26:01 launch mclaughlin_limit_f0.1_RC-H_2 core 2 (avail 22.3 GB, running 7)
+19:26:07 done mclaughlin_limit_f0.25_KNOWN-H_2 core 0 439s
+19:26:07 launch mclaughlin_limit_f0.1_BEST-H_2 core 0 (avail 22.5 GB, running 7)
+19:26:40 done mclaughlin_limit_f0.1_BEST-H_2 core 0 33s
+19:26:40 launch mclaughlin_limit_f0.1_RC-S_2 core 0 (avail 20.6 GB, running 7)
+19:27:10 done mclaughlin_limit_f0.1_RC-S_2 core 0 30s
+19:27:10 launch mclaughlin_limit_f0.1_BEST-S_2 core 0 (avail 20.6 GB, running 7)
+19:27:47 done mclaughlin_limit_f0.1_BEST-S_2 core 0 36s
+19:27:47 launch mclaughlin_limit_f0.1_UP_2 core 0 (avail 20.5 GB, running 7)
+19:28:50 done mclaughlin_limit_f0.1_RC-H_2 core 2 168s
+19:28:50 launch mclaughlin_limit_f0.1_KNOWN-H_2 core 2 (avail 20.3 GB, running 7)
+19:29:29 done mclaughlin_limit_f0.1_KNOWN-H_2 core 2 39s
+19:29:29 launch mclaughlin_limit_f0.1_BESTK-H_2 core 2 (avail 20.4 GB, running 7)
+19:30:05 done mclaughlin_limit_f0.1_UP_2 core 0 138s
+19:30:05 launch mclaughlin_limit_f0.05_BASE_2 core 0 (avail 20.7 GB, running 7)
+19:30:11 done mclaughlin_limit_f0.1_BESTK-H_2 core 2 42s
+19:30:11 launch mclaughlin_limit_f0.05_RC-H_2 core 2 (avail 21.4 GB, running 7)
+19:30:35 done mclaughlin_limit_f0.05_RC-H_2 core 2 24s
+19:30:35 launch mclaughlin_limit_f0.05_BEST-H_2 core 2 (avail 20.5 GB, running 7)
+19:34:30 done w23_f0.5_BASE_1 core 6 1203s
+19:34:30 launch zuck_medium_f0.05_BASE_1 core 6 (avail 17.2 GB, running 7)
+19:34:48 done mclaughlin_limit_f0.05_BEST-H_2 core 2 253s
+19:34:48 launch mclaughlin_limit_f0.05_RC-S_2 core 2 (avail 18.9 GB, running 7)
+19:35:00 done w23_f0.5_BEST-S_1 core 10 1203s
+19:35:00 launch zuck_medium_f0.05_RC-H_1 core 10 (avail 20.1 GB, running 7)
+19:35:06 done w23_f0.5_UP_1 core 8 1203s
+19:35:06 launch zuck_medium_f0.05_BEST-H_1 core 8 (avail 21.6 GB, running 7)
+19:35:12 done w23_f0.5_KNOWN-H_1 core 12 1203s
+19:35:12 done mclaughlin_limit_f0.05_RC-S_2 core 2 24s
+19:35:12 done zuck_medium_f0.05_RC-H_1 core 10 12s
+19:35:12 launch mclaughlin_limit_f0.05_BEST-S_2 core 2 (avail 23.4 GB, running 5)
+19:35:18 launch zuck_medium_f0.05_RC-S_1 core 10 (avail 23.1 GB, running 6)
+19:35:24 done w23_f0.5_BESTK-H_1 core 4 1206s
+19:35:24 done zuck_medium_f0.05_RC-S_1 core 10 6s
+19:35:24 launch zuck_medium_f0.05_BEST-S_1 core 4 (avail 23.8 GB, running 5)
+19:35:30 launch zuck_medium_f0.05_UP_1 core 10 (avail 23.3 GB, running 6)
+19:35:36 launch zuck_medium_f0.05_KNOWN-H_1 core 12 (avail 22.2 GB, running 7)
+19:36:24 done zuck_medium_f0.05_KNOWN-H_1 core 12 48s
+19:36:24 launch zuck_medium_f0.05_BESTK-H_1 core 12 (avail 20.3 GB, running 7)
+19:37:09 done zuck_medium_f0.05_BASE_1 core 6 159s
+19:37:09 launch zuck_medium_f0.1_BASE_1 core 6 (avail 19.4 GB, running 7)
+19:37:18 done zuck_medium_f0.05_BEST-S_1 core 4 114s
+19:37:18 launch zuck_medium_f0.1_RC-H_1 core 4 (avail 19.5 GB, running 7)
+19:37:24 done zuck_medium_f0.05_BESTK-H_1 core 12 60s
+19:37:24 done zuck_medium_f0.1_RC-H_1 core 4 6s
+19:37:24 launch zuck_medium_f0.1_BEST-H_1 core 4 (avail 20.4 GB, running 6)
+19:37:30 done zuck_medium_f0.05_BEST-H_1 core 8 144s
+19:37:30 launch zuck_medium_f0.1_RC-S_1 core 8 (avail 21.1 GB, running 6)
+19:37:36 done zuck_medium_f0.1_RC-S_1 core 8 6s
+19:37:36 launch zuck_medium_f0.1_BEST-S_1 core 8 (avail 21.1 GB, running 6)
+19:37:42 launch zuck_medium_f0.1_UP_1 core 12 (avail 20.9 GB, running 7)
+19:37:54 done zuck_medium_f0.05_UP_1 core 10 144s
+19:37:54 launch zuck_medium_f0.1_KNOWN-H_1 core 10 (avail 19.7 GB, running 7)
+19:38:30 done mclaughlin_limit_f0.05_BEST-S_2 core 2 199s
+19:38:30 launch mclaughlin_limit_f0.05_UP_2 core 2 (avail 21.3 GB, running 7)
+19:44:10 done zuck_medium_f0.1_KNOWN-H_1 core 10 376s
+19:44:10 launch zuck_medium_f0.1_BESTK-H_1 core 10 (avail 17.6 GB, running 7)
+19:49:47 done zuck_medium_f0.1_BEST-S_1 core 8 731s
+19:49:47 launch newman1_f0.25_BASE_1 core 8 (avail 16.8 GB, running 7)
+19:49:53 done newman1_f0.25_BASE_1 core 8 6s
+19:49:53 launch newman1_f0.25_RC-H_1 core 8 (avail 17.0 GB, running 7)
+19:49:59 done newman1_f0.25_RC-H_1 core 8 6s
+19:49:59 launch newman1_f0.25_BEST-H_1 core 8 (avail 16.9 GB, running 7)
+19:50:05 done newman1_f0.25_BEST-H_1 core 8 6s
+19:50:05 launch newman1_f0.25_RC-S_1 core 8 (avail 17.1 GB, running 7)
+19:50:11 done mclaughlin_limit_f0.05_BASE_2 core 0 1207s
+19:50:11 done newman1_f0.25_RC-S_1 core 8 6s
+19:50:11 launch mclaughlin_limit_f0.05_KNOWN-H_2 core 0 (avail 20.6 GB, running 6)
+19:50:17 launch newman1_f0.25_BEST-S_1 core 8 (avail 20.1 GB, running 7)
+19:50:23 done zuck_medium_f0.1_BASE_1 core 6 794s
+19:50:23 done newman1_f0.25_BEST-S_1 core 8 6s
+19:50:24 launch newman1_f0.25_UP_1 core 6 (avail 21.3 GB, running 6)
+19:50:30 done newman1_f0.25_UP_1 core 6 6s
+19:50:30 launch newman1_f0.25_KNOWN-H_1 core 6 (avail 21.6 GB, running 6)
+19:50:36 done zuck_medium_f0.1_UP_1 core 12 773s
+19:50:36 done newman1_f0.25_KNOWN-H_1 core 6 6s
+19:50:36 launch newman1_f0.25_BESTK-H_1 core 6 (avail 22.4 GB, running 5)
+19:50:42 done newman1_f0.25_BESTK-H_1 core 6 6s
+19:50:42 launch newman1_f0.5_BASE_1 core 6 (avail 21.3 GB, running 5)
+19:50:48 done newman1_f0.5_BASE_1 core 6 6s
+19:50:48 launch newman1_f0.5_RC-H_1 core 6 (avail 21.2 GB, running 5)
+19:50:54 done newman1_f0.5_RC-H_1 core 6 6s
+19:50:54 launch newman1_f0.5_BEST-H_1 core 6 (avail 21.1 GB, running 5)
+19:51:00 done newman1_f0.5_BEST-H_1 core 6 6s
+19:51:00 launch newman1_f0.5_RC-S_1 core 6 (avail 21.1 GB, running 5)
+19:51:06 done newman1_f0.5_RC-S_1 core 6 6s
+19:51:06 launch newman1_f0.5_BEST-S_1 core 6 (avail 21.4 GB, running 5)
+19:51:12 done newman1_f0.5_BEST-S_1 core 6 6s
+19:51:12 launch newman1_f0.5_UP_1 core 6 (avail 21.4 GB, running 5)
+19:51:18 done zuck_medium_f0.1_BEST-H_1 core 4 833s
+19:51:18 done zuck_medium_f0.1_BESTK-H_1 core 10 427s
+19:51:18 done newman1_f0.5_UP_1 core 6 6s
+19:51:18 launch newman1_f0.5_KNOWN-H_1 core 4 (avail 23.8 GB, running 3)
+19:51:24 done newman1_f0.5_KNOWN-H_1 core 4 6s
+19:51:24 launch newman1_f0.5_BESTK-H_1 core 4 (avail 22.9 GB, running 3)
+19:51:30 done newman1_f0.5_BESTK-H_1 core 4 6s
+19:51:30 launch newman1_f0.75_BASE_1 core 4 (avail 22.9 GB, running 3)
+19:51:36 done newman1_f0.75_BASE_1 core 4 6s
+19:51:36 launch newman1_f0.75_RC-H_1 core 4 (avail 23.0 GB, running 3)
+19:51:42 done newman1_f0.75_RC-H_1 core 4 6s
+19:51:42 launch newman1_f0.75_BEST-H_1 core 4 (avail 23.0 GB, running 3)
+19:51:48 done newman1_f0.75_BEST-H_1 core 4 6s
+19:51:48 launch newman1_f0.75_RC-S_1 core 4 (avail 23.0 GB, running 3)
+19:51:54 done newman1_f0.75_RC-S_1 core 4 6s
+19:51:54 launch newman1_f0.75_BEST-S_1 core 4 (avail 23.0 GB, running 3)
+19:52:00 done newman1_f0.75_BEST-S_1 core 4 6s
+19:52:00 launch newman1_f0.75_UP_1 core 4 (avail 23.0 GB, running 3)
+19:52:06 done newman1_f0.75_UP_1 core 4 6s
+19:52:06 launch newman1_f0.75_KNOWN-H_1 core 4 (avail 23.0 GB, running 3)
+19:52:12 done newman1_f0.75_KNOWN-H_1 core 4 6s
+19:52:12 launch newman1_f0.75_BESTK-H_1 core 4 (avail 23.0 GB, running 3)
+19:52:18 done newman1_f0.75_BESTK-H_1 core 4 6s
+19:52:18 launch w23_f0.25_BASE_1 core 4 (avail 23.0 GB, running 3)
+19:52:24 launch w23_f0.25_RC-H_1 core 6 (avail 22.5 GB, running 4)
+19:52:30 launch w23_f0.25_BEST-H_1 core 8 (avail 22.2 GB, running 5)
+19:52:36 done w23_f0.25_RC-H_1 core 6 12s
+19:52:36 launch w23_f0.25_RC-S_1 core 6 (avail 21.9 GB, running 5)
+19:52:42 launch w23_f0.25_BEST-S_1 core 10 (avail 21.6 GB, running 6)
+19:52:48 done w23_f0.25_RC-S_1 core 6 12s
+19:52:48 launch w23_f0.25_UP_1 core 6 (avail 21.6 GB, running 6)
+19:52:54 launch w23_f0.25_KNOWN-H_1 core 12 (avail 21.6 GB, running 7)
+19:58:37 done mclaughlin_limit_f0.05_UP_2 core 2 1207s
+19:58:37 launch mclaughlin_limit_f0.05_BESTK-H_2 core 2 (avail 22.2 GB, running 7)
+20:00:07 done mclaughlin_limit_f0.05_KNOWN-H_2 core 0 596s
+20:00:07 launch w23_f0.25_BESTK-H_1 core 0 (avail 23.1 GB, running 7)
+20:03:11 done mclaughlin_limit_f0.05_BESTK-H_2 core 2 274s
+20:03:11 launch p4hd_f0.5_BASE_1 core 2 (avail 22.8 GB, running 7)
+20:03:17 launch p4hd_f0.5_RC-H_1 core 14 (avail 22.1 GB, running 8)
+20:03:26 done p4hd_f0.5_RC-H_1 core 14 9s
+20:03:26 launch p4hd_f0.5_BEST-H_1 core 14 (avail 21.8 GB, running 8)
+20:12:19 done w23_f0.25_BASE_1 core 4 1202s
+20:12:19 launch p4hd_f0.5_RC-S_1 core 4 (avail 20.9 GB, running 8)
+20:12:28 done p4hd_f0.5_RC-S_1 core 4 9s
+20:12:28 launch p4hd_f0.5_BEST-S_1 core 4 (avail 20.9 GB, running 8)
+20:12:34 done w23_f0.25_BEST-H_1 core 8 1205s
+20:12:34 launch p4hd_f0.5_UP_1 core 8 (avail 22.3 GB, running 8)
+20:12:44 done w23_f0.25_BEST-S_1 core 10 1202s
+20:12:44 launch p4hd_f0.5_KNOWN-H_1 core 10 (avail 22.6 GB, running 8)
+20:12:50 done w23_f0.25_UP_1 core 6 1202s
+20:12:50 launch p4hd_f0.5_BESTK-H_1 core 6 (avail 23.4 GB, running 8)
+20:12:56 done w23_f0.25_KNOWN-H_1 core 12 1202s
+20:12:56 launch kd_f0.05_BASE_1 core 12 (avail 23.7 GB, running 8)
+20:20:10 done w23_f0.25_BESTK-H_1 core 0 1203s
+20:20:10 launch kd_f0.05_RC-H_1 core 0 (avail 23.3 GB, running 8)
+20:20:16 done kd_f0.05_RC-H_1 core 0 6s
+20:20:16 launch kd_f0.05_BEST-H_1 core 0 (avail 23.2 GB, running 8)
+20:23:11 done p4hd_f0.5_BASE_1 core 2 1200s
+20:23:11 launch kd_f0.05_RC-S_1 core 2 (avail 22.4 GB, running 8)
+20:23:17 done kd_f0.05_RC-S_1 core 2 6s
+20:23:17 launch kd_f0.05_BEST-S_1 core 2 (avail 22.6 GB, running 8)
+20:23:29 done p4hd_f0.5_BEST-H_1 core 14 1203s
+20:23:29 launch kd_f0.05_UP_1 core 14 (avail 23.5 GB, running 8)
+20:32:31 done p4hd_f0.5_BEST-S_1 core 4 1203s
+20:32:31 launch kd_f0.05_KNOWN-H_1 core 4 (avail 23.4 GB, running 8)
+20:32:37 done p4hd_f0.5_UP_1 core 8 1203s
+20:32:37 launch kd_f0.05_BESTK-H_1 core 8 (avail 24.3 GB, running 8)
+20:32:47 done p4hd_f0.5_KNOWN-H_1 core 10 1203s
+20:32:47 launch kd_f0.25_BASE_1 core 10 (avail 25.2 GB, running 8)
+20:32:53 done p4hd_f0.5_BESTK-H_1 core 6 1203s
+20:32:53 launch kd_f0.25_RC-H_1 core 6 (avail 25.9 GB, running 8)
+20:32:59 done kd_f0.05_BASE_1 core 12 1203s
+20:32:59 launch kd_f0.25_BEST-H_1 core 12 (avail 26.4 GB, running 8)
+20:40:19 done kd_f0.05_BEST-H_1 core 0 1203s
+20:40:19 launch kd_f0.25_RC-S_1 core 0 (avail 23.5 GB, running 8)
+20:43:20 done kd_f0.05_BEST-S_1 core 2 1203s
+20:43:20 launch kd_f0.25_BEST-S_1 core 2 (avail 22.7 GB, running 8)
+20:43:32 done kd_f0.05_UP_1 core 14 1203s
+20:43:32 launch kd_f0.25_UP_1 core 14 (avail 23.4 GB, running 8)
+20:52:35 done kd_f0.05_KNOWN-H_1 core 4 1204s
+20:52:35 launch kd_f0.25_KNOWN-H_1 core 4 (avail 22.0 GB, running 8)
+20:52:41 done kd_f0.05_BESTK-H_1 core 8 1204s
+20:52:41 launch kd_f0.25_BESTK-H_1 core 8 (avail 22.7 GB, running 8)
+20:52:50 done kd_f0.25_BASE_1 core 10 1204s
+20:52:50 launch zuck_medium_f0.25_BASE_1 core 10 (avail 23.5 GB, running 8)
+20:52:56 done kd_f0.25_RC-H_1 core 6 1204s
+20:52:56 launch zuck_medium_f0.25_RC-H_1 core 6 (avail 23.6 GB, running 8)
+20:53:02 done kd_f0.25_BEST-H_1 core 12 1204s
+20:53:02 done zuck_medium_f0.25_RC-H_1 core 6 6s
+20:53:02 launch zuck_medium_f0.25_BEST-H_1 core 6 (avail 24.6 GB, running 7)
+20:53:08 launch zuck_medium_f0.25_RC-S_1 core 12 (avail 24.3 GB, running 8)
+20:53:14 done zuck_medium_f0.25_RC-S_1 core 12 6s
+20:53:14 launch zuck_medium_f0.25_BEST-S_1 core 12 (avail 24.2 GB, running 8)
+21:00:23 done kd_f0.25_RC-S_1 core 0 1204s
+21:00:23 launch zuck_medium_f0.25_UP_1 core 0 (avail 20.0 GB, running 8)
+21:03:24 done kd_f0.25_BEST-S_1 core 2 1205s
+21:03:25 launch zuck_medium_f0.25_KNOWN-H_1 core 2 (avail 20.0 GB, running 8)
+21:03:37 done kd_f0.25_UP_1 core 14 1205s
+21:03:37 launch zuck_medium_f0.25_BESTK-H_1 core 14 (avail 20.8 GB, running 8)
+21:12:41 done kd_f0.25_KNOWN-H_1 core 4 1206s
+21:12:41 launch zuck_medium_f0.5_BASE_2 core 4 (avail 18.1 GB, running 8)
+21:12:47 done kd_f0.25_BESTK-H_1 core 8 1206s
+21:12:47 launch zuck_medium_f0.5_RC-H_2 core 8 (avail 18.3 GB, running 8)
+21:12:53 done zuck_medium_f0.25_BASE_1 core 10 1203s
+21:12:53 launch zuck_medium_f0.5_BEST-H_2 core 10 (avail 20.1 GB, running 8)
+21:12:59 done zuck_medium_f0.5_RC-H_2 core 8 12s
+21:12:59 launch zuck_medium_f0.5_RC-S_2 core 8 (avail 20.0 GB, running 8)
+21:13:05 done zuck_medium_f0.25_BEST-H_1 core 6 1203s
+21:13:05 launch zuck_medium_f0.5_BEST-S_2 core 6 (avail 21.8 GB, running 8)
+21:13:11 done zuck_medium_f0.5_RC-S_2 core 8 12s
+21:13:11 launch zuck_medium_f0.5_UP_2 core 8 (avail 21.4 GB, running 8)
+21:13:17 done zuck_medium_f0.25_BEST-S_1 core 12 1203s
+21:13:17 launch zuck_medium_f0.5_KNOWN-H_2 core 12 (avail 22.4 GB, running 8)
+21:13:23 done zuck_medium_f0.5_BEST-S_2 core 6 18s
+21:13:23 launch zuck_medium_f0.5_BESTK-H_2 core 6 (avail 21.9 GB, running 8)
+21:13:53 done zuck_medium_f0.5_BEST-H_2 core 10 60s
+21:13:53 launch w23_f0.75_BASE_2 core 10 (avail 21.3 GB, running 8)
+21:14:29 done zuck_medium_f0.5_BESTK-H_2 core 6 67s
+21:14:29 launch w23_f0.75_RC-H_2 core 6 (avail 20.9 GB, running 8)
+21:14:42 done w23_f0.75_RC-H_2 core 6 12s
+21:14:42 launch w23_f0.75_BEST-H_2 core 6 (avail 20.8 GB, running 8)
+21:15:09 done w23_f0.75_BEST-H_2 core 6 27s
+21:15:09 launch w23_f0.75_RC-S_2 core 6 (avail 20.0 GB, running 8)
+21:19:02 done zuck_medium_f0.5_KNOWN-H_2 core 12 345s
+21:19:02 launch w23_f0.75_BEST-S_2 core 12 (avail 20.0 GB, running 8)
+21:19:17 done w23_f0.75_BEST-S_2 core 12 15s
+21:19:17 launch w23_f0.75_UP_2 core 12 (avail 19.9 GB, running 8)
+21:20:17 done zuck_medium_f0.5_UP_2 core 8 426s
+21:20:17 launch w23_f0.75_KNOWN-H_2 core 8 (avail 20.3 GB, running 8)
+21:20:26 done zuck_medium_f0.25_UP_1 core 0 1203s
+21:20:26 launch w23_f0.75_BESTK-H_2 core 0 (avail 21.5 GB, running 8)
+21:20:32 done zuck_medium_f0.5_BASE_2 core 4 472s
+21:20:32 launch zuck_large_f0.75_BASE_2 core 4 (avail 22.4 GB, running 8)
+21:20:38 done w23_f0.75_RC-S_2 core 6 330s
+21:20:38 launch zuck_large_f0.75_RC-H_2 core 6 (avail 22.5 GB, running 8)
+21:20:54 done w23_f0.75_BESTK-H_2 core 0 27s
+21:20:54 done zuck_large_f0.75_RC-H_2 core 6 15s
+21:20:54 launch zuck_large_f0.75_BEST-H_2 core 0 (avail 22.3 GB, running 7)
+21:21:00 launch zuck_large_f0.75_RC-S_2 core 6 (avail 21.6 GB, running 8)
+21:21:18 done w23_f0.75_KNOWN-H_2 core 8 60s
+21:21:18 launch zuck_large_f0.75_BEST-S_2 core 8 (avail 21.5 GB, running 8)
+21:21:24 done zuck_large_f0.75_RC-S_2 core 6 24s
+21:21:24 launch zuck_large_f0.75_UP_2 core 6 (avail 22.0 GB, running 8)
+21:21:39 done zuck_large_f0.75_BEST-S_2 core 8 21s
+21:21:39 done zuck_large_f0.75_UP_2 core 6 15s
+21:21:39 launch zuck_large_f0.75_KNOWN-H_2 core 6 (avail 21.6 GB, running 7)
+21:21:45 launch zuck_large_f0.75_BESTK-H_2 core 8 (avail 21.4 GB, running 8)
+21:22:30 done zuck_large_f0.75_BEST-H_2 core 0 97s
+21:22:30 launch zuck_small_f0.5_BASE_2 core 0 (avail 20.8 GB, running 8)
+21:22:54 done zuck_small_f0.5_BASE_2 core 0 24s
+21:22:54 launch zuck_small_f0.5_RC-H_2 core 0 (avail 20.7 GB, running 8)
+21:23:01 done zuck_small_f0.5_RC-H_2 core 0 6s
+21:23:01 launch zuck_small_f0.5_BEST-H_2 core 0 (avail 20.7 GB, running 8)
+21:23:07 done zuck_small_f0.5_BEST-H_2 core 0 6s
+21:23:07 launch zuck_small_f0.5_RC-S_2 core 0 (avail 20.6 GB, running 8)
+21:23:13 done zuck_small_f0.5_RC-S_2 core 0 6s
+21:23:13 launch zuck_small_f0.5_BEST-S_2 core 0 (avail 20.6 GB, running 8)
+21:23:19 done zuck_small_f0.5_BEST-S_2 core 0 6s
+21:23:19 launch zuck_small_f0.5_UP_2 core 0 (avail 20.4 GB, running 8)
+21:23:25 done zuck_large_f0.75_BESTK-H_2 core 8 100s
+21:23:25 launch zuck_small_f0.5_KNOWN-H_2 core 8 (avail 21.2 GB, running 8)
+21:23:31 done zuck_medium_f0.25_KNOWN-H_1 core 2 1206s
+21:23:31 done zuck_small_f0.5_KNOWN-H_2 core 8 6s
+21:23:31 launch zuck_small_f0.5_BESTK-H_2 core 2 (avail 23.0 GB, running 7)
+21:23:37 done zuck_small_f0.5_BESTK-H_2 core 2 6s
+21:23:37 launch p4hd_f0.75_BASE_2 core 2 (avail 22.8 GB, running 7)
+21:23:43 done zuck_medium_f0.25_BESTK-H_1 core 14 1206s
+21:23:43 done zuck_small_f0.5_UP_2 core 0 24s
+21:23:43 launch p4hd_f0.75_RC-H_2 core 0 (avail 24.4 GB, running 6)
+21:23:49 launch p4hd_f0.75_BEST-H_2 core 8 (avail 24.3 GB, running 7)
+21:23:55 done w23_f0.75_BASE_2 core 10 602s
+21:23:55 launch p4hd_f0.75_RC-S_2 core 10 (avail 24.7 GB, running 7)
+21:24:01 done p4hd_f0.75_BEST-H_2 core 8 12s
+21:24:01 launch p4hd_f0.75_BEST-S_2 core 8 (avail 24.4 GB, running 7)
+21:24:07 done p4hd_f0.75_RC-S_2 core 10 12s
+21:24:07 launch p4hd_f0.75_UP_2 core 10 (avail 24.3 GB, running 7)
+21:24:13 done p4hd_f0.75_BEST-S_2 core 8 12s
+21:24:13 launch p4hd_f0.75_KNOWN-H_2 core 8 (avail 23.9 GB, running 7)
+21:24:19 launch p4hd_f0.75_BESTK-H_2 core 14 (avail 23.5 GB, running 8)
+21:24:31 done p4hd_f0.75_KNOWN-H_2 core 8 18s
+21:24:31 done p4hd_f0.75_BESTK-H_2 core 14 12s
+21:24:31 launch zuck_large_f0.5_BASE_2 core 8 (avail 23.3 GB, running 7)
+21:24:37 launch zuck_large_f0.5_RC-H_2 core 14 (avail 22.4 GB, running 8)
+21:24:49 done p4hd_f0.75_BASE_2 core 2 72s
+21:24:49 launch zuck_large_f0.5_BEST-H_2 core 2 (avail 23.1 GB, running 8)
+21:24:55 done zuck_large_f0.75_KNOWN-H_2 core 6 196s
+21:24:55 done zuck_large_f0.5_RC-H_2 core 14 18s
+21:24:55 launch zuck_large_f0.5_RC-S_2 core 6 (avail 23.5 GB, running 7)
+21:25:01 launch zuck_large_f0.5_BEST-S_2 core 14 (avail 23.3 GB, running 8)
+21:25:07 done p4hd_f0.75_RC-H_2 core 0 84s
+21:25:07 launch zuck_large_f0.5_UP_2 core 0 (avail 23.7 GB, running 8)
+21:25:13 done zuck_large_f0.5_BEST-H_2 core 2 24s
+21:25:13 launch zuck_large_f0.5_KNOWN-H_2 core 2 (avail 23.7 GB, running 8)
+21:25:19 done zuck_large_f0.5_RC-S_2 core 6 24s
+21:25:19 launch zuck_large_f0.5_BESTK-H_2 core 6 (avail 23.7 GB, running 8)
+21:25:25 done zuck_large_f0.5_BEST-S_2 core 14 24s
+21:25:25 done zuck_large_f0.5_UP_2 core 0 18s
+21:25:25 launch zuck_small_f0.25_BASE_2 core 0 (avail 24.4 GB, running 7)
+21:25:31 launch zuck_small_f0.25_RC-H_2 core 14 (avail 23.6 GB, running 8)
+21:25:37 done zuck_small_f0.25_RC-H_2 core 14 6s
+21:25:37 launch zuck_small_f0.25_BEST-H_2 core 14 (avail 23.3 GB, running 8)
+21:25:43 done zuck_large_f0.5_KNOWN-H_2 core 2 30s
+21:25:43 done zuck_large_f0.5_BESTK-H_2 core 6 24s
+21:25:43 done zuck_small_f0.25_BEST-H_2 core 14 6s
+21:25:43 launch zuck_small_f0.25_RC-S_2 core 2 (avail 24.3 GB, running 6)
+21:25:49 done w23_f0.75_UP_2 core 12 393s
+21:25:49 done zuck_small_f0.25_BASE_2 core 0 24s
+21:25:49 launch zuck_small_f0.25_BEST-S_2 core 0 (avail 25.4 GB, running 5)
+21:25:55 done zuck_small_f0.25_RC-S_2 core 2 12s
+21:25:55 done zuck_small_f0.25_BEST-S_2 core 0 6s
+21:25:55 launch zuck_small_f0.25_UP_2 core 0 (avail 25.6 GB, running 4)
+21:26:01 launch zuck_small_f0.25_KNOWN-H_2 core 2 (avail 25.4 GB, running 5)
+21:26:07 done zuck_small_f0.25_KNOWN-H_2 core 2 6s
+21:26:07 launch zuck_small_f0.25_BESTK-H_2 core 2 (avail 25.3 GB, running 5)
+21:26:13 done zuck_small_f0.25_BESTK-H_2 core 2 6s
+21:26:13 launch zuck_small_f0.75_BASE_2 core 2 (avail 25.4 GB, running 5)
+21:26:19 done zuck_small_f0.25_UP_2 core 0 24s
+21:26:19 launch zuck_small_f0.75_RC-H_2 core 0 (avail 25.5 GB, running 5)
+21:26:26 done zuck_small_f0.75_BASE_2 core 2 12s
+21:26:26 done zuck_small_f0.75_RC-H_2 core 0 6s
+21:26:26 launch zuck_small_f0.75_BEST-H_2 core 0 (avail 25.7 GB, running 4)
+21:26:32 done zuck_small_f0.75_BEST-H_2 core 0 6s
+21:26:32 launch zuck_small_f0.75_RC-S_2 core 0 (avail 25.7 GB, running 4)
+21:26:38 done zuck_small_f0.75_RC-S_2 core 0 6s
+21:26:38 launch zuck_small_f0.75_BEST-S_2 core 0 (avail 25.7 GB, running 4)
+21:26:44 done zuck_small_f0.75_BEST-S_2 core 0 6s
+21:26:44 launch zuck_small_f0.75_UP_2 core 0 (avail 25.7 GB, running 4)
+21:26:50 launch zuck_small_f0.75_KNOWN-H_2 core 2 (avail 25.5 GB, running 5)
+21:26:56 done zuck_small_f0.75_UP_2 core 0 12s
+21:26:56 done zuck_small_f0.75_KNOWN-H_2 core 2 6s
+21:26:56 launch zuck_small_f0.75_BESTK-H_2 core 0 (avail 25.6 GB, running 4)
+21:27:02 done zuck_small_f0.75_BESTK-H_2 core 0 6s
+21:27:02 launch kd_f0.5_BASE_2 core 0 (avail 25.6 GB, running 4)
+21:27:08 launch kd_f0.5_RC-H_2 core 2 (avail 25.4 GB, running 5)
+21:27:14 done kd_f0.5_RC-H_2 core 2 6s
+21:27:14 launch kd_f0.5_BEST-H_2 core 2 (avail 25.3 GB, running 5)
+21:27:20 done p4hd_f0.75_UP_2 core 10 193s
+21:27:20 done kd_f0.5_BEST-H_2 core 2 6s
+21:27:20 launch kd_f0.5_RC-S_2 core 2 (avail 26.2 GB, running 4)
+21:27:26 done kd_f0.5_BASE_2 core 0 24s
+21:27:26 done kd_f0.5_RC-S_2 core 2 6s
+21:27:26 launch kd_f0.5_BEST-S_2 core 0 (avail 26.5 GB, running 3)
+21:27:32 done kd_f0.5_BEST-S_2 core 0 6s
+21:27:32 launch kd_f0.5_UP_2 core 0 (avail 26.4 GB, running 3)
+21:27:38 launch kd_f0.5_KNOWN-H_2 core 2 (avail 26.3 GB, running 4)
+21:27:44 launch kd_f0.5_BESTK-H_2 core 6 (avail 26.1 GB, running 5)
+21:27:50 done kd_f0.5_KNOWN-H_2 core 2 12s
+21:27:50 done kd_f0.5_BESTK-H_2 core 6 6s
+21:27:50 launch zuck_medium_f0.75_BASE_2 core 2 (avail 26.0 GB, running 4)
+21:27:56 done kd_f0.5_UP_2 core 0 24s
+21:27:56 launch zuck_medium_f0.75_RC-H_2 core 0 (avail 25.7 GB, running 4)
+21:28:02 done zuck_medium_f0.75_RC-H_2 core 0 6s
+21:28:02 launch zuck_medium_f0.75_BEST-H_2 core 0 (avail 25.6 GB, running 4)
+21:28:08 launch zuck_medium_f0.75_RC-S_2 core 6 (avail 25.5 GB, running 5)
+21:28:14 done zuck_medium_f0.75_RC-S_2 core 6 6s
+21:28:14 launch zuck_medium_f0.75_BEST-S_2 core 6 (avail 25.0 GB, running 5)
+21:28:20 launch zuck_medium_f0.75_UP_2 core 10 (avail 24.7 GB, running 6)
+21:28:26 done zuck_large_f0.75_BASE_2 core 4 474s
+21:28:26 done zuck_medium_f0.75_BEST-H_2 core 0 24s
+21:28:26 done zuck_medium_f0.75_BEST-S_2 core 6 12s
+21:28:26 launch zuck_medium_f0.75_KNOWN-H_2 core 0 (avail 26.4 GB, running 4)
+21:28:32 launch zuck_medium_f0.75_BESTK-H_2 core 4 (avail 25.8 GB, running 5)
+21:28:38 launch zuck_small_f0.05_BASE_2 core 6 (avail 24.3 GB, running 6)
+21:28:44 launch zuck_small_f0.05_RC-H_2 core 12 (avail 24.0 GB, running 7)
+21:28:50 done zuck_small_f0.05_RC-H_2 core 12 6s
+21:28:50 launch zuck_small_f0.05_BEST-H_2 core 12 (avail 23.3 GB, running 7)
+21:28:56 launch zuck_small_f0.05_RC-S_2 core 14 (avail 23.0 GB, running 8)
+21:29:02 done zuck_medium_f0.75_BESTK-H_2 core 4 30s
+21:29:02 done zuck_small_f0.05_BASE_2 core 6 24s
+21:29:02 done zuck_small_f0.05_RC-S_2 core 14 6s
+21:29:02 launch zuck_small_f0.05_BEST-S_2 core 4 (avail 23.9 GB, running 6)
+21:29:08 done zuck_medium_f0.75_KNOWN-H_2 core 0 42s
+21:29:08 done zuck_small_f0.05_BEST-H_2 core 12 18s
+21:29:08 launch zuck_small_f0.05_UP_2 core 0 (avail 24.6 GB, running 5)
+21:29:14 done zuck_small_f0.05_BEST-S_2 core 4 12s
+21:29:14 launch zuck_small_f0.05_KNOWN-H_2 core 4 (avail 24.3 GB, running 5)
+21:29:20 launch zuck_small_f0.05_BESTK-H_2 core 6 (avail 24.0 GB, running 6)
+21:29:26 done zuck_medium_f0.75_BASE_2 core 2 96s
+21:29:26 launch zuck_large_f0.1_BASE_2 core 2 (avail 25.5 GB, running 6)
+21:29:32 done zuck_large_f0.5_BASE_2 core 8 301s
+21:29:32 done zuck_small_f0.05_UP_2 core 0 24s
+21:29:32 done zuck_small_f0.05_KNOWN-H_2 core 4 18s
+21:29:32 done zuck_small_f0.05_BESTK-H_2 core 6 12s
+21:29:32 launch zuck_large_f0.1_RC-H_2 core 0 (avail 26.9 GB, running 3)
+21:29:38 launch zuck_large_f0.1_BEST-H_2 core 4 (avail 26.7 GB, running 4)
+21:29:44 launch zuck_large_f0.1_RC-S_2 core 6 (avail 25.2 GB, running 5)
+21:29:50 launch zuck_large_f0.1_BEST-S_2 core 8 (avail 24.8 GB, running 6)
+21:29:56 launch zuck_large_f0.1_UP_2 core 12 (avail 23.9 GB, running 7)
+21:30:02 launch zuck_large_f0.1_KNOWN-H_2 core 14 (avail 23.2 GB, running 8)
+21:30:11 done zuck_large_f0.1_UP_2 core 12 15s
+21:30:12 launch zuck_large_f0.1_BESTK-H_2 core 12 (avail 22.6 GB, running 8)
+21:30:36 done zuck_medium_f0.75_UP_2 core 10 136s
+21:30:36 launch zuck_small_f0.1_BASE_2 core 10 (avail 22.9 GB, running 8)
+21:31:15 done zuck_small_f0.1_BASE_2 core 10 39s
+21:31:15 launch zuck_small_f0.1_RC-H_2 core 10 (avail 21.1 GB, running 8)
+21:31:21 done zuck_small_f0.1_RC-H_2 core 10 6s
+21:31:21 launch zuck_small_f0.1_BEST-H_2 core 10 (avail 20.8 GB, running 8)
+21:31:39 done zuck_small_f0.1_BEST-H_2 core 10 18s
+21:31:39 launch zuck_small_f0.1_RC-S_2 core 10 (avail 20.2 GB, running 8)
+21:31:45 done zuck_small_f0.1_RC-S_2 core 10 6s
+21:31:45 launch zuck_small_f0.1_BEST-S_2 core 10 (avail 20.0 GB, running 8)
+21:31:54 done zuck_small_f0.1_BEST-S_2 core 10 9s
+21:31:54 launch zuck_small_f0.1_UP_2 core 10 (avail 19.9 GB, running 8)
+21:32:34 done zuck_small_f0.1_UP_2 core 10 39s
+21:32:34 launch zuck_small_f0.1_KNOWN-H_2 core 10 (avail 19.9 GB, running 8)
+21:33:04 done zuck_small_f0.1_KNOWN-H_2 core 10 30s
+21:33:04 launch zuck_small_f0.1_BESTK-H_2 core 10 (avail 19.7 GB, running 8)
+21:33:22 done zuck_small_f0.1_BESTK-H_2 core 10 18s
+21:33:22 launch kd_f0.1_BASE_2 core 10 (avail 19.7 GB, running 8)
+21:34:59 done kd_f0.1_BASE_2 core 10 97s
+21:34:59 launch kd_f0.1_RC-H_2 core 10 (avail 19.8 GB, running 8)
+21:35:05 done kd_f0.1_RC-H_2 core 10 6s
+21:35:05 launch kd_f0.1_BEST-H_2 core 10 (avail 19.7 GB, running 8)
+21:36:00 done kd_f0.1_BEST-H_2 core 10 54s
+21:36:00 launch kd_f0.1_RC-S_2 core 10 (avail 19.6 GB, running 8)
+21:36:57 done kd_f0.1_RC-S_2 core 10 57s
+21:36:57 launch kd_f0.1_BEST-S_2 core 10 (avail 19.5 GB, running 8)
+21:37:09 done kd_f0.1_BEST-S_2 core 10 12s
+21:37:09 launch kd_f0.1_UP_2 core 10 (avail 19.5 GB, running 8)
+21:38:16 done kd_f0.1_UP_2 core 10 67s
+21:38:16 launch kd_f0.1_KNOWN-H_2 core 10 (avail 19.5 GB, running 8)
+21:38:52 done kd_f0.1_KNOWN-H_2 core 10 36s
+21:38:52 launch kd_f0.1_BESTK-H_2 core 10 (avail 19.5 GB, running 8)
+21:39:01 done zuck_large_f0.1_BASE_2 core 2 575s
+21:39:01 launch p4hd_f0.1_BASE_2 core 2 (avail 20.9 GB, running 8)
+21:39:44 done p4hd_f0.1_BASE_2 core 2 42s
+21:39:44 launch p4hd_f0.1_RC-H_2 core 2 (avail 20.5 GB, running 8)
+21:39:50 done kd_f0.1_BESTK-H_2 core 10 57s
+21:39:50 launch p4hd_f0.1_BEST-H_2 core 10 (avail 20.5 GB, running 8)
+21:39:59 done p4hd_f0.1_BEST-H_2 core 10 9s
+21:39:59 launch p4hd_f0.1_RC-S_2 core 10 (avail 20.4 GB, running 8)
+21:40:08 done p4hd_f0.1_RC-S_2 core 10 9s
+21:40:08 launch p4hd_f0.1_BEST-S_2 core 10 (avail 20.0 GB, running 8)
+21:40:17 done p4hd_f0.1_BEST-S_2 core 10 9s
+21:40:17 launch p4hd_f0.1_UP_2 core 10 (avail 20.0 GB, running 8)
+21:40:26 done p4hd_f0.1_RC-H_2 core 2 42s
+21:40:26 launch p4hd_f0.1_KNOWN-H_2 core 2 (avail 20.3 GB, running 8)
+21:40:38 done p4hd_f0.1_KNOWN-H_2 core 2 12s
+21:40:38 launch p4hd_f0.1_BESTK-H_2 core 2 (avail 20.0 GB, running 8)
+21:40:47 done p4hd_f0.1_BESTK-H_2 core 2 9s
+21:40:47 launch zuck_large_f0.05_BASE_2 core 2 (avail 20.0 GB, running 8)
+21:42:42 done zuck_large_f0.05_BASE_2 core 2 115s
+21:42:42 launch zuck_large_f0.05_RC-H_2 core 2 (avail 19.6 GB, running 8)
+21:43:52 done zuck_large_f0.05_RC-H_2 core 2 70s
+21:43:52 launch zuck_large_f0.05_BEST-H_2 core 2 (avail 19.6 GB, running 8)
+21:44:07 done zuck_large_f0.05_BEST-H_2 core 2 15s
+21:44:07 launch zuck_large_f0.05_RC-S_2 core 2 (avail 19.6 GB, running 8)
+21:44:22 done zuck_large_f0.05_RC-S_2 core 2 15s
+21:44:22 launch zuck_large_f0.05_BEST-S_2 core 2 (avail 19.6 GB, running 8)
+21:44:37 done zuck_large_f0.05_BEST-S_2 core 2 15s
+21:44:37 launch zuck_large_f0.05_UP_2 core 2 (avail 19.6 GB, running 8)
+21:44:49 done zuck_large_f0.05_UP_2 core 2 12s
+21:44:49 launch zuck_large_f0.05_KNOWN-H_2 core 2 (avail 19.7 GB, running 8)
+21:45:05 done zuck_large_f0.05_KNOWN-H_2 core 2 15s
+21:45:05 launch zuck_large_f0.05_BESTK-H_2 core 2 (avail 19.6 GB, running 8)
+21:45:23 done zuck_large_f0.05_BESTK-H_2 core 2 18s
+21:45:23 launch p4hd_f0.05_BASE_2 core 2 (avail 19.6 GB, running 8)
+21:46:26 done p4hd_f0.1_UP_2 core 10 370s
+21:46:26 launch p4hd_f0.05_RC-H_2 core 10 (avail 19.7 GB, running 8)
+21:49:37 done zuck_large_f0.1_RC-H_2 core 0 1205s
+21:49:37 launch p4hd_f0.05_BEST-H_2 core 0 (avail 20.7 GB, running 8)
+21:49:43 done zuck_large_f0.1_BEST-H_2 core 4 1205s
+21:49:43 launch p4hd_f0.05_RC-S_2 core 4 (avail 22.0 GB, running 8)
+21:49:49 done zuck_large_f0.1_RC-S_2 core 6 1205s
+21:49:49 done p4hd_f0.05_BEST-H_2 core 0 12s
+21:49:49 launch p4hd_f0.05_BEST-S_2 core 0 (avail 23.2 GB, running 7)
+21:49:55 done zuck_large_f0.1_BEST-S_2 core 8 1205s
+21:49:55 done p4hd_f0.05_RC-S_2 core 4 12s
+21:49:55 launch p4hd_f0.05_UP_2 core 4 (avail 24.6 GB, running 6)
+21:50:02 done p4hd_f0.05_BEST-S_2 core 0 12s
+21:50:02 launch p4hd_f0.05_KNOWN-H_2 core 0 (avail 24.4 GB, running 6)
+21:50:08 done zuck_large_f0.1_KNOWN-H_2 core 14 1205s
+21:50:08 launch p4hd_f0.05_BESTK-H_2 core 6 (avail 25.5 GB, running 6)
+21:50:14 done p4hd_f0.05_KNOWN-H_2 core 0 12s
+21:50:14 launch newman1_f0.05_BASE_2 core 0 (avail 25.2 GB, running 6)
+21:50:20 done zuck_large_f0.1_BESTK-H_2 core 12 1208s
+21:50:20 done p4hd_f0.05_BESTK-H_2 core 6 12s
+21:50:20 done newman1_f0.05_BASE_2 core 0 6s
+21:50:20 launch newman1_f0.05_RC-H_2 core 0 (avail 26.8 GB, running 4)
+21:50:26 done newman1_f0.05_RC-H_2 core 0 6s
+21:50:26 launch newman1_f0.05_BEST-H_2 core 0 (avail 26.9 GB, running 4)
+21:50:32 done newman1_f0.05_BEST-H_2 core 0 6s
+21:50:32 launch newman1_f0.05_RC-S_2 core 0 (avail 26.9 GB, running 4)
+21:50:38 done newman1_f0.05_RC-S_2 core 0 6s
+21:50:38 launch newman1_f0.05_BEST-S_2 core 0 (avail 26.9 GB, running 4)
+21:50:44 done newman1_f0.05_BEST-S_2 core 0 6s
+21:50:44 launch newman1_f0.05_UP_2 core 0 (avail 27.0 GB, running 4)
+21:50:50 done newman1_f0.05_UP_2 core 0 6s
+21:50:50 launch newman1_f0.05_KNOWN-H_2 core 0 (avail 27.0 GB, running 4)
+21:50:56 done newman1_f0.05_KNOWN-H_2 core 0 6s
+21:50:56 launch newman1_f0.05_BESTK-H_2 core 0 (avail 27.0 GB, running 4)
+21:51:02 done p4hd_f0.05_RC-H_2 core 10 275s
+21:51:02 done newman1_f0.05_BESTK-H_2 core 0 6s
+21:51:02 launch w23_f0.1_BASE_2 core 0 (avail 27.8 GB, running 3)
+21:51:08 launch w23_f0.1_RC-H_2 core 6 (avail 27.3 GB, running 4)
+21:51:14 launch w23_f0.1_BEST-H_2 core 8 (avail 27.0 GB, running 5)
+21:51:20 done w23_f0.1_RC-H_2 core 6 12s
+21:51:20 launch w23_f0.1_RC-S_2 core 6 (avail 26.9 GB, running 5)
+21:51:26 launch w23_f0.1_BEST-S_2 core 10 (avail 26.2 GB, running 6)
+21:51:32 launch w23_f0.1_UP_2 core 12 (avail 25.5 GB, running 7)
+21:51:38 done p4hd_f0.05_BASE_2 core 2 375s
+21:51:38 done w23_f0.1_BEST-H_2 core 8 24s
+21:51:38 launch w23_f0.1_KNOWN-H_2 core 2 (avail 26.3 GB, running 6)
+21:51:44 done w23_f0.1_BEST-S_2 core 10 18s
+21:51:44 launch w23_f0.1_BESTK-H_2 core 8 (avail 26.1 GB, running 6)
+21:51:50 launch zuck_large_f0.25_BASE_2 core 10 (avail 25.8 GB, running 7)
+21:51:56 done w23_f0.1_KNOWN-H_2 core 2 18s
+21:51:56 launch zuck_large_f0.25_RC-H_2 core 2 (avail 25.1 GB, running 7)
+21:52:02 done w23_f0.1_RC-S_2 core 6 42s
+21:52:02 done w23_f0.1_BESTK-H_2 core 8 18s
+21:52:02 launch zuck_large_f0.25_BEST-H_2 core 6 (avail 25.9 GB, running 6)
+21:52:08 launch zuck_large_f0.25_RC-S_2 core 8 (avail 25.1 GB, running 7)
+21:52:14 done zuck_large_f0.25_RC-H_2 core 2 18s
+21:52:14 launch zuck_large_f0.25_BEST-S_2 core 2 (avail 25.0 GB, running 7)
+21:52:20 done w23_f0.1_BASE_2 core 0 78s
+21:52:20 launch zuck_large_f0.25_UP_2 core 0 (avail 25.7 GB, running 7)
+21:52:26 done zuck_large_f0.25_RC-S_2 core 8 18s
+21:52:26 launch zuck_large_f0.25_KNOWN-H_2 core 8 (avail 25.8 GB, running 7)
+21:52:32 launch zuck_large_f0.25_BESTK-H_2 core 14 (avail 25.6 GB, running 8)
+21:52:38 done zuck_large_f0.25_UP_2 core 0 18s
+21:52:38 launch w23_f0.05_BASE_2 core 0 (avail 25.0 GB, running 8)
+21:53:06 done w23_f0.1_UP_2 core 12 94s
+21:53:06 launch w23_f0.05_RC-H_2 core 12 (avail 23.5 GB, running 8)
+21:53:18 done w23_f0.05_RC-H_2 core 12 12s
+21:53:18 launch w23_f0.05_BEST-H_2 core 12 (avail 22.4 GB, running 8)
+21:53:36 done w23_f0.05_BASE_2 core 0 57s
+21:53:36 done w23_f0.05_BEST-H_2 core 12 18s
+21:53:36 launch w23_f0.05_RC-S_2 core 0 (avail 22.5 GB, running 7)
+21:53:42 launch w23_f0.05_BEST-S_2 core 12 (avail 22.4 GB, running 8)
+21:53:57 done w23_f0.05_RC-S_2 core 0 21s
+21:53:57 done w23_f0.05_BEST-S_2 core 12 15s
+21:53:57 launch w23_f0.05_UP_2 core 0 (avail 21.9 GB, running 7)
+21:54:03 launch w23_f0.05_KNOWN-H_2 core 12 (avail 21.9 GB, running 8)
+21:54:21 done w23_f0.05_KNOWN-H_2 core 12 18s
+21:54:21 launch w23_f0.05_BESTK-H_2 core 12 (avail 21.4 GB, running 8)
+21:54:42 done w23_f0.05_BESTK-H_2 core 12 21s
+21:54:42 launch marvin_f0.25_BASE_2 core 12 (avail 21.2 GB, running 8)
+21:55:01 done w23_f0.05_UP_2 core 0 64s
+21:55:01 launch marvin_f0.25_RC-H_2 core 0 (avail 21.6 GB, running 8)
+21:55:07 done marvin_f0.25_RC-H_2 core 0 6s
+21:55:07 launch marvin_f0.25_BEST-H_2 core 0 (avail 21.5 GB, running 8)
+21:55:13 done marvin_f0.25_BASE_2 core 12 30s
+21:55:13 launch marvin_f0.25_RC-S_2 core 12 (avail 21.9 GB, running 8)
+21:55:19 done marvin_f0.25_BEST-H_2 core 0 12s
+21:55:19 done marvin_f0.25_RC-S_2 core 12 6s
+21:55:19 launch marvin_f0.25_BEST-S_2 core 0 (avail 22.1 GB, running 7)
+21:55:25 launch marvin_f0.25_UP_2 core 12 (avail 21.8 GB, running 8)
+21:55:31 done marvin_f0.25_BEST-S_2 core 0 12s
+21:55:31 launch marvin_f0.25_KNOWN-H_2 core 0 (avail 21.6 GB, running 8)
+21:55:46 done marvin_f0.25_KNOWN-H_2 core 0 15s
+21:55:46 launch marvin_f0.25_BESTK-H_2 core 0 (avail 21.6 GB, running 8)
+21:55:52 done marvin_f0.25_UP_2 core 12 27s
+21:55:52 launch marvin_f0.5_BASE_2 core 12 (avail 21.9 GB, running 8)
+21:55:58 done marvin_f0.25_BESTK-H_2 core 0 12s
+21:55:58 launch marvin_f0.5_RC-H_2 core 0 (avail 21.6 GB, running 8)
+21:56:04 done marvin_f0.5_RC-H_2 core 0 6s
+21:56:04 launch marvin_f0.5_BEST-H_2 core 0 (avail 21.5 GB, running 8)
+21:56:13 done marvin_f0.5_BASE_2 core 12 21s
+21:56:13 done marvin_f0.5_BEST-H_2 core 0 9s
+21:56:13 launch marvin_f0.5_RC-S_2 core 0 (avail 22.0 GB, running 7)
+21:56:19 launch marvin_f0.5_BEST-S_2 core 12 (avail 21.6 GB, running 8)
+21:56:25 done marvin_f0.5_RC-S_2 core 0 12s
+21:56:25 launch marvin_f0.5_UP_2 core 0 (avail 21.7 GB, running 8)
+21:56:31 done marvin_f0.5_BEST-S_2 core 12 12s
+21:56:31 launch marvin_f0.5_KNOWN-H_2 core 12 (avail 21.6 GB, running 8)
+21:56:40 done marvin_f0.5_KNOWN-H_2 core 12 9s
+21:56:40 launch marvin_f0.5_BESTK-H_2 core 12 (avail 21.6 GB, running 8)
+21:56:46 done marvin_f0.5_UP_2 core 0 21s
+21:56:46 launch marvin_f0.75_BASE_2 core 0 (avail 21.9 GB, running 8)
+21:56:52 done marvin_f0.5_BESTK-H_2 core 12 12s
+21:56:52 launch marvin_f0.75_RC-H_2 core 12 (avail 21.4 GB, running 8)
+21:56:58 done p4hd_f0.05_UP_2 core 4 423s
+21:56:58 done marvin_f0.75_RC-H_2 core 12 6s
+21:56:58 launch marvin_f0.75_BEST-H_2 core 4 (avail 22.3 GB, running 7)
+21:57:04 done marvin_f0.75_BASE_2 core 0 18s
+21:57:04 launch marvin_f0.75_RC-S_2 core 0 (avail 22.4 GB, running 7)
+21:57:10 done marvin_f0.75_BEST-H_2 core 4 12s
+21:57:10 launch marvin_f0.75_BEST-S_2 core 4 (avail 22.3 GB, running 7)
+21:57:16 done marvin_f0.75_RC-S_2 core 0 12s
+21:57:16 launch marvin_f0.75_UP_2 core 0 (avail 22.4 GB, running 7)
+21:57:22 done marvin_f0.75_BEST-S_2 core 4 12s
+21:57:22 launch marvin_f0.75_KNOWN-H_2 core 4 (avail 22.4 GB, running 7)
+21:57:28 done marvin_f0.75_UP_2 core 0 12s
+21:57:29 launch marvin_f0.75_BESTK-H_2 core 0 (avail 22.4 GB, running 7)
+21:57:35 done marvin_f0.75_KNOWN-H_2 core 4 12s
+21:57:35 launch sm2_f0.5_BASE_2 core 4 (avail 22.5 GB, running 7)
+21:57:41 done marvin_f0.75_BESTK-H_2 core 0 12s
+21:57:41 done sm2_f0.5_BASE_2 core 4 6s
+21:57:41 launch sm2_f0.5_RC-H_2 core 0 (avail 22.8 GB, running 6)
+21:57:47 launch sm2_f0.5_BEST-H_2 core 4 (avail 22.8 GB, running 7)
+21:57:53 done sm2_f0.5_RC-H_2 core 0 12s
+21:57:53 launch sm2_f0.5_RC-S_2 core 0 (avail 22.8 GB, running 7)
+21:57:59 done sm2_f0.5_BEST-H_2 core 4 12s
+21:57:59 launch sm2_f0.5_BEST-S_2 core 4 (avail 22.8 GB, running 7)
+21:58:05 done sm2_f0.5_RC-S_2 core 0 12s
+21:58:05 launch sm2_f0.5_UP_2 core 0 (avail 22.8 GB, running 7)
+21:58:11 done sm2_f0.5_BEST-S_2 core 4 12s
+21:58:11 launch sm2_f0.5_KNOWN-H_2 core 4 (avail 22.8 GB, running 7)
+21:58:17 done sm2_f0.5_UP_2 core 0 12s
+21:58:17 launch sm2_f0.5_BESTK-H_2 core 0 (avail 22.7 GB, running 7)
+21:58:23 done sm2_f0.5_KNOWN-H_2 core 4 12s
+21:58:23 launch sm2_f0.75_BASE_2 core 4 (avail 22.7 GB, running 7)
+21:58:29 done sm2_f0.5_BESTK-H_2 core 0 12s
+21:58:29 done sm2_f0.75_BASE_2 core 4 6s
+21:58:29 launch sm2_f0.75_RC-H_2 core 0 (avail 22.7 GB, running 6)
+21:58:35 launch sm2_f0.75_BEST-H_2 core 4 (avail 22.5 GB, running 7)
+21:58:41 done sm2_f0.75_RC-H_2 core 0 12s
+21:58:41 launch sm2_f0.75_RC-S_2 core 0 (avail 22.5 GB, running 7)
+21:58:47 done sm2_f0.75_BEST-H_2 core 4 12s
+21:58:47 launch sm2_f0.75_BEST-S_2 core 4 (avail 22.5 GB, running 7)
+21:58:53 done sm2_f0.75_RC-S_2 core 0 12s
+21:58:53 launch sm2_f0.75_UP_2 core 0 (avail 22.5 GB, running 7)
+21:58:59 done sm2_f0.75_BEST-S_2 core 4 12s
+21:58:59 launch sm2_f0.75_KNOWN-H_2 core 4 (avail 22.5 GB, running 7)
+21:59:05 done sm2_f0.75_UP_2 core 0 12s
+21:59:05 launch sm2_f0.75_BESTK-H_2 core 0 (avail 22.6 GB, running 7)
+21:59:11 done sm2_f0.75_KNOWN-H_2 core 4 12s
+21:59:11 launch p4hd_f0.25_BASE_2 core 4 (avail 22.6 GB, running 7)
+21:59:17 done sm2_f0.75_BESTK-H_2 core 0 12s
+21:59:17 launch p4hd_f0.25_RC-H_2 core 0 (avail 22.3 GB, running 7)
+21:59:23 launch p4hd_f0.25_BEST-H_2 core 12 (avail 22.2 GB, running 8)
+21:59:29 done p4hd_f0.25_RC-H_2 core 0 12s
+21:59:29 launch p4hd_f0.25_RC-S_2 core 0 (avail 22.1 GB, running 8)
+21:59:38 done zuck_large_f0.25_BASE_2 core 10 468s
+21:59:38 launch p4hd_f0.25_BEST-S_2 core 10 (avail 22.7 GB, running 8)
+21:59:50 done p4hd_f0.25_BEST-S_2 core 10 12s
+21:59:50 launch p4hd_f0.25_UP_2 core 10 (avail 22.0 GB, running 8)
+22:01:39 done p4hd_f0.25_BASE_2 core 4 148s
+22:01:39 launch p4hd_f0.25_KNOWN-H_2 core 4 (avail 21.3 GB, running 8)
+22:02:40 done p4hd_f0.25_RC-S_2 core 0 191s
+22:02:40 launch p4hd_f0.25_BESTK-H_2 core 0 (avail 20.8 GB, running 8)
+22:03:29 done zuck_large_f0.25_BEST-H_2 core 6 686s
+22:03:29 launch newman1_f0.1_BASE_2 core 6 (avail 21.4 GB, running 8)
+22:03:35 done newman1_f0.1_BASE_2 core 6 6s
+22:03:35 launch newman1_f0.1_RC-H_2 core 6 (avail 21.5 GB, running 8)
+22:03:41 done newman1_f0.1_RC-H_2 core 6 6s
+22:03:41 launch newman1_f0.1_BEST-H_2 core 6 (avail 21.6 GB, running 8)
+22:03:47 done newman1_f0.1_BEST-H_2 core 6 6s
+22:03:47 launch newman1_f0.1_RC-S_2 core 6 (avail 21.6 GB, running 8)
+22:03:53 done newman1_f0.1_RC-S_2 core 6 6s
+22:03:53 launch newman1_f0.1_BEST-S_2 core 6 (avail 21.6 GB, running 8)
+22:03:59 done newman1_f0.1_BEST-S_2 core 6 6s
+22:03:59 launch newman1_f0.1_UP_2 core 6 (avail 21.6 GB, running 8)
+22:04:05 done newman1_f0.1_UP_2 core 6 6s
+22:04:05 launch newman1_f0.1_KNOWN-H_2 core 6 (avail 21.6 GB, running 8)
+22:04:11 done newman1_f0.1_KNOWN-H_2 core 6 6s
+22:04:11 launch newman1_f0.1_BESTK-H_2 core 6 (avail 21.6 GB, running 8)
+22:04:17 done zuck_large_f0.25_BESTK-H_2 core 14 704s
+22:04:17 done newman1_f0.1_BESTK-H_2 core 6 6s
+22:04:17 launch sm2_f0.05_BASE_2 core 6 (avail 23.1 GB, running 7)
+22:04:23 done sm2_f0.05_BASE_2 core 6 6s
+22:04:23 launch sm2_f0.05_RC-H_2 core 6 (avail 23.0 GB, running 7)
+22:04:29 launch sm2_f0.05_BEST-H_2 core 14 (avail 23.0 GB, running 8)
+22:04:35 done sm2_f0.05_RC-H_2 core 6 12s
+22:04:35 launch sm2_f0.05_RC-S_2 core 6 (avail 23.1 GB, running 8)
+22:04:41 done sm2_f0.05_BEST-H_2 core 14 12s
+22:04:41 launch sm2_f0.05_BEST-S_2 core 14 (avail 23.0 GB, running 8)
+22:04:47 done sm2_f0.05_RC-S_2 core 6 12s
+22:04:47 launch sm2_f0.05_UP_2 core 6 (avail 23.0 GB, running 8)
+22:04:53 done sm2_f0.05_BEST-S_2 core 14 12s
+22:04:53 launch sm2_f0.05_KNOWN-H_2 core 14 (avail 23.0 GB, running 8)
+22:04:59 done sm2_f0.05_UP_2 core 6 12s
+22:04:59 launch sm2_f0.05_BESTK-H_2 core 6 (avail 23.0 GB, running 8)
+22:05:05 done sm2_f0.05_KNOWN-H_2 core 14 12s
+22:05:05 launch kd_f0.75_BASE_2 core 14 (avail 23.0 GB, running 8)
+22:05:11 done sm2_f0.05_BESTK-H_2 core 6 12s
+22:05:11 launch kd_f0.75_RC-H_2 core 6 (avail 22.9 GB, running 8)
+22:05:17 done kd_f0.75_RC-H_2 core 6 6s
+22:05:17 launch kd_f0.75_BEST-H_2 core 6 (avail 22.8 GB, running 8)
+22:09:20 done zuck_large_f0.25_KNOWN-H_2 core 8 1014s
+22:09:20 launch kd_f0.75_RC-S_2 core 8 (avail 23.4 GB, running 8)
+22:09:26 done kd_f0.75_RC-S_2 core 8 6s
+22:09:26 launch kd_f0.75_BEST-S_2 core 8 (avail 23.4 GB, running 8)
+22:10:45 done p4hd_f0.25_UP_2 core 10 654s
+22:10:45 launch kd_f0.75_UP_2 core 10 (avail 23.8 GB, running 8)
+22:10:51 done p4hd_f0.25_BEST-H_2 core 12 688s
+22:10:51 done kd_f0.75_BASE_2 core 14 346s
+22:10:51 launch kd_f0.75_KNOWN-H_2 core 12 (avail 25.0 GB, running 7)
+22:10:57 launch kd_f0.75_BESTK-H_2 core 14 (avail 24.7 GB, running 8)
+22:11:18 done kd_f0.75_BEST-S_2 core 8 112s
+22:11:18 launch sm2_f0.1_BASE_2 core 8 (avail 24.4 GB, running 8)
+22:11:24 done sm2_f0.1_BASE_2 core 8 6s
+22:11:24 launch sm2_f0.1_RC-H_2 core 8 (avail 24.2 GB, running 8)
+22:11:30 done kd_f0.75_BEST-H_2 core 6 373s
+22:11:30 launch sm2_f0.1_BEST-H_2 core 6 (avail 24.7 GB, running 8)
+22:11:36 done sm2_f0.1_RC-H_2 core 8 12s
+22:11:36 launch sm2_f0.1_RC-S_2 core 8 (avail 24.6 GB, running 8)
+22:11:42 done sm2_f0.1_BEST-H_2 core 6 12s
+22:11:42 launch sm2_f0.1_BEST-S_2 core 6 (avail 24.5 GB, running 8)
+22:11:48 done sm2_f0.1_RC-S_2 core 8 12s
+22:11:48 launch sm2_f0.1_UP_2 core 8 (avail 24.2 GB, running 8)
+22:11:54 done sm2_f0.1_BEST-S_2 core 6 12s
+22:11:54 launch sm2_f0.1_KNOWN-H_2 core 6 (avail 24.0 GB, running 8)
+22:12:00 done sm2_f0.1_UP_2 core 8 12s
+22:12:00 launch sm2_f0.1_BESTK-H_2 core 8 (avail 24.1 GB, running 8)
+22:12:06 done sm2_f0.1_KNOWN-H_2 core 6 12s
+22:12:06 launch marvin_f0.05_BASE_2 core 6 (avail 23.6 GB, running 8)
+22:12:12 done sm2_f0.1_BESTK-H_2 core 8 12s
+22:12:12 launch marvin_f0.05_RC-H_2 core 8 (avail 23.2 GB, running 8)
+22:12:18 done zuck_large_f0.25_BEST-S_2 core 2 1204s
+22:12:18 done marvin_f0.05_RC-H_2 core 8 6s
+22:12:18 launch marvin_f0.05_BEST-H_2 core 2 (avail 24.7 GB, running 7)
+22:12:24 done p4hd_f0.25_KNOWN-H_2 core 4 645s
+22:12:24 launch marvin_f0.05_RC-S_2 core 4 (avail 25.7 GB, running 7)
+22:12:30 done marvin_f0.05_RC-S_2 core 4 6s
+22:12:30 launch marvin_f0.05_BEST-S_2 core 4 (avail 25.3 GB, running 7)
+22:12:36 done marvin_f0.05_BASE_2 core 6 30s
+22:12:37 launch marvin_f0.05_UP_2 core 6 (avail 25.6 GB, running 7)
+22:12:43 done marvin_f0.05_BEST-H_2 core 2 24s
+22:12:43 launch marvin_f0.05_KNOWN-H_2 core 2 (avail 25.6 GB, running 7)
+22:12:49 done p4hd_f0.25_BESTK-H_2 core 0 609s
+22:12:49 done marvin_f0.05_BEST-S_2 core 4 18s
+22:12:49 launch marvin_f0.05_BESTK-H_2 core 0 (avail 26.6 GB, running 6)
+22:12:55 launch marvin_f0.1_BASE_2 core 4 (avail 26.1 GB, running 7)
+22:13:01 done marvin_f0.05_UP_2 core 6 24s
+22:13:01 launch marvin_f0.1_RC-H_2 core 6 (avail 26.0 GB, running 7)
+22:13:07 done marvin_f0.05_KNOWN-H_2 core 2 24s
+22:13:07 done marvin_f0.05_BESTK-H_2 core 0 18s
+22:13:07 done marvin_f0.1_RC-H_2 core 6 6s
+22:13:07 launch marvin_f0.1_BEST-H_2 core 0 (avail 26.8 GB, running 5)
+22:13:13 launch marvin_f0.1_RC-S_2 core 2 (avail 26.5 GB, running 6)
+22:13:19 done marvin_f0.1_RC-S_2 core 2 6s
+22:13:19 launch marvin_f0.1_BEST-S_2 core 2 (avail 26.2 GB, running 6)
+22:13:25 done marvin_f0.1_BASE_2 core 4 30s
+22:13:25 launch marvin_f0.1_UP_2 core 4 (avail 26.4 GB, running 6)
+22:13:31 launch marvin_f0.1_KNOWN-H_2 core 6 (avail 26.0 GB, running 7)
+22:13:37 done marvin_f0.1_BEST-H_2 core 0 30s
+22:13:37 done marvin_f0.1_BEST-S_2 core 2 18s
+22:13:37 launch marvin_f0.1_BESTK-H_2 core 0 (avail 26.5 GB, running 6)
+22:13:43 launch sm2_f0.25_BASE_2 core 2 (avail 26.3 GB, running 7)
+22:13:49 done sm2_f0.25_BASE_2 core 2 6s
+22:13:49 launch sm2_f0.25_RC-H_2 core 2 (avail 25.9 GB, running 7)
+22:13:55 done marvin_f0.1_UP_2 core 4 30s
+22:13:55 done marvin_f0.1_KNOWN-H_2 core 6 24s
+22:13:55 launch sm2_f0.25_BEST-H_2 core 4 (avail 27.0 GB, running 6)
+22:14:01 done marvin_f0.1_BESTK-H_2 core 0 24s
+22:14:01 done sm2_f0.25_RC-H_2 core 2 12s
+22:14:01 launch sm2_f0.25_RC-S_2 core 0 (avail 27.4 GB, running 5)
+22:14:07 done sm2_f0.25_BEST-H_2 core 4 12s
+22:14:07 launch sm2_f0.25_BEST-S_2 core 2 (avail 27.4 GB, running 5)
+22:14:13 done sm2_f0.25_RC-S_2 core 0 12s
+22:14:13 launch sm2_f0.25_UP_2 core 0 (avail 27.4 GB, running 5)
+22:14:19 done sm2_f0.25_BEST-S_2 core 2 12s
+22:14:19 launch sm2_f0.25_KNOWN-H_2 core 2 (avail 27.4 GB, running 5)
+22:14:25 done sm2_f0.25_UP_2 core 0 12s
+22:14:25 launch sm2_f0.25_BESTK-H_2 core 0 (avail 27.4 GB, running 5)
+22:14:31 done sm2_f0.25_KNOWN-H_2 core 2 12s
+22:14:31 launch w23_f0.5_BASE_2 core 2 (avail 27.4 GB, running 5)
+22:14:37 done sm2_f0.25_BESTK-H_2 core 0 12s
+22:14:37 launch w23_f0.5_RC-H_2 core 0 (avail 27.0 GB, running 5)
+22:14:43 launch w23_f0.5_BEST-H_2 core 4 (avail 26.7 GB, running 6)
+22:14:49 done w23_f0.5_RC-H_2 core 0 12s
+22:14:49 launch w23_f0.5_RC-S_2 core 0 (avail 26.4 GB, running 6)
+22:14:55 done kd_f0.75_UP_2 core 10 250s
+22:14:55 launch w23_f0.5_BEST-S_2 core 6 (avail 26.9 GB, running 6)
+22:15:01 done kd_f0.75_KNOWN-H_2 core 12 250s
+22:15:01 done w23_f0.5_RC-S_2 core 0 12s
+22:15:01 launch w23_f0.5_UP_2 core 0 (avail 27.6 GB, running 5)
+22:15:07 launch w23_f0.5_KNOWN-H_2 core 8 (avail 27.4 GB, running 6)
+22:15:13 launch w23_f0.5_BESTK-H_2 core 10 (avail 26.8 GB, running 7)
+22:15:19 done w23_f0.5_BEST-H_2 core 4 36s
+22:15:19 launch zuck_medium_f0.05_BASE_2 core 4 (avail 26.0 GB, running 7)
+22:15:25 done kd_f0.75_BESTK-H_2 core 14 269s
+22:15:25 launch zuck_medium_f0.05_RC-H_2 core 12 (avail 25.1 GB, running 7)
+22:15:31 launch zuck_medium_f0.05_BEST-H_2 core 14 (avail 24.7 GB, running 8)
+22:15:37 done zuck_medium_f0.05_RC-H_2 core 12 12s
+22:15:37 launch zuck_medium_f0.05_RC-S_2 core 12 (avail 24.7 GB, running 8)
+22:15:47 done zuck_medium_f0.05_RC-S_2 core 12 9s
+22:15:47 launch zuck_medium_f0.05_BEST-S_2 core 12 (avail 24.8 GB, running 8)
+22:18:33 done zuck_medium_f0.05_BEST-S_2 core 12 167s
+22:18:33 launch zuck_medium_f0.05_UP_2 core 12 (avail 23.2 GB, running 8)
+22:18:48 done zuck_medium_f0.05_BASE_2 core 4 209s
+22:18:48 launch zuck_medium_f0.05_KNOWN-H_2 core 4 (avail 23.2 GB, running 8)
+22:18:58 done zuck_medium_f0.05_BEST-H_2 core 14 206s
+22:18:58 launch zuck_medium_f0.05_BESTK-H_2 core 14 (avail 23.8 GB, running 8)
+22:19:55 done zuck_medium_f0.05_KNOWN-H_2 core 4 67s
+22:19:55 launch zuck_medium_f0.1_BASE_2 core 4 (avail 23.2 GB, running 8)
+22:20:16 done zuck_medium_f0.05_BESTK-H_2 core 14 79s
+22:20:16 launch zuck_medium_f0.1_RC-H_2 core 14 (avail 23.3 GB, running 8)
+22:20:25 done zuck_medium_f0.1_RC-H_2 core 14 9s
+22:20:25 launch zuck_medium_f0.1_BEST-H_2 core 14 (avail 23.2 GB, running 8)
+22:22:05 done zuck_medium_f0.05_UP_2 core 12 212s
+22:22:06 launch zuck_medium_f0.1_RC-S_2 core 12 (avail 23.3 GB, running 8)
+22:22:15 done zuck_medium_f0.1_RC-S_2 core 12 9s
+22:22:15 launch zuck_medium_f0.1_BEST-S_2 core 12 (avail 23.3 GB, running 8)
+22:34:35 done w23_f0.5_BASE_2 core 2 1204s
+22:34:35 launch zuck_medium_f0.1_UP_2 core 2 (avail 20.3 GB, running 8)
+22:34:59 done w23_f0.5_BEST-S_2 core 6 1204s
+22:34:59 launch zuck_medium_f0.1_KNOWN-H_2 core 6 (avail 20.8 GB, running 8)
+22:35:05 done w23_f0.5_UP_2 core 0 1204s
+22:35:05 launch zuck_medium_f0.1_BESTK-H_2 core 0 (avail 22.0 GB, running 8)
+22:35:11 done w23_f0.5_KNOWN-H_2 core 8 1204s
+22:35:11 launch newman1_f0.25_BASE_2 core 8 (avail 22.3 GB, running 8)
+22:35:17 done w23_f0.5_BESTK-H_2 core 10 1204s
+22:35:17 done newman1_f0.25_BASE_2 core 8 6s
+22:35:17 launch newman1_f0.25_RC-H_2 core 8 (avail 23.5 GB, running 7)
+22:35:23 done newman1_f0.25_RC-H_2 core 8 6s
+22:35:23 launch newman1_f0.25_BEST-H_2 core 8 (avail 23.5 GB, running 7)
+22:35:29 done newman1_f0.25_BEST-H_2 core 8 6s
+22:35:29 launch newman1_f0.25_RC-S_2 core 8 (avail 23.0 GB, running 7)
+22:35:35 done newman1_f0.25_RC-S_2 core 8 6s
+22:35:35 launch newman1_f0.25_BEST-S_2 core 8 (avail 23.0 GB, running 7)
+22:35:41 done newman1_f0.25_BEST-S_2 core 8 6s
+22:35:41 launch newman1_f0.25_UP_2 core 8 (avail 22.9 GB, running 7)
+22:35:47 done newman1_f0.25_UP_2 core 8 6s
+22:35:47 launch newman1_f0.25_KNOWN-H_2 core 8 (avail 22.7 GB, running 7)
+22:35:53 done zuck_medium_f0.1_BASE_2 core 4 958s
+22:35:53 done newman1_f0.25_KNOWN-H_2 core 8 6s
+22:35:53 launch newman1_f0.25_BESTK-H_2 core 4 (avail 23.9 GB, running 6)
+22:35:59 done newman1_f0.25_BESTK-H_2 core 4 6s
+22:35:59 launch newman1_f0.5_BASE_2 core 4 (avail 23.8 GB, running 6)
+22:36:05 done newman1_f0.5_BASE_2 core 4 6s
+22:36:05 launch newman1_f0.5_RC-H_2 core 4 (avail 23.8 GB, running 6)
+22:36:11 done newman1_f0.5_RC-H_2 core 4 6s
+22:36:11 launch newman1_f0.5_BEST-H_2 core 4 (avail 23.8 GB, running 6)
+22:36:17 done newman1_f0.5_BEST-H_2 core 4 6s
+22:36:17 launch newman1_f0.5_RC-S_2 core 4 (avail 23.8 GB, running 6)
+22:36:23 done newman1_f0.5_RC-S_2 core 4 6s
+22:36:23 launch newman1_f0.5_BEST-S_2 core 4 (avail 23.7 GB, running 6)
+22:36:29 done newman1_f0.5_BEST-S_2 core 4 6s
+22:36:29 launch newman1_f0.5_UP_2 core 4 (avail 23.7 GB, running 6)
+22:36:35 done newman1_f0.5_UP_2 core 4 6s
+22:36:35 launch newman1_f0.5_KNOWN-H_2 core 4 (avail 23.6 GB, running 6)
+22:36:41 done newman1_f0.5_KNOWN-H_2 core 4 6s
+22:36:41 launch newman1_f0.5_BESTK-H_2 core 4 (avail 23.6 GB, running 6)
+22:36:47 done zuck_medium_f0.1_BEST-H_2 core 14 982s
+22:36:47 done newman1_f0.5_BESTK-H_2 core 4 6s
+22:36:47 launch newman1_f0.75_BASE_2 core 4 (avail 24.9 GB, running 5)
+22:36:53 done newman1_f0.75_BASE_2 core 4 6s
+22:36:53 launch newman1_f0.75_RC-H_2 core 4 (avail 24.9 GB, running 5)
+22:36:59 done newman1_f0.75_RC-H_2 core 4 6s
+22:36:59 launch newman1_f0.75_BEST-H_2 core 4 (avail 24.8 GB, running 5)
+22:37:05 done newman1_f0.75_BEST-H_2 core 4 6s
+22:37:05 launch newman1_f0.75_RC-S_2 core 4 (avail 24.9 GB, running 5)
+22:37:11 done newman1_f0.75_RC-S_2 core 4 6s
+22:37:12 launch newman1_f0.75_BEST-S_2 core 4 (avail 25.0 GB, running 5)
+22:37:18 done newman1_f0.75_BEST-S_2 core 4 6s
+22:37:18 launch newman1_f0.75_UP_2 core 4 (avail 25.0 GB, running 5)
+22:37:24 done newman1_f0.75_UP_2 core 4 6s
+22:37:24 launch newman1_f0.75_KNOWN-H_2 core 4 (avail 24.6 GB, running 5)
+22:37:30 done newman1_f0.75_KNOWN-H_2 core 4 6s
+22:37:30 launch newman1_f0.75_BESTK-H_2 core 4 (avail 24.4 GB, running 5)
+22:37:36 done newman1_f0.75_BESTK-H_2 core 4 6s
+22:37:36 launch w23_f0.25_BASE_2 core 4 (avail 24.3 GB, running 5)
+22:37:42 launch w23_f0.25_RC-H_2 core 8 (avail 24.0 GB, running 6)
+22:37:48 launch w23_f0.25_BEST-H_2 core 10 (avail 23.9 GB, running 7)
+22:37:54 done w23_f0.25_RC-H_2 core 8 12s
+22:37:54 launch w23_f0.25_RC-S_2 core 8 (avail 23.6 GB, running 7)
+22:38:00 launch w23_f0.25_BEST-S_2 core 14 (avail 23.6 GB, running 8)
+22:38:06 done w23_f0.25_RC-S_2 core 8 12s
+22:38:06 launch w23_f0.25_UP_2 core 8 (avail 23.6 GB, running 8)
+22:38:18 done zuck_medium_f0.1_BEST-S_2 core 12 963s
+22:38:18 launch w23_f0.25_KNOWN-H_2 core 12 (avail 23.9 GB, running 8)
+22:41:41 done zuck_medium_f0.1_KNOWN-H_2 core 6 402s
+22:41:41 launch w23_f0.25_BESTK-H_2 core 6 (avail 22.7 GB, running 8)
+22:42:02 done zuck_medium_f0.1_BESTK-H_2 core 0 417s
+22:42:02 launch p4hd_f0.5_BASE_2 core 0 (avail 23.6 GB, running 8)
+22:51:54 done zuck_medium_f0.1_UP_2 core 2 1039s
+22:51:54 launch p4hd_f0.5_RC-H_2 core 2 (avail 20.5 GB, running 8)
+22:52:03 done p4hd_f0.5_RC-H_2 core 2 9s
+22:52:03 launch p4hd_f0.5_BEST-H_2 core 2 (avail 20.3 GB, running 8)
+22:57:40 done w23_f0.25_BASE_2 core 4 1204s
+22:57:40 launch p4hd_f0.5_RC-S_2 core 4 (avail 20.2 GB, running 8)
+22:57:49 done p4hd_f0.5_RC-S_2 core 4 9s
+22:57:49 launch p4hd_f0.5_BEST-S_2 core 4 (avail 20.1 GB, running 8)
+22:57:55 done w23_f0.25_BEST-H_2 core 10 1207s
+22:57:55 launch p4hd_f0.5_UP_2 core 10 (avail 21.6 GB, running 8)
+22:58:04 done w23_f0.25_BEST-S_2 core 14 1204s
+22:58:04 launch p4hd_f0.5_KNOWN-H_2 core 14 (avail 22.2 GB, running 8)
+22:58:10 done w23_f0.25_UP_2 core 8 1204s
+22:58:10 launch p4hd_f0.5_BESTK-H_2 core 8 (avail 23.5 GB, running 8)
+22:58:22 done w23_f0.25_KNOWN-H_2 core 12 1204s
+22:58:22 launch kd_f0.05_BASE_2 core 12 (avail 23.8 GB, running 8)
+23:01:45 done w23_f0.25_BESTK-H_2 core 6 1204s
+23:01:45 launch kd_f0.05_RC-H_2 core 6 (avail 23.3 GB, running 8)
+23:01:51 done kd_f0.05_RC-H_2 core 6 6s
+23:01:51 launch kd_f0.05_BEST-H_2 core 6 (avail 23.2 GB, running 8)
+23:02:06 done p4hd_f0.5_BASE_2 core 0 1204s
+23:02:06 launch kd_f0.05_RC-S_2 core 0 (avail 24.2 GB, running 8)
+23:02:12 done kd_f0.05_RC-S_2 core 0 6s
+23:02:12 launch kd_f0.05_BEST-S_2 core 0 (avail 24.2 GB, running 8)
+23:12:07 done p4hd_f0.5_BEST-H_2 core 2 1204s
+23:12:07 launch kd_f0.05_UP_2 core 2 (avail 23.3 GB, running 8)
+23:17:50 done p4hd_f0.5_BEST-S_2 core 4 1201s
+23:17:50 launch kd_f0.05_KNOWN-H_2 core 4 (avail 23.0 GB, running 8)
+23:17:59 done p4hd_f0.5_UP_2 core 10 1204s
+23:17:59 launch kd_f0.05_BESTK-H_2 core 10 (avail 23.9 GB, running 8)
+23:18:08 done p4hd_f0.5_KNOWN-H_2 core 14 1204s
+23:18:08 launch kd_f0.25_BASE_2 core 14 (avail 24.8 GB, running 8)
+23:18:14 done p4hd_f0.5_BESTK-H_2 core 8 1204s
+23:18:14 launch kd_f0.25_RC-H_2 core 8 (avail 25.5 GB, running 8)
+23:18:23 done kd_f0.05_BASE_2 core 12 1201s
+23:18:23 launch kd_f0.25_BEST-H_2 core 12 (avail 26.0 GB, running 8)
+23:21:53 done kd_f0.05_BEST-H_2 core 6 1202s
+23:21:53 launch kd_f0.25_RC-S_2 core 6 (avail 23.9 GB, running 8)
+23:22:14 done kd_f0.05_BEST-S_2 core 0 1202s
+23:22:14 launch kd_f0.25_BEST-S_2 core 0 (avail 24.4 GB, running 8)
+23:32:09 done kd_f0.05_UP_2 core 2 1202s
+23:32:09 launch kd_f0.25_UP_2 core 2 (avail 22.3 GB, running 8)
+23:37:52 done kd_f0.05_KNOWN-H_2 core 4 1202s
+23:37:52 launch kd_f0.25_KNOWN-H_2 core 4 (avail 22.0 GB, running 8)
+23:38:02 done kd_f0.05_BESTK-H_2 core 10 1202s
+23:38:02 launch kd_f0.25_BESTK-H_2 core 10 (avail 22.6 GB, running 8)
+23:38:11 done kd_f0.25_BASE_2 core 14 1202s
+23:38:11 launch zuck_medium_f0.25_BASE_2 core 14 (avail 23.5 GB, running 8)
+23:38:17 done kd_f0.25_RC-H_2 core 8 1202s
+23:38:17 launch zuck_medium_f0.25_RC-H_2 core 8 (avail 23.6 GB, running 8)
+23:38:23 done zuck_medium_f0.25_RC-H_2 core 8 6s
+23:38:23 launch zuck_medium_f0.25_BEST-H_2 core 8 (avail 23.4 GB, running 8)
+23:38:29 done kd_f0.25_BEST-H_2 core 12 1205s
+23:38:29 launch zuck_medium_f0.25_RC-S_2 core 12 (avail 24.2 GB, running 8)
+23:38:35 done zuck_medium_f0.25_RC-S_2 core 12 6s
+23:38:35 launch zuck_medium_f0.25_BEST-S_2 core 12 (avail 24.0 GB, running 8)
+23:41:55 done kd_f0.25_RC-S_2 core 6 1203s
+23:41:55 launch zuck_medium_f0.25_UP_2 core 6 (avail 21.3 GB, running 8)
+23:42:17 done kd_f0.25_BEST-S_2 core 0 1203s
+23:42:17 launch zuck_medium_f0.25_KNOWN-H_2 core 0 (avail 21.1 GB, running 8)
+23:52:16 done kd_f0.25_UP_2 core 2 1206s
+23:52:16 launch zuck_medium_f0.25_BESTK-H_2 core 2 (avail 18.7 GB, running 8)
+23:57:59 done kd_f0.25_KNOWN-H_2 core 4 1207s
+23:58:05 done kd_f0.25_BESTK-H_2 core 10 1204s
+23:58:15 done zuck_medium_f0.25_BASE_2 core 14 1204s
+23:58:27 done zuck_medium_f0.25_BEST-H_2 core 8 1204s
+23:58:39 done zuck_medium_f0.25_BEST-S_2 core 12 1204s
+00:01:58 done zuck_medium_f0.25_UP_2 core 6 1203s
+00:02:19 done zuck_medium_f0.25_KNOWN-H_2 core 0 1203s
+00:12:18 done zuck_medium_f0.25_BESTK-H_2 core 2 1202s
+00:12:18 all done
+01:32:27 sched_i7 start: seeds 3, 400 jobs, TL 1200s, mem 4 GB, deadline 2026-12-27 11:30:00, avail 29.5 GB
+01:32:27 launch mclaughlin_limit_f0.75_BASE_3 core 0 (avail 29.5 GB, running 1)
+01:32:33 launch mclaughlin_limit_f0.75_RC-H_3 core 2 (avail 27.8 GB, running 2)
+01:32:39 launch zuck_medium_f0.5_BASE_3 core 4 (avail 27.2 GB, running 3)
+01:32:45 launch zuck_medium_f0.5_RC-H_3 core 6 (avail 26.3 GB, running 4)
+01:32:51 done mclaughlin_limit_f0.75_RC-H_3 core 2 18s
+01:32:51 done zuck_medium_f0.5_RC-H_3 core 6 6s
+01:32:51 launch mclaughlin_limit_f0.75_BEST-H_3 core 2 (avail 26.5 GB, running 3)
+01:32:57 launch zuck_medium_f0.5_BEST-H_3 core 6 (avail 26.2 GB, running 4)
+01:33:03 launch zuck_medium_f0.5_RC-S_3 core 8 (avail 26.1 GB, running 5)
+01:33:09 done zuck_medium_f0.5_RC-S_3 core 8 6s
+01:33:09 launch zuck_medium_f0.5_BEST-S_3 core 8 (avail 24.9 GB, running 5)
+01:33:15 launch zuck_medium_f0.5_UP_3 core 10 (avail 21.9 GB, running 6)
+01:33:21 done mclaughlin_limit_f0.75_BASE_3 core 0 54s
+01:33:21 done zuck_medium_f0.5_BEST-S_3 core 8 12s
+01:33:21 launch mclaughlin_limit_f0.75_RC-S_3 core 0 (avail 25.0 GB, running 5)
+01:33:27 launch zuck_medium_f0.5_KNOWN-H_3 core 8 (avail 24.5 GB, running 6)
+01:33:33 launch zuck_medium_f0.5_BESTK-H_3 core 12 (avail 24.3 GB, running 7)
+01:33:42 done zuck_medium_f0.5_BEST-H_3 core 6 45s
+01:33:42 launch w23_f0.75_BASE_3 core 6 (avail 22.9 GB, running 7)
+01:34:16 done mclaughlin_limit_f0.75_BEST-H_3 core 2 84s
+01:34:16 launch mclaughlin_limit_f0.75_BEST-S_3 core 2 (avail 21.7 GB, running 7)
+01:34:28 done zuck_medium_f0.5_BESTK-H_3 core 12 54s
+01:34:28 launch w23_f0.75_RC-H_3 core 12 (avail 22.5 GB, running 7)
+01:34:40 done w23_f0.75_RC-H_3 core 12 12s
+01:34:40 launch w23_f0.75_BEST-H_3 core 12 (avail 21.3 GB, running 7)
+01:34:46 done mclaughlin_limit_f0.75_BEST-S_3 core 2 30s
+01:34:46 launch mclaughlin_limit_f0.75_UP_3 core 2 (avail 21.8 GB, running 7)
+01:35:04 done w23_f0.75_BEST-H_3 core 12 24s
+01:35:04 launch w23_f0.75_RC-S_3 core 12 (avail 21.9 GB, running 7)
+01:36:41 done mclaughlin_limit_f0.75_UP_3 core 2 115s
+01:36:41 launch mclaughlin_limit_f0.75_KNOWN-H_3 core 2 (avail 21.0 GB, running 7)
+01:37:23 done zuck_medium_f0.5_BASE_3 core 4 284s
+01:37:23 launch w23_f0.75_BEST-S_3 core 4 (avail 20.4 GB, running 7)
+01:37:38 done w23_f0.75_BEST-S_3 core 4 15s
+01:37:38 launch w23_f0.75_UP_3 core 4 (avail 20.4 GB, running 7)
+01:37:57 done zuck_medium_f0.5_KNOWN-H_3 core 8 269s
+01:37:57 launch w23_f0.75_KNOWN-H_3 core 8 (avail 20.8 GB, running 7)
+01:38:42 done zuck_medium_f0.5_UP_3 core 10 327s
+01:38:42 launch w23_f0.75_BESTK-H_3 core 10 (avail 21.6 GB, running 7)
+01:38:54 done w23_f0.75_KNOWN-H_3 core 8 57s
+01:38:54 launch zuck_large_f0.75_BASE_3 core 8 (avail 22.2 GB, running 7)
+01:39:06 done w23_f0.75_BESTK-H_3 core 10 24s
+01:39:06 launch zuck_large_f0.75_RC-H_3 core 10 (avail 21.5 GB, running 7)
+01:39:18 done mclaughlin_limit_f0.75_KNOWN-H_3 core 2 157s
+01:39:18 launch mclaughlin_limit_f0.75_BESTK-H_3 core 2 (avail 22.8 GB, running 7)
+01:39:24 done zuck_large_f0.75_RC-H_3 core 10 18s
+01:39:24 launch zuck_large_f0.75_BEST-H_3 core 10 (avail 22.5 GB, running 7)
+01:40:28 done w23_f0.75_RC-S_3 core 12 324s
+01:40:28 launch zuck_large_f0.75_RC-S_3 core 12 (avail 21.1 GB, running 7)
+01:40:49 done zuck_large_f0.75_RC-S_3 core 12 21s
+01:40:49 launch zuck_large_f0.75_BEST-S_3 core 12 (avail 20.9 GB, running 7)
+01:40:58 done zuck_large_f0.75_BEST-H_3 core 10 94s
+01:40:58 launch zuck_large_f0.75_UP_3 core 10 (avail 21.8 GB, running 7)
+01:41:10 done zuck_large_f0.75_BEST-S_3 core 12 21s
+01:41:10 launch zuck_large_f0.75_KNOWN-H_3 core 12 (avail 21.6 GB, running 7)
+01:41:16 done w23_f0.75_BASE_3 core 6 454s
+01:41:16 done zuck_large_f0.75_UP_3 core 10 18s
+01:41:16 launch zuck_large_f0.75_BESTK-H_3 core 6 (avail 22.5 GB, running 6)
+01:41:22 launch zuck_small_f0.5_BASE_3 core 10 (avail 22.4 GB, running 7)
+01:41:28 done mclaughlin_limit_f0.75_BESTK-H_3 core 2 130s
+01:41:28 launch mclaughlin_limit_f0.5_BASE_3 core 2 (avail 23.4 GB, running 7)
+01:41:40 done zuck_small_f0.5_BASE_3 core 10 18s
+01:41:40 launch zuck_small_f0.5_RC-H_3 core 10 (avail 21.3 GB, running 7)
+01:41:46 done zuck_small_f0.5_RC-H_3 core 10 6s
+01:41:46 launch zuck_small_f0.5_BEST-H_3 core 10 (avail 21.2 GB, running 7)
+01:41:52 done zuck_small_f0.5_BEST-H_3 core 10 6s
+01:41:52 launch zuck_small_f0.5_RC-S_3 core 10 (avail 20.7 GB, running 7)
+01:41:58 done zuck_small_f0.5_RC-S_3 core 10 6s
+01:41:58 launch zuck_small_f0.5_BEST-S_3 core 10 (avail 20.4 GB, running 7)
+01:42:04 done zuck_small_f0.5_BEST-S_3 core 10 6s
+01:42:04 launch zuck_small_f0.5_UP_3 core 10 (avail 20.5 GB, running 7)
+01:42:23 done zuck_small_f0.5_UP_3 core 10 18s
+01:42:23 launch zuck_small_f0.5_KNOWN-H_3 core 10 (avail 20.6 GB, running 7)
+01:42:29 done zuck_small_f0.5_KNOWN-H_3 core 10 6s
+01:42:29 launch zuck_small_f0.5_BESTK-H_3 core 10 (avail 20.3 GB, running 7)
+01:42:35 done zuck_small_f0.5_BESTK-H_3 core 10 6s
+01:42:35 launch p4hd_f0.75_BASE_3 core 10 (avail 20.4 GB, running 7)
+01:42:41 done zuck_large_f0.75_BESTK-H_3 core 6 84s
+01:42:41 launch p4hd_f0.75_RC-H_3 core 6 (avail 20.9 GB, running 7)
+01:43:05 done mclaughlin_limit_f0.5_BASE_3 core 2 97s
+01:43:05 launch mclaughlin_limit_f0.5_RC-H_3 core 2 (avail 22.0 GB, running 7)
+01:43:26 done mclaughlin_limit_f0.5_RC-H_3 core 2 21s
+01:43:26 launch mclaughlin_limit_f0.5_BEST-H_3 core 2 (avail 21.6 GB, running 7)
+01:43:57 done p4hd_f0.75_BASE_3 core 10 82s
+01:43:57 launch p4hd_f0.75_BEST-H_3 core 10 (avail 20.7 GB, running 7)
+01:44:03 done zuck_large_f0.75_KNOWN-H_3 core 12 173s
+01:44:03 launch p4hd_f0.75_RC-S_3 core 12 (avail 21.6 GB, running 7)
+01:44:09 done p4hd_f0.75_RC-H_3 core 6 88s
+01:44:09 done p4hd_f0.75_BEST-H_3 core 10 12s
+01:44:09 launch p4hd_f0.75_BEST-S_3 core 6 (avail 22.6 GB, running 6)
+01:44:15 done p4hd_f0.75_RC-S_3 core 12 12s
+01:44:15 launch p4hd_f0.75_UP_3 core 10 (avail 22.7 GB, running 6)
+01:44:21 done p4hd_f0.75_BEST-S_3 core 6 12s
+01:44:21 launch p4hd_f0.75_KNOWN-H_3 core 6 (avail 22.4 GB, running 6)
+01:44:27 done mclaughlin_limit_f0.75_RC-S_3 core 0 665s
+01:44:27 launch mclaughlin_limit_f0.5_RC-S_3 core 0 (avail 24.5 GB, running 6)
+01:44:33 launch p4hd_f0.75_BESTK-H_3 core 12 (avail 23.4 GB, running 7)
+01:44:39 done w23_f0.75_UP_3 core 4 420s
+01:44:39 done p4hd_f0.75_KNOWN-H_3 core 6 18s
+01:44:39 launch zuck_large_f0.5_BASE_3 core 4 (avail 24.8 GB, running 6)
+01:44:45 done p4hd_f0.75_BESTK-H_3 core 12 12s
+01:44:45 launch zuck_large_f0.5_RC-H_3 core 6 (avail 24.4 GB, running 6)
+01:44:51 launch zuck_large_f0.5_BEST-H_3 core 12 (avail 22.5 GB, running 7)
+01:45:00 done zuck_large_f0.5_RC-H_3 core 6 15s
+01:45:00 launch zuck_large_f0.5_RC-S_3 core 6 (avail 21.6 GB, running 7)
+01:45:15 done zuck_large_f0.5_BEST-H_3 core 12 24s
+01:45:15 launch zuck_large_f0.5_BEST-S_3 core 12 (avail 21.2 GB, running 7)
+01:45:21 done mclaughlin_limit_f0.5_BEST-H_3 core 2 115s
+01:45:21 done zuck_large_f0.5_RC-S_3 core 6 21s
+01:45:21 launch mclaughlin_limit_f0.5_BEST-S_3 core 2 (avail 23.4 GB, running 6)
+01:45:27 launch zuck_large_f0.5_UP_3 core 6 (avail 23.2 GB, running 7)
+01:45:33 done zuck_large_f0.5_BEST-S_3 core 12 18s
+01:45:33 launch zuck_large_f0.5_KNOWN-H_3 core 12 (avail 23.1 GB, running 7)
+01:45:42 done zuck_large_f0.5_UP_3 core 6 15s
+01:45:43 launch zuck_large_f0.5_BESTK-H_3 core 6 (avail 22.8 GB, running 7)
+01:45:58 done mclaughlin_limit_f0.5_BEST-S_3 core 2 36s
+01:45:58 launch mclaughlin_limit_f0.5_UP_3 core 2 (avail 22.6 GB, running 7)
+01:46:04 done zuck_large_f0.5_KNOWN-H_3 core 12 30s
+01:46:04 launch zuck_small_f0.25_BASE_3 core 12 (avail 21.3 GB, running 7)
+01:46:10 done zuck_large_f0.5_BESTK-H_3 core 6 27s
+01:46:10 launch zuck_small_f0.25_RC-H_3 core 6 (avail 21.4 GB, running 7)
+01:46:16 done zuck_small_f0.25_RC-H_3 core 6 6s
+01:46:16 launch zuck_small_f0.25_BEST-H_3 core 6 (avail 21.6 GB, running 7)
+01:46:22 done zuck_small_f0.25_BEST-H_3 core 6 6s
+01:46:22 launch zuck_small_f0.25_RC-S_3 core 6 (avail 20.1 GB, running 7)
+01:46:31 done zuck_small_f0.25_BASE_3 core 12 27s
+01:46:31 launch zuck_small_f0.25_BEST-S_3 core 12 (avail 20.1 GB, running 7)
+01:46:37 done zuck_small_f0.25_RC-S_3 core 6 15s
+01:46:37 done zuck_small_f0.25_BEST-S_3 core 12 6s
+01:46:37 launch zuck_small_f0.25_UP_3 core 6 (avail 20.3 GB, running 6)
+01:46:43 launch zuck_small_f0.25_KNOWN-H_3 core 12 (avail 20.0 GB, running 7)
+01:46:49 done zuck_small_f0.25_KNOWN-H_3 core 12 6s
+01:46:49 launch zuck_small_f0.25_BESTK-H_3 core 12 (avail 20.0 GB, running 7)
+01:46:55 done zuck_small_f0.25_BESTK-H_3 core 12 6s
+01:46:55 launch zuck_small_f0.75_BASE_3 core 12 (avail 20.1 GB, running 7)
+01:47:04 done zuck_small_f0.25_UP_3 core 6 27s
+01:47:04 launch zuck_small_f0.75_RC-H_3 core 6 (avail 20.1 GB, running 7)
+01:47:10 done zuck_small_f0.75_BASE_3 core 12 15s
+01:47:10 done zuck_small_f0.75_RC-H_3 core 6 6s
+01:47:10 launch zuck_small_f0.75_BEST-H_3 core 6 (avail 20.2 GB, running 6)
+01:47:16 done zuck_small_f0.75_BEST-H_3 core 6 6s
+01:47:16 launch zuck_small_f0.75_RC-S_3 core 6 (avail 20.2 GB, running 6)
+01:47:22 done zuck_large_f0.75_BASE_3 core 8 508s
+01:47:22 done zuck_small_f0.75_RC-S_3 core 6 6s
+01:47:22 launch zuck_small_f0.75_BEST-S_3 core 6 (avail 21.5 GB, running 5)
+01:47:28 done zuck_small_f0.75_BEST-S_3 core 6 6s
+01:47:28 launch zuck_small_f0.75_UP_3 core 6 (avail 19.9 GB, running 5)
+01:47:34 done mclaughlin_limit_f0.5_UP_3 core 2 96s
+01:47:34 launch mclaughlin_limit_f0.5_KNOWN-H_3 core 2 (avail 23.1 GB, running 5)
+01:47:40 done p4hd_f0.75_UP_3 core 10 205s
+01:47:40 done zuck_small_f0.75_UP_3 core 6 12s
+01:47:40 launch zuck_small_f0.75_KNOWN-H_3 core 6 (avail 24.1 GB, running 4)
+01:47:46 done zuck_small_f0.75_KNOWN-H_3 core 6 6s
+01:47:46 launch zuck_small_f0.75_BESTK-H_3 core 6 (avail 24.1 GB, running 4)
+01:47:52 done zuck_small_f0.75_BESTK-H_3 core 6 6s
+01:47:52 launch kd_f0.5_BASE_3 core 6 (avail 23.7 GB, running 4)
+01:47:58 launch kd_f0.5_RC-H_3 core 8 (avail 22.2 GB, running 5)
+01:48:04 done kd_f0.5_RC-H_3 core 8 6s
+01:48:04 launch kd_f0.5_BEST-H_3 core 8 (avail 22.4 GB, running 5)
+01:48:10 done kd_f0.5_BEST-H_3 core 8 6s
+01:48:10 launch kd_f0.5_RC-S_3 core 8 (avail 21.9 GB, running 5)
+01:48:16 done kd_f0.5_BASE_3 core 6 24s
+01:48:16 launch kd_f0.5_BEST-S_3 core 6 (avail 22.1 GB, running 5)
+01:48:22 done kd_f0.5_RC-S_3 core 8 12s
+01:48:22 launch kd_f0.5_UP_3 core 8 (avail 22.1 GB, running 5)
+01:48:28 launch kd_f0.5_KNOWN-H_3 core 10 (avail 21.8 GB, running 6)
+01:48:34 launch kd_f0.5_BESTK-H_3 core 12 (avail 21.6 GB, running 7)
+01:48:40 done kd_f0.5_BEST-S_3 core 6 24s
+01:48:40 launch zuck_medium_f0.75_BASE_3 core 6 (avail 21.6 GB, running 7)
+01:48:46 done kd_f0.5_KNOWN-H_3 core 10 18s
+01:48:46 done kd_f0.5_BESTK-H_3 core 12 12s
+01:48:46 launch zuck_medium_f0.75_RC-H_3 core 10 (avail 20.9 GB, running 6)
+01:48:53 done kd_f0.5_UP_3 core 8 30s
+01:48:53 done zuck_medium_f0.75_RC-H_3 core 10 6s
+01:48:53 launch zuck_medium_f0.75_BEST-H_3 core 8 (avail 21.2 GB, running 5)
+01:48:59 launch zuck_medium_f0.75_RC-S_3 core 10 (avail 21.0 GB, running 6)
+01:49:05 done zuck_medium_f0.75_RC-S_3 core 10 6s
+01:49:05 launch zuck_medium_f0.75_BEST-S_3 core 10 (avail 20.1 GB, running 6)
+01:49:11 launch zuck_medium_f0.75_UP_3 core 12 (avail 20.1 GB, running 7)
+01:49:17 done zuck_medium_f0.75_BEST-H_3 core 8 24s
+01:49:17 done zuck_medium_f0.75_BEST-S_3 core 10 12s
+01:49:17 launch zuck_medium_f0.75_KNOWN-H_3 core 8 (avail 20.5 GB, running 6)
+01:49:23 done mclaughlin_limit_f0.5_KNOWN-H_3 core 2 109s
+01:49:23 launch mclaughlin_limit_f0.5_BESTK-H_3 core 2 (avail 22.7 GB, running 6)
+01:49:29 launch zuck_medium_f0.75_BESTK-H_3 core 10 (avail 21.6 GB, running 7)
+01:49:56 done zuck_medium_f0.75_BESTK-H_3 core 10 27s
+01:49:56 launch zuck_small_f0.05_BASE_3 core 10 (avail 19.2 GB, running 7)
+01:50:02 done zuck_medium_f0.75_KNOWN-H_3 core 8 45s
+01:50:02 launch zuck_small_f0.05_RC-H_3 core 8 (avail 19.9 GB, running 7)
+01:50:08 done zuck_large_f0.5_BASE_3 core 4 329s
+01:50:08 done zuck_small_f0.05_RC-H_3 core 8 6s
+01:50:08 launch zuck_small_f0.05_BEST-H_3 core 4 (avail 21.2 GB, running 6)
+01:50:14 launch zuck_small_f0.05_RC-S_3 core 8 (avail 21.1 GB, running 7)
+01:50:20 done zuck_small_f0.05_BASE_3 core 10 24s
+01:50:20 done zuck_small_f0.05_BEST-H_3 core 4 12s
+01:50:20 done zuck_small_f0.05_RC-S_3 core 8 6s
+01:50:20 launch zuck_small_f0.05_BEST-S_3 core 4 (avail 20.7 GB, running 5)
+01:50:26 launch zuck_small_f0.05_UP_3 core 8 (avail 20.6 GB, running 6)
+01:50:32 done zuck_small_f0.05_BEST-S_3 core 4 12s
+01:50:32 launch zuck_small_f0.05_KNOWN-H_3 core 4 (avail 20.9 GB, running 6)
+01:50:38 done zuck_medium_f0.75_BASE_3 core 6 118s
+01:50:38 launch zuck_small_f0.05_BESTK-H_3 core 6 (avail 22.1 GB, running 6)
+01:50:44 launch zuck_large_f0.1_BASE_3 core 10 (avail 21.8 GB, running 7)
+01:50:50 done zuck_small_f0.05_UP_3 core 8 24s
+01:50:50 done zuck_small_f0.05_KNOWN-H_3 core 4 18s
+01:50:50 done zuck_small_f0.05_BESTK-H_3 core 6 12s
+01:50:50 launch zuck_large_f0.1_RC-H_3 core 4 (avail 21.7 GB, running 5)
+01:50:56 launch zuck_large_f0.1_BEST-H_3 core 6 (avail 21.5 GB, running 6)
+01:51:02 done mclaughlin_limit_f0.5_BESTK-H_3 core 2 100s
+01:51:02 launch mclaughlin_limit_f0.25_BASE_3 core 2 (avail 23.6 GB, running 6)
+01:51:08 done zuck_medium_f0.75_UP_3 core 12 118s
+01:51:08 launch zuck_large_f0.1_RC-S_3 core 8 (avail 22.2 GB, running 6)
+01:51:14 launch zuck_large_f0.1_BEST-S_3 core 12 (avail 20.4 GB, running 7)
+01:51:20 done zuck_large_f0.1_BEST-H_3 core 6 24s
+01:51:20 launch zuck_large_f0.1_UP_3 core 6 (avail 21.0 GB, running 7)
+01:51:35 done zuck_large_f0.1_UP_3 core 6 15s
+01:51:35 launch zuck_large_f0.1_KNOWN-H_3 core 6 (avail 20.1 GB, running 7)
+01:52:24 done mclaughlin_limit_f0.25_BASE_3 core 2 82s
+01:52:24 launch mclaughlin_limit_f0.25_RC-H_3 core 2 (avail 20.4 GB, running 7)
+01:52:42 done mclaughlin_limit_f0.25_RC-H_3 core 2 18s
+01:52:42 launch mclaughlin_limit_f0.25_BEST-H_3 core 2 (avail 20.2 GB, running 7)
+01:54:55 done mclaughlin_limit_f0.25_BEST-H_3 core 2 133s
+01:54:55 launch mclaughlin_limit_f0.25_RC-S_3 core 2 (avail 19.1 GB, running 7)
+01:57:39 done mclaughlin_limit_f0.25_RC-S_3 core 2 164s
+01:57:39 launch mclaughlin_limit_f0.25_BEST-S_3 core 2 (avail 18.8 GB, running 7)
+01:58:06 done mclaughlin_limit_f0.25_BEST-S_3 core 2 27s
+01:58:06 launch mclaughlin_limit_f0.25_UP_3 core 2 (avail 18.8 GB, running 7)
+01:59:22 done mclaughlin_limit_f0.25_UP_3 core 2 76s
+01:59:22 launch mclaughlin_limit_f0.25_KNOWN-H_3 core 2 (avail 18.7 GB, running 7)
+02:04:31 done mclaughlin_limit_f0.5_RC-S_3 core 0 1204s
+02:04:31 launch mclaughlin_limit_f0.25_BESTK-H_3 core 0 (avail 18.6 GB, running 7)
+02:06:02 done mclaughlin_limit_f0.25_KNOWN-H_3 core 2 400s
+02:06:02 launch mclaughlin_limit_f0.1_BASE_3 core 2 (avail 19.1 GB, running 7)
+02:06:44 done mclaughlin_limit_f0.25_BESTK-H_3 core 0 133s
+02:06:44 launch mclaughlin_limit_f0.1_RC-H_3 core 0 (avail 19.3 GB, running 7)
+02:07:20 done mclaughlin_limit_f0.1_BASE_3 core 2 79s
+02:07:20 launch mclaughlin_limit_f0.1_BEST-H_3 core 2 (avail 19.2 GB, running 7)
+02:07:45 done mclaughlin_limit_f0.1_BEST-H_3 core 2 24s
+02:07:45 launch mclaughlin_limit_f0.1_RC-S_3 core 2 (avail 19.2 GB, running 7)
+02:08:09 done mclaughlin_limit_f0.1_RC-S_3 core 2 24s
+02:08:09 launch mclaughlin_limit_f0.1_BEST-S_3 core 2 (avail 18.2 GB, running 7)
+02:08:15 done mclaughlin_limit_f0.1_RC-H_3 core 0 91s
+02:08:15 launch mclaughlin_limit_f0.1_UP_3 core 0 (avail 20.9 GB, running 7)
+02:08:33 done mclaughlin_limit_f0.1_BEST-S_3 core 2 24s
+02:08:33 launch mclaughlin_limit_f0.1_KNOWN-H_3 core 2 (avail 20.2 GB, running 7)
+02:09:00 done mclaughlin_limit_f0.1_KNOWN-H_3 core 2 27s
+02:09:00 launch mclaughlin_limit_f0.1_BESTK-H_3 core 2 (avail 19.2 GB, running 7)
+02:09:27 done mclaughlin_limit_f0.1_BESTK-H_3 core 2 27s
+02:09:27 launch mclaughlin_limit_f0.05_BASE_3 core 2 (avail 18.8 GB, running 7)
+02:09:37 done mclaughlin_limit_f0.1_UP_3 core 0 82s
+02:09:37 launch mclaughlin_limit_f0.05_RC-H_3 core 0 (avail 19.4 GB, running 7)
+02:09:55 done mclaughlin_limit_f0.05_RC-H_3 core 0 18s
+02:09:55 launch mclaughlin_limit_f0.05_BEST-H_3 core 0 (avail 19.4 GB, running 7)
+02:10:49 done zuck_large_f0.1_BASE_3 core 10 1205s
+02:10:49 launch zuck_large_f0.1_BESTK-H_3 core 10 (avail 19.2 GB, running 7)
+02:10:55 done zuck_large_f0.1_RC-H_3 core 4 1205s
+02:10:55 launch zuck_small_f0.1_BASE_3 core 4 (avail 19.4 GB, running 7)
+02:11:13 done zuck_large_f0.1_RC-S_3 core 8 1205s
+02:11:13 done zuck_large_f0.1_BESTK-H_3 core 10 24s
+02:11:13 launch zuck_small_f0.1_RC-H_3 core 8 (avail 19.9 GB, running 6)
+02:11:19 done zuck_large_f0.1_BEST-S_3 core 12 1205s
+02:11:19 done zuck_small_f0.1_RC-H_3 core 8 6s
+02:11:19 launch zuck_small_f0.1_BEST-H_3 core 8 (avail 21.2 GB, running 5)
+02:11:25 launch zuck_small_f0.1_RC-S_3 core 10 (avail 21.2 GB, running 6)
+02:11:31 done zuck_small_f0.1_BASE_3 core 4 36s
+02:11:31 done zuck_small_f0.1_RC-S_3 core 10 6s
+02:11:31 launch zuck_small_f0.1_BEST-S_3 core 4 (avail 21.4 GB, running 5)
+02:11:37 done zuck_small_f0.1_BEST-H_3 core 8 18s
+02:11:37 launch zuck_small_f0.1_UP_3 core 8 (avail 21.3 GB, running 5)
+02:11:43 done zuck_large_f0.1_KNOWN-H_3 core 6 1208s
+02:11:43 done zuck_small_f0.1_BEST-S_3 core 4 12s
+02:11:44 launch zuck_small_f0.1_KNOWN-H_3 core 4 (avail 22.9 GB, running 4)
+02:11:50 launch zuck_small_f0.1_BESTK-H_3 core 6 (avail 22.7 GB, running 5)
+02:11:56 launch kd_f0.1_BASE_3 core 10 (avail 22.3 GB, running 6)
+02:12:02 launch kd_f0.1_RC-H_3 core 12 (avail 21.9 GB, running 7)
+02:12:08 done zuck_small_f0.1_BESTK-H_3 core 6 18s
+02:12:08 done kd_f0.1_RC-H_3 core 12 6s
+02:12:08 launch kd_f0.1_BEST-H_3 core 6 (avail 22.1 GB, running 6)
+02:12:14 done zuck_small_f0.1_UP_3 core 8 36s
+02:12:14 done zuck_small_f0.1_KNOWN-H_3 core 4 30s
+02:12:14 launch kd_f0.1_RC-S_3 core 4 (avail 22.6 GB, running 5)
+02:12:20 launch kd_f0.1_BEST-S_3 core 8 (avail 22.1 GB, running 6)
+02:12:26 launch kd_f0.1_UP_3 core 12 (avail 21.8 GB, running 7)
+02:12:32 done kd_f0.1_BEST-S_3 core 8 12s
+02:12:32 launch kd_f0.1_KNOWN-H_3 core 8 (avail 21.9 GB, running 7)
+02:12:38 done mclaughlin_limit_f0.05_BEST-H_3 core 0 163s
+02:12:38 launch mclaughlin_limit_f0.05_RC-S_3 core 0 (avail 23.9 GB, running 7)
+02:12:59 done mclaughlin_limit_f0.05_RC-S_3 core 0 21s
+02:12:59 launch mclaughlin_limit_f0.05_BEST-S_3 core 0 (avail 23.6 GB, running 7)
+02:13:08 done kd_f0.1_BASE_3 core 10 72s
+02:13:08 done kd_f0.1_BEST-H_3 core 6 60s
+02:13:08 launch kd_f0.1_BESTK-H_3 core 6 (avail 24.2 GB, running 6)
+02:13:14 done kd_f0.1_KNOWN-H_3 core 8 42s
+02:13:14 launch p4hd_f0.1_BASE_3 core 8 (avail 24.4 GB, running 6)
+02:13:20 done kd_f0.1_RC-S_3 core 4 66s
+02:13:20 launch p4hd_f0.1_RC-H_3 core 4 (avail 24.0 GB, running 6)
+02:13:26 launch p4hd_f0.1_BEST-H_3 core 10 (avail 23.5 GB, running 7)
+02:13:35 done p4hd_f0.1_BEST-H_3 core 10 9s
+02:13:35 launch p4hd_f0.1_RC-S_3 core 10 (avail 23.1 GB, running 7)
+02:13:41 done kd_f0.1_UP_3 core 12 75s
+02:13:41 launch p4hd_f0.1_BEST-S_3 core 12 (avail 22.5 GB, running 7)
+02:13:47 done p4hd_f0.1_RC-S_3 core 10 12s
+02:13:47 launch p4hd_f0.1_UP_3 core 10 (avail 21.5 GB, running 7)
+02:13:53 done p4hd_f0.1_BEST-S_3 core 12 12s
+02:13:53 launch p4hd_f0.1_KNOWN-H_3 core 12 (avail 21.2 GB, running 7)
+02:14:02 done kd_f0.1_BESTK-H_3 core 6 54s
+02:14:02 done p4hd_f0.1_BASE_3 core 8 48s
+02:14:02 launch p4hd_f0.1_BESTK-H_3 core 6 (avail 21.4 GB, running 6)
+02:14:08 done p4hd_f0.1_KNOWN-H_3 core 12 15s
+02:14:08 launch zuck_large_f0.05_BASE_3 core 8 (avail 21.4 GB, running 6)
+02:14:14 done p4hd_f0.1_RC-H_3 core 4 54s
+02:14:14 done p4hd_f0.1_BESTK-H_3 core 6 12s
+02:14:14 launch zuck_large_f0.05_RC-H_3 core 4 (avail 22.0 GB, running 5)
+02:14:20 launch zuck_large_f0.05_BEST-H_3 core 6 (avail 21.9 GB, running 6)
+02:14:26 launch zuck_large_f0.05_RC-S_3 core 12 (avail 21.5 GB, running 7)
+02:14:39 done zuck_large_f0.05_BEST-H_3 core 6 18s
+02:14:39 launch zuck_large_f0.05_BEST-S_3 core 6 (avail 19.5 GB, running 7)
+02:14:45 done zuck_large_f0.05_RC-S_3 core 12 18s
+02:14:45 launch zuck_large_f0.05_UP_3 core 12 (avail 19.3 GB, running 7)
+02:14:57 done zuck_large_f0.05_BEST-S_3 core 6 18s
+02:14:57 launch zuck_large_f0.05_KNOWN-H_3 core 6 (avail 19.4 GB, running 7)
+02:15:03 done zuck_large_f0.05_UP_3 core 12 18s
+02:15:03 launch zuck_large_f0.05_BESTK-H_3 core 12 (avail 19.6 GB, running 7)
+02:15:15 done zuck_large_f0.05_KNOWN-H_3 core 6 18s
+02:15:15 launch p4hd_f0.05_BASE_3 core 6 (avail 19.5 GB, running 7)
+02:15:21 done zuck_large_f0.05_BESTK-H_3 core 12 18s
+02:15:21 launch p4hd_f0.05_RC-H_3 core 12 (avail 19.2 GB, running 7)
+02:15:39 done zuck_large_f0.05_RC-H_3 core 4 85s
+02:15:39 launch p4hd_f0.05_BEST-H_3 core 4 (avail 19.6 GB, running 7)
+02:15:48 done p4hd_f0.05_BEST-H_3 core 4 9s
+02:15:48 launch p4hd_f0.05_RC-S_3 core 4 (avail 19.2 GB, running 7)
+02:15:57 done p4hd_f0.05_RC-S_3 core 4 9s
+02:15:57 launch p4hd_f0.05_BEST-S_3 core 4 (avail 18.9 GB, running 7)
+02:16:06 done p4hd_f0.05_BEST-S_3 core 4 9s
+02:16:06 launch p4hd_f0.05_UP_3 core 4 (avail 19.0 GB, running 7)
+02:16:18 done mclaughlin_limit_f0.05_BEST-S_3 core 0 199s
+02:16:18 launch mclaughlin_limit_f0.05_UP_3 core 0 (avail 21.0 GB, running 7)
+02:16:27 done zuck_large_f0.05_BASE_3 core 8 139s
+02:16:27 launch p4hd_f0.05_KNOWN-H_3 core 8 (avail 22.3 GB, running 7)
+02:16:36 done p4hd_f0.05_KNOWN-H_3 core 8 9s
+02:16:36 launch p4hd_f0.05_BESTK-H_3 core 8 (avail 22.0 GB, running 7)
+02:16:45 done p4hd_f0.05_BESTK-H_3 core 8 9s
+02:16:46 launch newman1_f0.05_BASE_3 core 8 (avail 20.5 GB, running 7)
+02:16:52 done newman1_f0.05_BASE_3 core 8 6s
+02:16:52 launch newman1_f0.05_RC-H_3 core 8 (avail 20.4 GB, running 7)
+02:16:58 done newman1_f0.05_RC-H_3 core 8 6s
+02:16:58 launch newman1_f0.05_BEST-H_3 core 8 (avail 20.5 GB, running 7)
+02:17:04 done newman1_f0.05_BEST-H_3 core 8 6s
+02:17:04 launch newman1_f0.05_RC-S_3 core 8 (avail 20.7 GB, running 7)
+02:17:10 done newman1_f0.05_RC-S_3 core 8 6s
+02:17:10 launch newman1_f0.05_BEST-S_3 core 8 (avail 20.5 GB, running 7)
+02:17:16 done newman1_f0.05_BEST-S_3 core 8 6s
+02:17:16 launch newman1_f0.05_UP_3 core 8 (avail 20.5 GB, running 7)
+02:17:22 done newman1_f0.05_UP_3 core 8 6s
+02:17:22 launch newman1_f0.05_KNOWN-H_3 core 8 (avail 20.6 GB, running 7)
+02:17:28 done newman1_f0.05_KNOWN-H_3 core 8 6s
+02:17:28 launch newman1_f0.05_BESTK-H_3 core 8 (avail 20.5 GB, running 7)
+02:17:34 done newman1_f0.05_BESTK-H_3 core 8 6s
+02:17:34 launch w23_f0.1_BASE_3 core 8 (avail 20.6 GB, running 7)
+02:19:59 done w23_f0.1_BASE_3 core 8 146s
+02:19:59 launch w23_f0.1_RC-H_3 core 8 (avail 18.8 GB, running 7)
+02:20:12 done w23_f0.1_RC-H_3 core 8 12s
+02:20:12 launch w23_f0.1_BEST-H_3 core 8 (avail 18.9 GB, running 7)
+02:20:36 done w23_f0.1_BEST-H_3 core 8 24s
+02:20:36 launch w23_f0.1_RC-S_3 core 8 (avail 18.8 GB, running 7)
+02:21:33 done w23_f0.1_RC-S_3 core 8 58s
+02:21:33 launch w23_f0.1_BEST-S_3 core 8 (avail 18.8 GB, running 7)
+02:21:58 done w23_f0.1_BEST-S_3 core 8 24s
+02:21:58 launch w23_f0.1_UP_3 core 8 (avail 18.8 GB, running 7)
+02:22:40 done p4hd_f0.05_RC-H_3 core 12 439s
+02:22:40 launch w23_f0.1_KNOWN-H_3 core 12 (avail 18.8 GB, running 7)
+02:23:04 done w23_f0.1_KNOWN-H_3 core 12 24s
+02:23:04 launch w23_f0.1_BESTK-H_3 core 12 (avail 18.6 GB, running 7)
+02:23:10 done p4hd_f0.1_UP_3 core 10 563s
+02:23:10 launch zuck_large_f0.25_BASE_3 core 10 (avail 19.6 GB, running 7)
+02:23:25 done w23_f0.1_BESTK-H_3 core 12 21s
+02:23:25 launch zuck_large_f0.25_RC-H_3 core 12 (avail 18.9 GB, running 7)
+02:23:43 done zuck_large_f0.25_RC-H_3 core 12 18s
+02:23:44 launch zuck_large_f0.25_BEST-H_3 core 12 (avail 18.2 GB, running 7)
+02:24:29 done w23_f0.1_UP_3 core 8 151s
+02:24:29 launch zuck_large_f0.25_RC-S_3 core 8 (avail 18.8 GB, running 7)
+02:24:44 done zuck_large_f0.25_RC-S_3 core 8 15s
+02:24:44 launch zuck_large_f0.25_BEST-S_3 core 8 (avail 18.3 GB, running 7)
+02:24:50 done p4hd_f0.05_UP_3 core 4 524s
+02:24:50 launch zuck_large_f0.25_UP_3 core 4 (avail 18.9 GB, running 7)
+02:24:59 done p4hd_f0.05_BASE_3 core 6 584s
+02:24:59 launch zuck_large_f0.25_KNOWN-H_3 core 6 (avail 19.4 GB, running 7)
+02:25:05 done zuck_large_f0.25_UP_3 core 4 15s
+02:25:05 launch zuck_large_f0.25_BESTK-H_3 core 4 (avail 18.5 GB, running 7)
+02:29:32 done mclaughlin_limit_f0.05_BASE_3 core 2 1204s
+02:29:32 launch mclaughlin_limit_f0.05_KNOWN-H_3 core 2 (avail 19.2 GB, running 7)
+02:35:23 done zuck_large_f0.25_BEST-H_3 core 12 700s
+02:35:23 launch w23_f0.05_BASE_3 core 12 (avail 16.4 GB, running 7)
+02:35:51 done zuck_large_f0.25_KNOWN-H_3 core 6 651s
+02:35:51 launch w23_f0.05_RC-H_3 core 6 (avail 17.4 GB, running 7)
+02:36:03 done w23_f0.05_RC-H_3 core 6 12s
+02:36:03 launch w23_f0.05_BEST-H_3 core 6 (avail 17.4 GB, running 7)
+02:36:18 done w23_f0.05_BEST-H_3 core 6 15s
+02:36:18 launch w23_f0.05_RC-S_3 core 6 (avail 17.5 GB, running 7)
+02:36:24 done mclaughlin_limit_f0.05_UP_3 core 0 1205s
+02:36:24 launch mclaughlin_limit_f0.05_BESTK-H_3 core 0 (avail 21.0 GB, running 7)
+02:36:36 done w23_f0.05_BASE_3 core 12 73s
+02:36:36 launch w23_f0.05_BEST-S_3 core 12 (avail 21.0 GB, running 7)
+02:36:42 done w23_f0.05_RC-S_3 core 6 24s
+02:36:42 launch w23_f0.05_UP_3 core 6 (avail 21.3 GB, running 7)
+02:36:51 done zuck_large_f0.25_BESTK-H_3 core 4 706s
+02:36:51 done w23_f0.05_BEST-S_3 core 12 15s
+02:36:51 launch w23_f0.05_KNOWN-H_3 core 4 (avail 22.5 GB, running 6)
+02:36:57 launch w23_f0.05_BESTK-H_3 core 12 (avail 22.2 GB, running 7)
+02:37:06 done w23_f0.05_KNOWN-H_3 core 4 15s
+02:37:06 launch marvin_f0.25_BASE_3 core 4 (avail 22.0 GB, running 7)
+02:37:15 done w23_f0.05_BESTK-H_3 core 12 18s
+02:37:15 launch marvin_f0.25_RC-H_3 core 12 (avail 20.3 GB, running 7)
+02:37:21 done marvin_f0.25_RC-H_3 core 12 6s
+02:37:21 launch marvin_f0.25_BEST-H_3 core 12 (avail 20.2 GB, running 7)
+02:37:30 done marvin_f0.25_BASE_3 core 4 24s
+02:37:30 launch marvin_f0.25_RC-S_3 core 4 (avail 20.3 GB, running 7)
+02:37:36 done w23_f0.05_UP_3 core 6 54s
+02:37:36 done marvin_f0.25_BEST-H_3 core 12 15s
+02:37:36 done marvin_f0.25_RC-S_3 core 4 6s
+02:37:36 launch marvin_f0.25_BEST-S_3 core 4 (avail 21.3 GB, running 5)
+02:37:42 launch marvin_f0.25_UP_3 core 6 (avail 21.1 GB, running 6)
+02:37:48 done marvin_f0.25_BEST-S_3 core 4 12s
+02:37:48 launch marvin_f0.25_KNOWN-H_3 core 4 (avail 20.9 GB, running 6)
+02:37:54 done mclaughlin_limit_f0.05_KNOWN-H_3 core 2 503s
+02:37:54 launch marvin_f0.25_BESTK-H_3 core 2 (avail 23.5 GB, running 6)
+02:38:00 done marvin_f0.25_UP_3 core 6 18s
+02:38:00 done marvin_f0.25_KNOWN-H_3 core 4 12s
+02:38:00 launch marvin_f0.5_BASE_3 core 4 (avail 24.0 GB, running 5)
+02:38:06 done marvin_f0.25_BESTK-H_3 core 2 12s
+02:38:06 launch marvin_f0.5_RC-H_3 core 2 (avail 23.9 GB, running 5)
+02:38:12 done marvin_f0.5_RC-H_3 core 2 6s
+02:38:13 launch marvin_f0.5_BEST-H_3 core 2 (avail 23.2 GB, running 5)
+02:38:19 done marvin_f0.5_BASE_3 core 4 18s
+02:38:19 launch marvin_f0.5_RC-S_3 core 4 (avail 23.4 GB, running 5)
+02:38:25 done marvin_f0.5_BEST-H_3 core 2 12s
+02:38:25 launch marvin_f0.5_BEST-S_3 core 2 (avail 23.3 GB, running 5)
+02:38:31 done marvin_f0.5_RC-S_3 core 4 12s
+02:38:31 done marvin_f0.5_BEST-S_3 core 2 6s
+02:38:31 launch marvin_f0.5_UP_3 core 2 (avail 23.6 GB, running 4)
+02:38:37 launch marvin_f0.5_KNOWN-H_3 core 4 (avail 23.3 GB, running 5)
+02:38:43 done marvin_f0.5_UP_3 core 2 12s
+02:38:43 launch marvin_f0.5_BESTK-H_3 core 2 (avail 23.3 GB, running 5)
+02:38:49 done marvin_f0.5_KNOWN-H_3 core 4 12s
+02:38:49 launch marvin_f0.75_BASE_3 core 4 (avail 23.3 GB, running 5)
+02:38:55 done marvin_f0.5_BESTK-H_3 core 2 12s
+02:38:55 launch marvin_f0.75_RC-H_3 core 2 (avail 23.3 GB, running 5)
+02:39:01 done marvin_f0.75_BASE_3 core 4 12s
+02:39:01 done marvin_f0.75_RC-H_3 core 2 6s
+02:39:01 launch marvin_f0.75_BEST-H_3 core 2 (avail 23.7 GB, running 4)
+02:39:07 done marvin_f0.75_BEST-H_3 core 2 6s
+02:39:07 launch marvin_f0.75_RC-S_3 core 2 (avail 23.5 GB, running 4)
+02:39:13 done zuck_large_f0.25_BASE_3 core 10 963s
+02:39:13 launch marvin_f0.75_BEST-S_3 core 4 (avail 25.0 GB, running 4)
+02:39:19 done marvin_f0.75_RC-S_3 core 2 12s
+02:39:19 done marvin_f0.75_BEST-S_3 core 4 6s
+02:39:19 launch marvin_f0.75_UP_3 core 2 (avail 25.0 GB, running 3)
+02:39:25 launch marvin_f0.75_KNOWN-H_3 core 4 (avail 24.6 GB, running 4)
+02:39:31 done marvin_f0.75_UP_3 core 2 12s
+02:39:31 done marvin_f0.75_KNOWN-H_3 core 4 6s
+02:39:31 launch marvin_f0.75_BESTK-H_3 core 2 (avail 25.0 GB, running 3)
+02:39:37 done marvin_f0.75_BESTK-H_3 core 2 6s
+02:39:37 launch sm2_f0.5_BASE_3 core 2 (avail 24.9 GB, running 3)
+02:39:43 done sm2_f0.5_BASE_3 core 2 6s
+02:39:43 launch sm2_f0.5_RC-H_3 core 2 (avail 25.0 GB, running 3)
+02:39:49 done mclaughlin_limit_f0.05_BESTK-H_3 core 0 205s
+02:39:49 launch sm2_f0.5_BEST-H_3 core 0 (avail 27.6 GB, running 3)
+02:39:55 done sm2_f0.5_RC-H_3 core 2 12s
+02:39:55 launch sm2_f0.5_RC-S_3 core 2 (avail 27.7 GB, running 3)
+02:40:01 done sm2_f0.5_BEST-H_3 core 0 12s
+02:40:01 launch sm2_f0.5_BEST-S_3 core 0 (avail 27.7 GB, running 3)
+02:40:07 done sm2_f0.5_RC-S_3 core 2 12s
+02:40:07 launch sm2_f0.5_UP_3 core 2 (avail 27.7 GB, running 3)
+02:40:13 done sm2_f0.5_BEST-S_3 core 0 12s
+02:40:13 done sm2_f0.5_UP_3 core 2 6s
+02:40:13 launch sm2_f0.5_KNOWN-H_3 core 0 (avail 27.8 GB, running 2)
+02:40:19 done sm2_f0.5_KNOWN-H_3 core 0 6s
+02:40:19 launch sm2_f0.5_BESTK-H_3 core 0 (avail 27.8 GB, running 2)
+02:40:25 launch sm2_f0.75_BASE_3 core 2 (avail 27.8 GB, running 3)
+02:40:31 done sm2_f0.5_BESTK-H_3 core 0 12s
+02:40:31 done sm2_f0.75_BASE_3 core 2 6s
+02:40:31 launch sm2_f0.75_RC-H_3 core 0 (avail 27.9 GB, running 2)
+02:40:37 launch sm2_f0.75_BEST-H_3 core 2 (avail 27.7 GB, running 3)
+02:40:43 done sm2_f0.75_RC-H_3 core 0 12s
+02:40:43 launch sm2_f0.75_RC-S_3 core 0 (avail 27.7 GB, running 3)
+02:40:49 done sm2_f0.75_BEST-H_3 core 2 12s
+02:40:49 done sm2_f0.75_RC-S_3 core 0 6s
+02:40:49 launch sm2_f0.75_BEST-S_3 core 0 (avail 27.8 GB, running 2)
+02:40:55 launch sm2_f0.75_UP_3 core 2 (avail 27.8 GB, running 3)
+02:41:01 done sm2_f0.75_BEST-S_3 core 0 12s
+02:41:01 done sm2_f0.75_UP_3 core 2 6s
+02:41:01 launch sm2_f0.75_KNOWN-H_3 core 0 (avail 27.8 GB, running 2)
+02:41:07 done sm2_f0.75_KNOWN-H_3 core 0 6s
+02:41:07 launch sm2_f0.75_BESTK-H_3 core 0 (avail 27.8 GB, running 2)
+02:41:13 launch p4hd_f0.25_BASE_3 core 2 (avail 27.7 GB, running 3)
+02:41:19 done sm2_f0.75_BESTK-H_3 core 0 12s
+02:41:19 launch p4hd_f0.25_RC-H_3 core 0 (avail 27.4 GB, running 3)
+02:41:25 done p4hd_f0.25_RC-H_3 core 0 6s
+02:41:25 launch p4hd_f0.25_BEST-H_3 core 0 (avail 27.4 GB, running 3)
+02:41:31 launch p4hd_f0.25_RC-S_3 core 4 (avail 26.8 GB, running 4)
+02:41:38 launch p4hd_f0.25_BEST-S_3 core 6 (avail 26.3 GB, running 5)
+02:41:44 launch p4hd_f0.25_UP_3 core 10 (avail 25.4 GB, running 6)
+02:41:50 done p4hd_f0.25_BEST-S_3 core 6 12s
+02:41:50 launch p4hd_f0.25_KNOWN-H_3 core 6 (avail 25.3 GB, running 6)
+02:41:56 launch p4hd_f0.25_BESTK-H_3 core 12 (avail 24.3 GB, running 7)
+02:42:02 launch newman1_f0.1_BASE_3 core 14 (avail 23.2 GB, running 8)
+02:42:08 done newman1_f0.1_BASE_3 core 14 6s
+02:42:08 launch newman1_f0.1_RC-H_3 core 14 (avail 22.9 GB, running 8)
+02:42:14 done newman1_f0.1_RC-H_3 core 14 6s
+02:42:14 launch newman1_f0.1_BEST-H_3 core 14 (avail 22.7 GB, running 8)
+02:42:20 done newman1_f0.1_BEST-H_3 core 14 6s
+02:42:20 launch newman1_f0.1_RC-S_3 core 14 (avail 22.8 GB, running 8)
+02:42:26 done newman1_f0.1_RC-S_3 core 14 6s
+02:42:26 launch newman1_f0.1_BEST-S_3 core 14 (avail 22.5 GB, running 8)
+02:42:32 done newman1_f0.1_BEST-S_3 core 14 6s
+02:42:32 launch newman1_f0.1_UP_3 core 14 (avail 22.4 GB, running 8)
+02:42:38 done newman1_f0.1_UP_3 core 14 6s
+02:42:38 launch newman1_f0.1_KNOWN-H_3 core 14 (avail 22.4 GB, running 8)
+02:42:44 done newman1_f0.1_KNOWN-H_3 core 14 6s
+02:42:44 launch newman1_f0.1_BESTK-H_3 core 14 (avail 22.4 GB, running 8)
+02:42:50 done newman1_f0.1_BESTK-H_3 core 14 6s
+02:42:50 launch sm2_f0.05_BASE_3 core 14 (avail 22.3 GB, running 8)
+02:42:56 done sm2_f0.05_BASE_3 core 14 6s
+02:42:56 launch sm2_f0.05_RC-H_3 core 14 (avail 22.1 GB, running 8)
+02:43:05 done sm2_f0.05_RC-H_3 core 14 9s
+02:43:05 launch sm2_f0.05_BEST-H_3 core 14 (avail 22.0 GB, running 8)
+02:43:17 done sm2_f0.05_BEST-H_3 core 14 12s
+02:43:17 launch sm2_f0.05_RC-S_3 core 14 (avail 22.3 GB, running 8)
+02:43:26 done p4hd_f0.25_BASE_3 core 2 133s
+02:43:26 launch sm2_f0.05_BEST-S_3 core 2 (avail 23.0 GB, running 8)
+02:43:32 done sm2_f0.05_RC-S_3 core 14 15s
+02:43:32 launch sm2_f0.05_UP_3 core 14 (avail 23.1 GB, running 8)
+02:43:38 done sm2_f0.05_BEST-S_3 core 2 12s
+02:43:38 launch sm2_f0.05_KNOWN-H_3 core 2 (avail 23.0 GB, running 8)
+02:43:44 done sm2_f0.05_UP_3 core 14 12s
+02:43:44 launch sm2_f0.05_BESTK-H_3 core 14 (avail 23.1 GB, running 8)
+02:43:50 done sm2_f0.05_KNOWN-H_3 core 2 12s
+02:43:50 launch kd_f0.75_BASE_3 core 2 (avail 23.0 GB, running 8)
+02:43:56 done sm2_f0.05_BESTK-H_3 core 14 12s
+02:43:56 launch kd_f0.75_RC-H_3 core 14 (avail 22.9 GB, running 8)
+02:44:02 done kd_f0.75_RC-H_3 core 14 6s
+02:44:02 launch kd_f0.75_BEST-H_3 core 14 (avail 22.8 GB, running 8)
+02:44:48 done zuck_large_f0.25_BEST-S_3 core 8 1204s
+02:44:48 launch kd_f0.75_RC-S_3 core 8 (avail 23.7 GB, running 8)
+02:44:54 done kd_f0.75_RC-S_3 core 8 6s
+02:44:54 launch kd_f0.75_BEST-S_3 core 8 (avail 23.5 GB, running 8)
+02:45:00 done p4hd_f0.25_RC-S_3 core 4 209s
+02:45:00 launch kd_f0.75_UP_3 core 4 (avail 24.7 GB, running 8)
+02:46:41 done kd_f0.75_BEST-S_3 core 8 107s
+02:46:41 launch kd_f0.75_KNOWN-H_3 core 8 (avail 24.1 GB, running 8)
+02:49:47 done kd_f0.75_BEST-H_3 core 14 345s
+02:49:47 launch kd_f0.75_BESTK-H_3 core 14 (avail 24.1 GB, running 8)
+02:50:08 done kd_f0.75_BASE_3 core 2 378s
+02:50:08 launch sm2_f0.1_BASE_3 core 2 (avail 24.4 GB, running 8)
+02:50:14 done sm2_f0.1_BASE_3 core 2 6s
+02:50:14 launch sm2_f0.1_RC-H_3 core 2 (avail 24.1 GB, running 8)
+02:50:27 done sm2_f0.1_RC-H_3 core 2 12s
+02:50:27 launch sm2_f0.1_BEST-H_3 core 2 (avail 24.2 GB, running 8)
+02:50:39 done sm2_f0.1_BEST-H_3 core 2 12s
+02:50:39 launch sm2_f0.1_RC-S_3 core 2 (avail 24.2 GB, running 8)
+02:50:51 done sm2_f0.1_RC-S_3 core 2 12s
+02:50:51 launch sm2_f0.1_BEST-S_3 core 2 (avail 24.1 GB, running 8)
+02:51:03 done sm2_f0.1_BEST-S_3 core 2 12s
+02:51:03 launch sm2_f0.1_UP_3 core 2 (avail 24.1 GB, running 8)
+02:51:15 done sm2_f0.1_UP_3 core 2 12s
+02:51:15 launch sm2_f0.1_KNOWN-H_3 core 2 (avail 24.0 GB, running 8)
+02:51:27 done sm2_f0.1_KNOWN-H_3 core 2 12s
+02:51:27 launch sm2_f0.1_BESTK-H_3 core 2 (avail 23.8 GB, running 8)
+02:51:33 done kd_f0.75_UP_3 core 4 393s
+02:51:33 launch marvin_f0.05_BASE_3 core 4 (avail 24.3 GB, running 8)
+02:51:39 done sm2_f0.1_BESTK-H_3 core 2 12s
+02:51:39 launch marvin_f0.05_RC-H_3 core 2 (avail 23.9 GB, running 8)
+02:51:45 done marvin_f0.05_RC-H_3 core 2 6s
+02:51:46 launch marvin_f0.05_BEST-H_3 core 2 (avail 23.6 GB, running 8)
+02:52:01 done marvin_f0.05_BASE_3 core 4 27s
+02:52:01 launch marvin_f0.05_RC-S_3 core 4 (avail 23.4 GB, running 8)
+02:52:07 done p4hd_f0.25_BESTK-H_3 core 12 611s
+02:52:07 done marvin_f0.05_RC-S_3 core 4 6s
+02:52:07 launch marvin_f0.05_BEST-S_3 core 4 (avail 24.3 GB, running 7)
+02:52:13 done p4hd_f0.25_BEST-H_3 core 0 647s
+02:52:13 done marvin_f0.05_BEST-H_3 core 2 27s
+02:52:13 launch marvin_f0.05_UP_3 core 0 (avail 25.3 GB, running 6)
+02:52:19 done p4hd_f0.25_UP_3 core 10 635s
+02:52:19 done p4hd_f0.25_KNOWN-H_3 core 6 629s
+02:52:19 launch marvin_f0.05_KNOWN-H_3 core 2 (avail 27.2 GB, running 5)
+02:52:25 done marvin_f0.05_BEST-S_3 core 4 18s
+02:52:25 launch marvin_f0.05_BESTK-H_3 core 4 (avail 27.3 GB, running 5)
+02:52:31 launch marvin_f0.1_BASE_3 core 6 (avail 26.8 GB, running 6)
+02:52:37 done kd_f0.75_KNOWN-H_3 core 8 356s
+02:52:37 done marvin_f0.05_UP_3 core 0 24s
+02:52:37 done marvin_f0.05_KNOWN-H_3 core 2 18s
+02:52:37 launch marvin_f0.1_RC-H_3 core 0 (avail 27.9 GB, running 4)
+02:52:43 done marvin_f0.05_BESTK-H_3 core 4 18s
+02:52:43 done marvin_f0.1_RC-H_3 core 0 6s
+02:52:43 launch marvin_f0.1_BEST-H_3 core 0 (avail 28.3 GB, running 3)
+02:52:49 launch marvin_f0.1_RC-S_3 core 2 (avail 27.9 GB, running 4)
+02:52:55 done marvin_f0.1_BASE_3 core 6 24s
+02:52:55 done marvin_f0.1_RC-S_3 core 2 6s
+02:52:55 launch marvin_f0.1_BEST-S_3 core 2 (avail 28.3 GB, running 3)
+02:53:01 launch marvin_f0.1_UP_3 core 4 (avail 27.9 GB, running 4)
+02:53:07 done marvin_f0.1_BEST-H_3 core 0 24s
+02:53:07 done marvin_f0.1_BEST-S_3 core 2 12s
+02:53:07 launch marvin_f0.1_KNOWN-H_3 core 0 (avail 28.4 GB, running 3)
+02:53:13 launch marvin_f0.1_BESTK-H_3 core 2 (avail 27.9 GB, running 4)
+02:53:19 launch sm2_f0.25_BASE_3 core 6 (avail 27.3 GB, running 5)
+02:53:25 done marvin_f0.1_UP_3 core 4 24s
+02:53:25 done marvin_f0.1_KNOWN-H_3 core 0 18s
+02:53:25 done sm2_f0.25_BASE_3 core 6 6s
+02:53:25 launch sm2_f0.25_RC-H_3 core 0 (avail 28.3 GB, running 3)
+02:53:31 done sm2_f0.25_RC-H_3 core 0 6s
+02:53:31 launch sm2_f0.25_BEST-H_3 core 0 (avail 28.2 GB, running 3)
+02:53:37 done marvin_f0.1_BESTK-H_3 core 2 24s
+02:53:37 launch sm2_f0.25_RC-S_3 core 2 (avail 28.6 GB, running 3)
+02:53:43 done sm2_f0.25_BEST-H_3 core 0 12s
+02:53:43 done sm2_f0.25_RC-S_3 core 2 6s
+02:53:43 launch sm2_f0.25_BEST-S_3 core 0 (avail 28.7 GB, running 2)
+02:53:49 launch sm2_f0.25_UP_3 core 2 (avail 28.6 GB, running 3)
+02:53:55 done kd_f0.75_BESTK-H_3 core 14 248s
+02:53:55 done sm2_f0.25_BEST-S_3 core 0 12s
+02:53:55 done sm2_f0.25_UP_3 core 2 6s
+02:53:55 launch sm2_f0.25_KNOWN-H_3 core 0 (avail 29.4 GB, running 1)
+02:54:01 done sm2_f0.25_KNOWN-H_3 core 0 6s
+02:54:02 launch sm2_f0.25_BESTK-H_3 core 0 (avail 29.4 GB, running 1)
+02:54:08 launch w23_f0.5_BASE_3 core 2 (avail 29.3 GB, running 2)
+02:54:14 done sm2_f0.25_BESTK-H_3 core 0 12s
+02:54:14 launch w23_f0.5_RC-H_3 core 0 (avail 28.9 GB, running 2)
+02:54:20 done w23_f0.5_RC-H_3 core 0 6s
+02:54:20 launch w23_f0.5_BEST-H_3 core 0 (avail 28.5 GB, running 2)
+02:54:26 launch w23_f0.5_RC-S_3 core 4 (avail 28.4 GB, running 3)
+02:54:32 launch w23_f0.5_BEST-S_3 core 6 (avail 28.3 GB, running 4)
+02:54:38 done w23_f0.5_RC-S_3 core 4 12s
+02:54:38 launch w23_f0.5_UP_3 core 4 (avail 28.3 GB, running 4)
+02:54:44 launch w23_f0.5_KNOWN-H_3 core 8 (avail 28.1 GB, running 5)
+02:54:50 done w23_f0.5_BEST-H_3 core 0 30s
+02:54:50 launch w23_f0.5_BESTK-H_3 core 0 (avail 27.4 GB, running 5)
+02:54:56 launch zuck_medium_f0.05_BASE_3 core 10 (avail 26.3 GB, running 6)
+02:55:02 launch zuck_medium_f0.05_RC-H_3 core 12 (avail 24.9 GB, running 7)
+02:55:08 done zuck_medium_f0.05_RC-H_3 core 12 6s
+02:55:08 launch zuck_medium_f0.05_BEST-H_3 core 12 (avail 24.8 GB, running 7)
+02:55:14 launch zuck_medium_f0.05_RC-S_3 core 14 (avail 24.7 GB, running 8)
+02:55:23 done zuck_medium_f0.05_RC-S_3 core 14 9s
+02:55:23 launch zuck_medium_f0.05_BEST-S_3 core 14 (avail 24.6 GB, running 8)
+02:58:08 done zuck_medium_f0.05_BEST-S_3 core 14 165s
+02:58:08 launch zuck_medium_f0.05_UP_3 core 14 (avail 23.1 GB, running 8)
+02:58:14 done zuck_medium_f0.05_BASE_3 core 10 198s
+02:58:14 launch zuck_medium_f0.05_KNOWN-H_3 core 10 (avail 23.9 GB, running 8)
+02:58:35 done zuck_medium_f0.05_BEST-H_3 core 12 207s
+02:58:35 launch zuck_medium_f0.05_BESTK-H_3 core 12 (avail 23.4 GB, running 8)
+02:59:15 done zuck_medium_f0.05_KNOWN-H_3 core 10 61s
+02:59:15 launch zuck_medium_f0.1_BASE_3 core 10 (avail 23.4 GB, running 8)
+02:59:49 done zuck_medium_f0.05_BESTK-H_3 core 12 73s
+02:59:49 launch zuck_medium_f0.1_RC-H_3 core 12 (avail 23.3 GB, running 8)
+02:59:58 done zuck_medium_f0.1_RC-H_3 core 12 9s
+02:59:58 launch zuck_medium_f0.1_BEST-H_3 core 12 (avail 23.2 GB, running 8)
+03:01:42 done zuck_medium_f0.05_UP_3 core 14 214s
+03:01:42 launch zuck_medium_f0.1_RC-S_3 core 14 (avail 23.1 GB, running 8)
+03:01:51 done zuck_medium_f0.1_RC-S_3 core 14 9s
+03:01:51 launch zuck_medium_f0.1_BEST-S_3 core 14 (avail 23.0 GB, running 8)
+03:14:09 done w23_f0.5_BASE_3 core 2 1202s
+03:14:09 launch zuck_medium_f0.1_UP_3 core 2 (avail 19.5 GB, running 8)
+03:14:34 done w23_f0.5_BEST-S_3 core 6 1202s
+03:14:34 launch zuck_medium_f0.1_KNOWN-H_3 core 6 (avail 20.1 GB, running 8)
+03:14:40 done w23_f0.5_UP_3 core 4 1202s
+03:14:40 launch zuck_medium_f0.1_BESTK-H_3 core 4 (avail 21.4 GB, running 8)
+03:14:46 done w23_f0.5_KNOWN-H_3 core 8 1202s
+03:14:46 launch newman1_f0.25_BASE_3 core 8 (avail 22.3 GB, running 8)
+03:14:52 done w23_f0.5_BESTK-H_3 core 0 1202s
+03:14:52 done newman1_f0.25_BASE_3 core 8 6s
+03:14:52 launch newman1_f0.25_RC-H_3 core 0 (avail 23.3 GB, running 7)
+03:14:58 done newman1_f0.25_RC-H_3 core 0 6s
+03:14:58 launch newman1_f0.25_BEST-H_3 core 0 (avail 23.3 GB, running 7)
+03:15:04 done newman1_f0.25_BEST-H_3 core 0 6s
+03:15:04 launch newman1_f0.25_RC-S_3 core 0 (avail 23.0 GB, running 7)
+03:15:10 done newman1_f0.25_RC-S_3 core 0 6s
+03:15:10 launch newman1_f0.25_BEST-S_3 core 0 (avail 22.9 GB, running 7)
+03:15:16 done newman1_f0.25_BEST-S_3 core 0 6s
+03:15:16 launch newman1_f0.25_UP_3 core 0 (avail 23.1 GB, running 7)
+03:15:22 done newman1_f0.25_UP_3 core 0 6s
+03:15:22 launch newman1_f0.25_KNOWN-H_3 core 0 (avail 22.9 GB, running 7)
+03:15:28 done zuck_medium_f0.1_BASE_3 core 10 973s
+03:15:28 done newman1_f0.25_KNOWN-H_3 core 0 6s
+03:15:28 launch newman1_f0.25_BESTK-H_3 core 0 (avail 24.0 GB, running 6)
+03:15:34 done newman1_f0.25_BESTK-H_3 core 0 6s
+03:15:34 launch newman1_f0.5_BASE_3 core 0 (avail 23.8 GB, running 6)
+03:15:40 done newman1_f0.5_BASE_3 core 0 6s
+03:15:40 launch newman1_f0.5_RC-H_3 core 0 (avail 23.9 GB, running 6)
+03:15:46 done newman1_f0.5_RC-H_3 core 0 6s
+03:15:46 launch newman1_f0.5_BEST-H_3 core 0 (avail 23.8 GB, running 6)
+03:15:52 done newman1_f0.5_BEST-H_3 core 0 6s
+03:15:52 launch newman1_f0.5_RC-S_3 core 0 (avail 23.7 GB, running 6)
+03:15:58 done newman1_f0.5_RC-S_3 core 0 6s
+03:15:58 launch newman1_f0.5_BEST-S_3 core 0 (avail 23.7 GB, running 6)
+03:16:04 done newman1_f0.5_BEST-S_3 core 0 6s
+03:16:04 launch newman1_f0.5_UP_3 core 0 (avail 23.8 GB, running 6)
+03:16:10 done newman1_f0.5_UP_3 core 0 6s
+03:16:10 launch newman1_f0.5_KNOWN-H_3 core 0 (avail 23.5 GB, running 6)
+03:16:16 done newman1_f0.5_KNOWN-H_3 core 0 6s
+03:16:16 launch newman1_f0.5_BESTK-H_3 core 0 (avail 23.6 GB, running 6)
+03:16:22 done newman1_f0.5_BESTK-H_3 core 0 6s
+03:16:22 launch newman1_f0.75_BASE_3 core 0 (avail 23.5 GB, running 6)
+03:16:28 done newman1_f0.75_BASE_3 core 0 6s
+03:16:28 launch newman1_f0.75_RC-H_3 core 0 (avail 23.6 GB, running 6)
+03:16:34 done newman1_f0.75_RC-H_3 core 0 6s
+03:16:34 launch newman1_f0.75_BEST-H_3 core 0 (avail 23.6 GB, running 6)
+03:16:40 done newman1_f0.75_BEST-H_3 core 0 6s
+03:16:40 launch newman1_f0.75_RC-S_3 core 0 (avail 23.5 GB, running 6)
+03:16:46 done newman1_f0.75_RC-S_3 core 0 6s
+03:16:47 launch newman1_f0.75_BEST-S_3 core 0 (avail 23.6 GB, running 6)
+03:16:53 done newman1_f0.75_BEST-S_3 core 0 6s
+03:16:53 launch newman1_f0.75_UP_3 core 0 (avail 23.6 GB, running 6)
+03:16:59 done newman1_f0.75_UP_3 core 0 6s
+03:16:59 launch newman1_f0.75_KNOWN-H_3 core 0 (avail 23.6 GB, running 6)
+03:17:05 done newman1_f0.75_KNOWN-H_3 core 0 6s
+03:17:05 launch newman1_f0.75_BESTK-H_3 core 0 (avail 23.5 GB, running 6)
+03:17:11 done newman1_f0.75_BESTK-H_3 core 0 6s
+03:17:11 launch w23_f0.25_BASE_3 core 0 (avail 23.3 GB, running 6)
+03:17:17 launch w23_f0.25_RC-H_3 core 8 (avail 22.9 GB, running 7)
+03:17:23 launch w23_f0.25_BEST-H_3 core 10 (avail 22.7 GB, running 8)
+03:17:29 done w23_f0.25_RC-H_3 core 8 12s
+03:17:29 launch w23_f0.25_RC-S_3 core 8 (avail 22.3 GB, running 8)
+03:17:41 done zuck_medium_f0.1_BEST-S_3 core 14 950s
+03:17:41 done w23_f0.25_RC-S_3 core 8 12s
+03:17:41 launch w23_f0.25_BEST-S_3 core 8 (avail 23.6 GB, running 7)
+03:17:47 launch w23_f0.25_UP_3 core 14 (avail 23.4 GB, running 8)
+03:17:53 done zuck_medium_f0.1_BEST-H_3 core 12 1075s
+03:17:53 launch w23_f0.25_KNOWN-H_3 core 12 (avail 24.4 GB, running 8)
+03:21:30 done zuck_medium_f0.1_KNOWN-H_3 core 6 416s
+03:21:30 launch w23_f0.25_BESTK-H_3 core 6 (avail 22.6 GB, running 8)
+03:22:06 done zuck_medium_f0.1_BESTK-H_3 core 4 446s
+03:22:06 launch p4hd_f0.5_BASE_3 core 4 (avail 23.8 GB, running 8)
+03:34:13 done zuck_medium_f0.1_UP_3 core 2 1204s
+03:34:13 launch p4hd_f0.5_RC-H_3 core 2 (avail 20.2 GB, running 8)
+03:34:22 done p4hd_f0.5_RC-H_3 core 2 9s
+03:34:22 launch p4hd_f0.5_BEST-H_3 core 2 (avail 20.2 GB, running 8)
+03:37:13 done w23_f0.25_BASE_3 core 0 1203s
+03:37:13 launch p4hd_f0.5_RC-S_3 core 0 (avail 21.0 GB, running 8)
+03:37:22 done p4hd_f0.5_RC-S_3 core 0 9s
+03:37:22 launch p4hd_f0.5_BEST-S_3 core 0 (avail 20.9 GB, running 8)
+03:37:28 done w23_f0.25_BEST-H_3 core 10 1206s
+03:37:29 launch p4hd_f0.5_UP_3 core 10 (avail 22.2 GB, running 8)
+03:37:44 done w23_f0.25_BEST-S_3 core 8 1203s
+03:37:44 launch p4hd_f0.5_KNOWN-H_3 core 8 (avail 22.3 GB, running 8)
+03:37:50 done w23_f0.25_UP_3 core 14 1203s
+03:37:50 launch p4hd_f0.5_BESTK-H_3 core 14 (avail 23.0 GB, running 8)
+03:37:56 done w23_f0.25_KNOWN-H_3 core 12 1203s
+03:37:56 launch kd_f0.05_BASE_3 core 12 (avail 23.7 GB, running 8)
+03:41:33 done w23_f0.25_BESTK-H_3 core 6 1203s
+03:41:33 launch kd_f0.05_RC-H_3 core 6 (avail 23.6 GB, running 8)
+03:41:39 done kd_f0.05_RC-H_3 core 6 6s
+03:41:39 launch kd_f0.05_BEST-H_3 core 6 (avail 23.6 GB, running 8)
+03:42:09 done p4hd_f0.5_BASE_3 core 4 1203s
+03:42:10 launch kd_f0.05_RC-S_3 core 4 (avail 24.5 GB, running 8)
+03:42:16 done kd_f0.05_RC-S_3 core 4 6s
+03:42:16 launch kd_f0.05_BEST-S_3 core 4 (avail 24.4 GB, running 8)
+03:54:26 done p4hd_f0.5_BEST-H_3 core 2 1204s
+03:54:26 launch kd_f0.05_UP_3 core 2 (avail 23.0 GB, running 8)
+03:57:27 done p4hd_f0.5_BEST-S_3 core 0 1204s
+03:57:27 launch kd_f0.05_KNOWN-H_3 core 0 (avail 23.1 GB, running 8)
+03:57:33 done p4hd_f0.5_UP_3 core 10 1204s
+03:57:33 launch kd_f0.05_BESTK-H_3 core 10 (avail 24.1 GB, running 8)
+03:57:48 done p4hd_f0.5_KNOWN-H_3 core 8 1204s
+03:57:48 launch kd_f0.25_BASE_3 core 8 (avail 24.8 GB, running 8)
+03:57:54 done p4hd_f0.5_BESTK-H_3 core 14 1204s
+03:57:54 launch kd_f0.25_RC-H_3 core 14 (avail 25.6 GB, running 8)
+03:58:00 done kd_f0.05_BASE_3 core 12 1204s
+03:58:00 launch kd_f0.25_BEST-H_3 core 12 (avail 26.1 GB, running 8)
+04:01:40 done kd_f0.05_BEST-H_3 core 6 1201s
+04:01:40 launch kd_f0.25_RC-S_3 core 6 (avail 24.0 GB, running 8)
+04:02:17 done kd_f0.05_BEST-S_3 core 4 1201s
+04:02:17 launch kd_f0.25_BEST-S_3 core 4 (avail 24.4 GB, running 8)
+04:14:28 done kd_f0.05_UP_3 core 2 1201s
+04:14:28 launch kd_f0.25_UP_3 core 2 (avail 22.3 GB, running 8)
+04:17:28 done kd_f0.05_KNOWN-H_3 core 0 1201s
+04:17:28 launch kd_f0.25_KNOWN-H_3 core 0 (avail 22.0 GB, running 8)
+04:17:34 done kd_f0.05_BESTK-H_3 core 10 1201s
+04:17:34 launch kd_f0.25_BESTK-H_3 core 10 (avail 22.6 GB, running 8)
+04:17:52 done kd_f0.25_BASE_3 core 8 1204s
+04:17:52 launch zuck_medium_f0.25_BASE_3 core 8 (avail 23.3 GB, running 8)
+04:17:58 done kd_f0.25_RC-H_3 core 14 1204s
+04:17:58 launch zuck_medium_f0.25_RC-H_3 core 14 (avail 23.5 GB, running 8)
+04:18:04 done kd_f0.25_BEST-H_3 core 12 1204s
+04:18:04 done zuck_medium_f0.25_RC-H_3 core 14 6s
+04:18:04 launch zuck_medium_f0.25_BEST-H_3 core 12 (avail 24.3 GB, running 7)
+04:18:11 launch zuck_medium_f0.25_RC-S_3 core 14 (avail 24.0 GB, running 8)
+04:18:17 done zuck_medium_f0.25_RC-S_3 core 14 6s
+04:18:17 launch zuck_medium_f0.25_BEST-S_3 core 14 (avail 23.9 GB, running 8)
+04:21:45 done kd_f0.25_RC-S_3 core 6 1205s
+04:21:45 launch zuck_medium_f0.25_UP_3 core 6 (avail 21.3 GB, running 8)
+04:22:21 done kd_f0.25_BEST-S_3 core 4 1205s
+04:22:21 launch zuck_medium_f0.25_KNOWN-H_3 core 4 (avail 20.9 GB, running 8)
+04:34:33 done kd_f0.25_UP_3 core 2 1205s
+04:34:33 launch zuck_medium_f0.25_BESTK-H_3 core 2 (avail 18.6 GB, running 8)
+04:37:33 done kd_f0.25_KNOWN-H_3 core 0 1205s
+04:37:39 done kd_f0.25_BESTK-H_3 core 10 1205s
+04:37:55 done zuck_medium_f0.25_BASE_3 core 8 1202s
+04:38:07 done zuck_medium_f0.25_BEST-H_3 core 12 1202s
+04:38:19 done zuck_medium_f0.25_BEST-S_3 core 14 1202s
+04:41:48 done zuck_medium_f0.25_UP_3 core 6 1203s
+04:42:24 done zuck_medium_f0.25_KNOWN-H_3 core 4 1203s
+04:54:35 done zuck_medium_f0.25_BESTK-H_3 core 2 1202s
+04:54:35 all done

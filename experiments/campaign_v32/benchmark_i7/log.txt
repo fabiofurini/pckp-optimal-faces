@@ -1,0 +1,2 @@
+00:58:08 benchmark start
+01:32:27 benchmark end rc=0

@@ -40,16 +40,19 @@ with tempfile.TemporaryDirectory() as tmp:
         same = os.path.exists(os.path.join(T, f)) and strip(os.path.join(T, f)) == strip(o(f))
         print(("same     " if same else "DIFFERS  ") + f)
         bad += not same
-    # version 3.2 of the paper: experiments/campaign_v32/tables (i5 campaign and the HiGHS comparison of the i7)
+    # version 3.2 of the paper: experiments/campaign_v32/tables (i7 campaign, PCKP benchmark and HiGHS
+    # comparison, all on the i7-12700) and, for reference, tables_i5 (the earlier i5-14500T campaign)
     V = os.path.join(root, "experiments", "campaign_v32")
-    t32 = o("v32")
-    os.makedirs(t32)
-    for s in ("analyze_v32.py", "bench_macros_v32.py", "highs_i7_macros.py"):
-        subprocess.run([py, os.path.join(V, s)], check=True, stdout=subprocess.DEVNULL,
-                       env=dict(os.environ, V32_TABLES=t32))
-    for f in sorted(os.listdir(t32)):
-        same = strip(os.path.join(V, "tables", f)) == strip(os.path.join(t32, f))
-        print(("same     " if same else "DIFFERS  ") + "campaign_v32/" + f)
-        bad += not same
+    for sub, extra, scripts in (("tables", [], ("analyze_v32.py", "bench_macros_v32.py", "highs_i7_macros.py")),
+                                ("tables_i5", ["--i5"], ("analyze_v32.py", "bench_macros_v32.py"))):
+        t32 = o("v32_" + sub)
+        os.makedirs(t32)
+        for s in scripts:
+            subprocess.run([py, os.path.join(V, s)] + extra, check=True, stdout=subprocess.DEVNULL,
+                           env=dict(os.environ, V32_TABLES=t32))
+        for f in sorted(os.listdir(t32)):
+            same = strip(os.path.join(V, sub, f)) == strip(os.path.join(t32, f))
+            print(("same     " if same else "DIFFERS  ") + "campaign_v32/" + sub + "/" + f)
+            bad += not same
 print("all tables reproduced" if not bad else f"{bad} table(s) differ")
 sys.exit(1 if bad else 0)

@@ -1,15 +1,15 @@
 # Environment of the reported runs
 
-The experiments were run on two machines, independently: no number of the
-paper combines measurements of both.
+Every number of version 3.2 of the paper comes from one machine, the Intel Core i7-12700
+(32 GB) described below.
 
 | paper version | machine | results |
 |---|---|---|
-| **3.2 (submitted)** | Intel Core i5-14500T, 14 GB | [`../campaign_v32/`](../campaign_v32): MineLib campaign with the classical fixing techniques, static counts, PCKP benchmark, random forests, branch and bound |
-| **3.2 (submitted)** | Intel Core i7-12700, 32 GB | [`minelib_screening_highs/`](minelib_screening_highs) and [`../campaign/results/runs.jsonl`](../campaign/results/runs.jsonl): comparison with the dual optimal solution of HiGHS only (Section 6.3) |
+| **3.2 (submitted)** | Intel Core i7-12700, 32 GB | [`../campaign_v32/`](../campaign_v32) (`*_i7` files): MineLib campaign with the classical fixing techniques, static counts, PCKP benchmark, random forests, branch and bound; [`minelib_screening_highs/`](minelib_screening_highs) and [`../campaign/results/runs.jsonl`](../campaign/results/runs.jsonl): comparison with the dual optimal solution of HiGHS (Section 6.3) |
+| 3.2, earlier draft (release v1.2.0) | Intel Core i5-14500T, 14 GB | [`../campaign_v32/`](../campaign_v32) (`campaign_v32.jsonl`, `screening_i5/`, `benchmark_i5/`, `all.jsonl`, `tables_i5/`), kept for reference |
 | 3.1 (release v1.1.2) | both, as below | the files of this folder and [`../campaign/results/`](../campaign/results) |
 
-The environment of the version 3.2 runs on the i5 is in
+The protocol of the version 3.2 runs is in
 [`../campaign_v32/README.md`](../campaign_v32/README.md). The rest of this page
 describes the runs of version 3.1.
 

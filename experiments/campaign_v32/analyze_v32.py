@@ -1,13 +1,19 @@
-"""Tables and numbers of the v3.2 experiments, from campaign_v32.jsonl (night of 22 Dec 2026).
+"""Tables and numbers of the v3.2 experiments.
 
-  python3 analyze_v32.py [--partial]      writes tables/numbers_v32_data.tex, tab_minelib_v32.tex,
-                                          tab_cases_v32.tex, and prints a summary
+  python3 analyze_v32.py [--partial]   the paper: the i7-12700 campaign of 26-27 Dec 2026
+                                       (campaign_i7.jsonl, screening_i7/, all_i7.jsonl; 1200 s, seeds 1-3),
+                                       written to tables/
+  python3 analyze_v32.py --i5          the earlier i5-14500T campaign of 22 Dec 2026, kept for reference
+                                       (campaign_v32.jsonl, screening_i5/, all.jsonl; 600 s, seeds 1-2),
+                                       written to tables_i5/
+  writes numbers_v32_data.tex, tab_minelib_v32.tex, tab_cases_v32.tex, cases_v32.json, and prints a summary
 
-Rules (fixed before looking at the results, as in the v3.1 campaign):
-  * a run is solved when Gurobi proves optimality within the budget (600 s end to end);
-    time_limit, mem_limit and killed_low_mem runs are unsolved and count as 600 s;
+Rules (fixed before looking at the results, as in the v3.1 campaign); TL is the budget (1200 s, or 600 s
+for the i5 campaign):
+  * a run is solved when Gurobi proves optimality within the budget (TL end to end);
+    time_limit, mem_limit and killed_low_mem runs are unsolved and count as TL;
   * a configuration that fixes nothing ("derived") has the model of BASE: its outcome is the BASE run
-    of the same seed, delayed by its own preprocessing (solved only if the sum stays within 600 s);
+    of the same seed, delayed by its own preprocessing (solved only if the sum stays within TL);
   * per case and configuration, the median over the seeds of the end-to-end time (with two seeds, their mean); the shifted geometric
     mean (shift 10 s) over the cases; speedup = SGM(BASE) / SGM(method);
   * main tables: the 40 cases of the 8 instances with more than 10 000 blocks (as in v3.1); the text also
@@ -17,11 +23,17 @@ import json, math, os, sys, statistics as st
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAPER = os.environ.get("V32_TABLES", os.path.join(HERE, "tables"))   # the files that the paper inputs
-TL = 600.0
-# the paper uses seeds 1 and 2 (decided on 22 Dec 2026 at 01:40, before any seed-2 result, because the
-# night was too short for the third seed); --seed1 for the first seed only, --seeds 1,2,3 for all three
-SEEDS = (1, 2)
+I5 = "--i5" in sys.argv
+PAPER = os.environ.get("V32_TABLES", os.path.join(HERE, "tables_i5" if I5 else "tables"))   # the paper inputs tables/
+if I5:
+    # i5: seeds 1 and 2 (decided on 22 Dec 2026 at 01:40, before any seed-2 result, because the night
+    # was too short for the third seed)
+    TL, SEEDS, RUNS, SCREENING, STATIC = 600.0, (1, 2), "campaign_v32.jsonl", "screening_i5", "all.jsonl"
+else:
+    # i7: seeds 1 and 2 first, then seed 3, which the paper uses because it finished (decided on 26 Dec 2026,
+    # before the campaign started)
+    TL, SEEDS, RUNS, SCREENING, STATIC = 1200.0, (1, 2, 3), "campaign_i7.jsonl", "screening_i7", "all_i7.jsonl"
+# --seed1 for the first seed only, --seeds 1,2 for a subset
 if "--seed1" in sys.argv:
     SEEDS = (1,)
 if "--seeds" in sys.argv:
@@ -33,7 +45,7 @@ CAPS = ["f0.05", "f0.1", "f0.25", "f0.5", "f0.75"]
 PARTIAL = "--partial" in sys.argv
 
 runs = {}
-for l in open(os.path.join(HERE, "campaign_v32.jsonl")):
+for l in open(os.path.join(HERE, RUNS)):
     r = json.loads(l)
     runs[(r["instance"], r["cap"], r["config"], r["seed"])] = r
 size = {}
@@ -158,7 +170,7 @@ mac["RcHNone"] = str(sum(fixed(k, "RC-H") == 0 for k in cl))
 mac["KnownNone"] = str(sum(fixed(k, "KNOWN-H") == 0 for k in cl))
 mac["BestKBeyondKnown"] = str(sum(fixed(k, "BESTK-H") > fixed(k, "KNOWN-H") + 1e-9 for k in cl))
 mac["BestKFiveMore"] = str(sum(fixed(k, "BESTK-H") >= fixed(k, "KNOWN-H") + 5 for k in cl))
-# exceptions named in Section 6.3 (cases of Table A.1, two seeds)
+# exceptions named in Section 6.3 (cases of Table A.1)
 def nsolved(k, g):
     return sum(outcome(k[0], k[1], g, s)[0] for s in SEEDS)
 exc_unsolved = [k for k in cl if all(nsolved(k, g) == 0 for g in ("BASE", "KNOWN-H", "BESTK-H"))]
@@ -175,11 +187,11 @@ print("exceptions BASE fastest", exc_base)
 print("exceptions KNOWN-H >10% and >1 s faster than BESTK-H", exc_known)
 
 
-# ------------------------------------------------------------------ preprocessing work (screening_i5, minelib_screening.py --grid-only)
+# ------------------------------------------------------------------ preprocessing work (SCREENING, minelib_screening.py --grid-only)
 # the 40 cases of the 8 large instances, heuristic lower bound; maximum flows and seconds of the fixing phase
 scr = []
 for inst in ("mclaughlin_limit", "sm2", "w23", "marvin", "p4hd", "kd", "zuck_large", "zuck_medium"):
-    for l in open(os.path.join(HERE, "screening_i5", inst + ".jsonl")):
+    for l in open(os.path.join(HERE, SCREENING, inst + ".jsonl")):
         r = json.loads(l)
         if r.get("status") == "ok" and r.get("grid") and r["lb_kind"] == "H" and r["cap"] != "own":
             assert r["methods_agree"] and r["rc_subset_full"]
@@ -195,8 +207,8 @@ mac["ScrSecSel"] = str(round(sf("selective", "seconds")))
 mac["ScrSecThr"] = str(round(sf("threshold", "seconds")))
 mac["ScrFactor"] = fmt(sf("full", "seconds") / sf("threshold", "seconds"))
 
-# ------------------------------------------------------------------ static counts (static_fixing.py -> all.jsonl)
-S = {(r["instance"], r["cap"], r["lb"]): r for r in map(json.loads, open(os.path.join(HERE, "all.jsonl")))}
+# ------------------------------------------------------------------ static counts (static_fixing.py -> STATIC)
+S = {(r["instance"], r["cap"], r["lb"]): r for r in map(json.loads, open(os.path.join(HERE, STATIC)))}
 for lb in ("H", "S"):
     rs = [S[(i, c, lb)] for (i, c) in cases_big]
     for key, name in (("UP", "Up"), ("CW", "Cw"), ("RC", "Rc"), ("BP", "Bp"), ("BEST", "Best"), ("UP+CW", "UpCw"),
@@ -210,7 +222,7 @@ for lb in ("H", "S"):
 print({k: v for k, v in mac.items() if k.startswith("Stat")})
 
 if True:
-    lines = ["% generated by docs/checks/static_fixing_2026-12-22/analyze_v32.py -- do not edit" + (" (PARTIAL DATA)" if PARTIAL else "")]
+    lines = ["% generated by experiments/campaign_v32/analyze_v32.py" + (" --i5" if I5 else "") + " -- do not edit" + (" (PARTIAL DATA)" if PARTIAL else "")]
     for k, v in mac.items():
         lines.append(f"\\newcommand{{\\{k}}}{{{v}}}")
     open(os.path.join(PAPER, "numbers_v32_data.tex"), "w").write("\n".join(lines) + "\n")

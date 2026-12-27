@@ -75,7 +75,7 @@
     $('v-gap').textContent = fmt(c.gap, c.gap < 0.1 ? 3 : 2) + '%';
     $('v-dug').textContent = fmt(dug);
     $('v-h').textContent = `${fmt(c.h - 1)} + θ`;
-    const t = g => c.time[g] !== null ? fmt(c.time[g], 1) + ' s' : (c.partial || {})[g] !== undefined ? fmt(c.partial[g], 1) + ' s, one seed' : 'not solved';
+    const t = g => c.time[g] !== null ? fmt(c.time[g], 1) + ' s' : (c.partial || {})[g] !== undefined ? fmt(c.partial[g], 1) + (c.solved[g] === 2 ? ' s, the larger of the two seeds solved' : ' s, the only seed solved') : 'not solved';
     const row = (what, g) => `<tr><td>${what}</td><td class="num">${g === 'BASE' ? '–' : fmt(c.fixed[g], 1) + '%'}</td><td class="num">${t(g)}</td></tr>`;
     $('v-runs').innerHTML = row('Gurobi alone', 'BASE') + row('UP', 'UP') + row('KNOWN', 'KNOWN-H') +
       row('canonical', 'RC-H') + row('strongest', 'BEST-H') + row('<b>BESTK</b>', 'BESTK-H');

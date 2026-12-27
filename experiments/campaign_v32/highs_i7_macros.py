@@ -1,7 +1,7 @@
 """Macros of the HiGHS comparison of Section 6.3 (paper v3.2), from the runs on the Intel Core i7-12700.
 
-This comparison was not rerun on the i5-14500T: it does not involve Gurobi, and the paper declares it as
-a separate experiment on the i7.  Sources (see ../results/ENVIRONMENT.md):
+It does not involve Gurobi; it ran on the same machine as the other experiments of the paper, with the
+same environment.  Sources (see ../results/ENVIRONMENT.md):
   * ../results/minelib_screening_highs/*.jsonl  (minelib_screening.py with HiGHS, time limit 1800 s per LP):
     the 40 cases of the 8 instances with more than 10 000 blocks, heuristic lower bound;
   * ../campaign/results/runs.jsonl  (v3.1 campaign, same machine): time to compute the canonical

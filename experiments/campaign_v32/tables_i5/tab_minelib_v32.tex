@@ -1,0 +1,16 @@
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Fixed (\%) & Preprocessing (s) & Solved & SGM (s) & Speedup\\
+\midrule
+\meth{BASE} & -- & -- & 46 & 149.1 & 1.00\\
+\meth{UP} & 31.5 & 6.4 & 45 & 172.0 & 0.87\\
+\meth{KNOWN-H} & 58.8 & 8.4 & 57 & 80.2 & 1.86\\
+\meth{RC-H} & 5.1 & 6.8 & 46 & 156.0 & 0.96\\
+\meth{BEST-H} & 54.0 & 13.7 & 58 & 69.5 & 2.15\\
+\meth{BESTK-H} & 65.9 & 15.1 & \textbf{60} & \textbf{67.4} & \textbf{2.21}\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Strong LB (idealized scenario)}}\\
+\meth{RC-S} & 47.6 & 6.9 & 54 & 85.9 & 1.74\\
+\meth{BEST-S} & 77.5 & 9.2 & \textbf{60} & \textbf{43.6} & \textbf{3.42}\\
+\bottomrule
+\end{tabular}

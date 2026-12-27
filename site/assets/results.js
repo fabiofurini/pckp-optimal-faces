@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const T = ['BASE', 'KNOWN-H', 'BESTK-H'];
   const fastest = c => { const v = T.map(g => c.time[g]).filter(x => x !== null); return v.length > 1 ? Math.min(...v) : null; };
   const tcell = g => c => { const v = c.time[g]; if (v !== null) return v === fastest(c) ? `<b>${fmt(v, 1)}</b>` : fmt(v, 1);
-    const p = (c.partial || {})[g]; return p !== undefined ? fmt(p, 1) + '*' : t(null); };
+    const p = (c.partial || {})[g]; return p !== undefined ? fmt(p, 1) + (c.solved[g] === 2 ? '**' : '*') : t(null); };
   const fcell = g => c => fmt(c.fixed[g], 1) + '%';
   sortable(document.getElementById('cases'), cases, [
     {label: 'Mine', get: c => c.mine, show: c => `<a href="viewer.html?mine=${c.mine}&alpha=${c.alpha}" style="text-decoration:underline">${NAME(c.mine)}</a>${c.small ? ' <span class="muted">†</span>' : ''}`},
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {label: 'Fixed, UP', num: true, get: c => c.fixed.UP, show: fcell('UP')},
     {label: 'KNOWN', num: true, get: c => c.fixed['KNOWN-H'], show: fcell('KNOWN-H')},
     {label: 'BESTK', num: true, get: c => c.fixed['BESTK-H'], show: c => `<b>${fcell('BESTK-H')(c)}</b>`},
-    {label: 'Gurobi alone (s)', num: true, get: c => c.time.BASE, show: tcell('BASE'), title: 'mean of two seeds'},
+    {label: 'Gurobi alone (s)', num: true, get: c => c.time.BASE, show: tcell('BASE'), title: 'median of three seeds'},
     {label: 'KNOWN (s)', num: true, get: c => c.time['KNOWN-H'], show: tcell('KNOWN-H')},
     {label: 'BESTK (s)', num: true, get: c => c.time['BESTK-H'], show: tcell('BESTK-H')},
     {label: 'Gap', num: true, get: c => c.gap, show: c => fmt(c.gap, 3) + '%', title: 'between the best fractional value and the best integer plan'},

@@ -1,0 +1,10 @@
+00:12:18 screening start
+00:12:37 done sm2 rc=0
+00:12:57 done kd rc=0
+00:14:24 done p4hd rc=0
+00:16:08 done marvin rc=0
+00:30:00 done mclaughlin_limit rc=0
+00:35:24 done zuck_medium rc=0
+00:42:31 done w23 rc=0
+00:52:14 done zuck_large rc=0
+00:52:14 all done

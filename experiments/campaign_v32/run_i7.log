@@ -1,0 +1,10 @@
+17:38:43 run_i7 start c24a5ab
+17:40:21 restarted with 8 cores (previous chain stopped after the runs recorded so far)
+17:40:21 run_i7 start c24a5ab
+17:41:00 restart: both chains stopped, single chain with 8 cores
+17:41:00 run_i7 start c24a5ab
+17:42:45 dropped the 6 records of the overlap; benchmark pinned to CPU 0 (edited in place)
+00:12:18 seeds 1-2 done
+00:52:14 static start
+00:58:08 static end rc=0
+04:54:35 run_i7 all done

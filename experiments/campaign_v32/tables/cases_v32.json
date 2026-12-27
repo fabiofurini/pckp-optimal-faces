@@ -46,24 +46,24 @@
     "UP": 14.1
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 89.4,
-    "BEST-H": 64.5,
-    "BEST-S": 11.3,
-    "BESTK-H": 67.2,
-    "KNOWN-H": 43.5,
-    "RC-H": 90.9,
-    "RC-S": 73.2,
-    "UP": 86.6
+    "BASE": 69.3,
+    "BEST-H": 56.2,
+    "BEST-S": 9.7,
+    "BESTK-H": 53.2,
+    "KNOWN-H": 34.0,
+    "RC-H": 70.8,
+    "RC-S": 64.3,
+    "UP": 69.0
    }
   },
   "kd f0.25": {
@@ -112,24 +112,24 @@
     "UP": 14.1
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 25.3,
-    "BEST-H": 12.3,
-    "BEST-S": 25.7,
-    "BESTK-H": 11.8,
-    "KNOWN-H": 8.5,
-    "RC-H": 26.9,
-    "RC-S": 5.9,
-    "UP": 30.5
+    "BASE": 19.4,
+    "BEST-H": 5.2,
+    "BEST-S": 20.4,
+    "BESTK-H": 6.3,
+    "KNOWN-H": 7.8,
+    "RC-H": 20.7,
+    "RC-S": 4.6,
+    "UP": 23.6
    }
   },
   "kd f0.75": {
@@ -145,24 +145,24 @@
     "UP": 14.1
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 259.1,
-    "BEST-H": 263.3,
-    "BEST-S": 93.4,
-    "BESTK-H": 269.2,
-    "KNOWN-H": 284.8,
-    "RC-H": 260.3,
-    "RC-S": 260.5,
-    "UP": 292.5
+    "BASE": 341.7,
+    "BEST-H": 343.4,
+    "BEST-S": 104.4,
+    "BESTK-H": 263.3,
+    "KNOWN-H": 293.5,
+    "RC-H": 343.5,
+    "RC-S": 343.6,
+    "UP": 306.9
    }
   },
   "marvin f0.05": {
@@ -178,24 +178,24 @@
     "UP": 84.0
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 22.1,
-    "BEST-H": 20.0,
-    "BEST-S": 14.2,
-    "BESTK-H": 18.2,
-    "KNOWN-H": 18.8,
-    "RC-H": 25.2,
-    "RC-S": 25.1,
-    "UP": 22.1
+    "BASE": 23.4,
+    "BEST-H": 20.4,
+    "BEST-S": 15.3,
+    "BESTK-H": 16.7,
+    "KNOWN-H": 17.5,
+    "RC-H": 26.9,
+    "RC-S": 26.7,
+    "UP": 20.5
    }
   },
   "marvin f0.1": {
@@ -211,24 +211,24 @@
     "UP": 84.0
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 26.6,
-    "BEST-H": 24.6,
-    "BEST-S": 13.1,
-    "BESTK-H": 22.3,
-    "KNOWN-H": 22.2,
-    "RC-H": 29.3,
-    "RC-S": 29.3,
-    "UP": 26.0
+    "BASE": 26.2,
+    "BEST-H": 24.0,
+    "BEST-S": 13.5,
+    "BESTK-H": 21.6,
+    "KNOWN-H": 22.4,
+    "RC-H": 29.0,
+    "RC-S": 29.2,
+    "UP": 25.2
    }
   },
   "marvin f0.25": {
@@ -244,24 +244,24 @@
     "UP": 84.0
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 18.7,
-    "BEST-H": 7.4,
-    "BEST-S": 4.2,
-    "BESTK-H": 8.4,
-    "KNOWN-H": 8.4,
-    "RC-H": 21.4,
-    "RC-S": 21.3,
-    "UP": 15.5
+    "BASE": 24.7,
+    "BEST-H": 10.1,
+    "BEST-S": 6.4,
+    "BESTK-H": 10.2,
+    "KNOWN-H": 9.4,
+    "RC-H": 28.2,
+    "RC-S": 28.3,
+    "UP": 20.2
    }
   },
   "marvin f0.5": {
@@ -277,28 +277,28 @@
     "UP": 84.0
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 12.5,
-    "BEST-H": 4.2,
-    "BEST-S": 3.6,
-    "BESTK-H": 4.8,
-    "KNOWN-H": 5.3,
-    "RC-H": 15.2,
-    "RC-S": 4.6,
-    "UP": 10.0
+    "BASE": 18.2,
+    "BEST-H": 6.7,
+    "BEST-S": 5.7,
+    "BESTK-H": 6.7,
+    "KNOWN-H": 6.9,
+    "RC-H": 21.6,
+    "RC-S": 6.5,
+    "UP": 12.7
    }
   },
   "marvin f0.75": {
-   "easy": true,
+   "easy": false,
    "fixed": {
     "BASE": 0.0,
     "BEST-H": 81.6,
@@ -310,24 +310,24 @@
     "UP": 84.0
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 9.2,
-    "BEST-H": 4.1,
-    "BEST-S": 3.8,
-    "BESTK-H": 4.5,
-    "KNOWN-H": 4.7,
-    "RC-H": 11.8,
-    "RC-S": 5.3,
-    "UP": 8.0
+    "BASE": 13.4,
+    "BEST-H": 5.7,
+    "BEST-S": 5.2,
+    "BESTK-H": 6.1,
+    "KNOWN-H": 6.0,
+    "RC-H": 16.9,
+    "RC-S": 7.0,
+    "UP": 9.9
    }
   },
   "mclaughlin_limit f0.05": {
@@ -377,22 +377,22 @@
    },
    "solved": {
     "BASE": 0,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
     "RC-H": 0,
-    "RC-S": 2,
+    "RC-S": 3,
     "UP": 0
    },
    "time": {
     "BASE": null,
-    "BEST-H": 25.0,
-    "BEST-S": 23.9,
-    "BESTK-H": 27.5,
-    "KNOWN-H": 29.7,
+    "BEST-H": 19.8,
+    "BEST-S": 19.3,
+    "BESTK-H": 23.7,
+    "KNOWN-H": 24.2,
     "RC-H": null,
-    "RC-S": 23.6,
+    "RC-S": 19.5,
     "UP": null
    }
   },
@@ -411,21 +411,21 @@
    "solved": {
     "BASE": 0,
     "BEST-H": 0,
-    "BEST-S": 2,
+    "BEST-S": 3,
     "BESTK-H": 0,
     "KNOWN-H": 0,
     "RC-H": 0,
-    "RC-S": 2,
+    "RC-S": 3,
     "UP": 0
    },
    "time": {
     "BASE": null,
     "BEST-H": null,
-    "BEST-S": 25.8,
+    "BEST-S": 22.0,
     "BESTK-H": null,
     "KNOWN-H": null,
     "RC-H": null,
-    "RC-S": 228.1,
+    "RC-S": 159.9,
     "UP": null
    }
   },
@@ -442,23 +442,23 @@
     "UP": 2.2
    },
    "partial": {
-    "KNOWN-H": 163.0
+    "KNOWN-H": 134.3
    },
    "solved": {
     "BASE": 0,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 1,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 2,
     "RC-H": 0,
     "RC-S": 0,
     "UP": 0
    },
    "time": {
     "BASE": null,
-    "BEST-H": 116.1,
-    "BEST-S": 29.1,
-    "BESTK-H": 118.6,
+    "BEST-H": 109.7,
+    "BEST-S": 31.1,
+    "BESTK-H": 92.6,
     "KNOWN-H": null,
     "RC-H": null,
     "RC-S": null,
@@ -479,9 +479,9 @@
    },
    "solved": {
     "BASE": 0,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
     "KNOWN-H": 0,
     "RC-H": 0,
     "RC-S": 0,
@@ -489,9 +489,9 @@
    },
    "time": {
     "BASE": null,
-    "BEST-H": 124.3,
-    "BEST-S": 28.6,
-    "BESTK-H": 114.8,
+    "BEST-H": 82.0,
+    "BEST-S": 27.0,
+    "BESTK-H": 110.9,
     "KNOWN-H": null,
     "RC-H": null,
     "RC-S": null,
@@ -511,22 +511,22 @@
     "UP": 0.1
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
     "BASE": 0.1,
-    "BEST-H": 0.4,
-    "BEST-S": 0.4,
-    "BESTK-H": 0.4,
-    "KNOWN-H": 0.4,
-    "RC-H": 0.4,
+    "BEST-H": 0.5,
+    "BEST-S": 0.5,
+    "BESTK-H": 0.5,
+    "KNOWN-H": 0.5,
+    "RC-H": 0.5,
     "RC-S": 0.4,
     "UP": 0.5
    }
@@ -544,24 +544,24 @@
     "UP": 0.1
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
     "BASE": 0.1,
     "BEST-H": 0.5,
-    "BEST-S": 0.4,
-    "BESTK-H": 0.4,
-    "KNOWN-H": 0.4,
+    "BEST-S": 0.5,
+    "BESTK-H": 0.5,
+    "KNOWN-H": 0.5,
     "RC-H": 0.5,
-    "RC-S": 0.4,
-    "UP": 0.4
+    "RC-S": 0.5,
+    "UP": 0.5
    }
   },
   "newman1 f0.25": {
@@ -577,23 +577,23 @@
     "UP": 0.1
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 0.7,
-    "BEST-H": 1.0,
-    "BEST-S": 1.0,
-    "BESTK-H": 0.9,
+    "BASE": 0.5,
+    "BEST-H": 0.9,
+    "BEST-S": 0.9,
+    "BESTK-H": 0.8,
     "KNOWN-H": 0.9,
-    "RC-H": 1.0,
-    "RC-S": 1.0,
+    "RC-H": 0.9,
+    "RC-S": 0.9,
     "UP": 0.9
    }
   },
@@ -610,23 +610,23 @@
     "UP": 0.1
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
     "BASE": 0.3,
     "BEST-H": 0.7,
-    "BEST-S": 0.6,
+    "BEST-S": 0.7,
     "BESTK-H": 0.6,
     "KNOWN-H": 0.6,
-    "RC-H": 0.7,
-    "RC-S": 0.6,
+    "RC-H": 0.6,
+    "RC-S": 0.7,
     "UP": 0.7
    }
   },
@@ -643,23 +643,23 @@
     "UP": 0.1
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 0.9,
-    "BEST-H": 1.2,
-    "BEST-S": 1.2,
+    "BASE": 0.8,
+    "BEST-H": 1.1,
+    "BEST-S": 1.1,
     "BESTK-H": 1.0,
     "KNOWN-H": 1.0,
-    "RC-H": 1.2,
-    "RC-S": 1.2,
+    "RC-H": 1.1,
+    "RC-S": 1.1,
     "UP": 1.1
    }
   },
@@ -676,24 +676,24 @@
     "UP": 29.6
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 551.3,
-    "BEST-H": 7.2,
-    "BEST-S": 6.8,
-    "BESTK-H": 6.9,
-    "KNOWN-H": 6.9,
-    "RC-H": 414.7,
-    "RC-S": 6.9,
-    "UP": 482.4
+    "BASE": 517.9,
+    "BEST-H": 6.9,
+    "BEST-S": 6.9,
+    "BESTK-H": 7.7,
+    "KNOWN-H": 7.1,
+    "RC-H": 380.6,
+    "RC-S": 6.8,
+    "UP": 448.0
    }
   },
   "p4hd f0.1": {
@@ -709,24 +709,24 @@
     "UP": 29.6
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 52.0,
-    "BEST-H": 7.2,
-    "BEST-S": 7.0,
-    "BESTK-H": 7.0,
-    "KNOWN-H": 8.4,
-    "RC-H": 51.1,
-    "RC-S": 6.2,
-    "UP": 535.2
+    "BASE": 47.1,
+    "BEST-H": 6.9,
+    "BEST-S": 6.3,
+    "BESTK-H": 7.2,
+    "KNOWN-H": 8.3,
+    "RC-H": 49.2,
+    "RC-S": 6.6,
+    "UP": 491.2
    }
   },
   "p4hd f0.25": {
@@ -742,24 +742,24 @@
     "UP": 29.6
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 143.6,
-    "BEST-H": 567.6,
-    "BEST-S": 8.5,
-    "BESTK-H": 505.1,
-    "KNOWN-H": 539.1,
-    "RC-H": 147.4,
-    "RC-S": 144.6,
-    "UP": 556.2
+    "BASE": 145.2,
+    "BEST-H": 645.2,
+    "BEST-S": 8.7,
+    "BESTK-H": 603.8,
+    "KNOWN-H": 627.0,
+    "RC-H": 150.1,
+    "RC-S": 189.3,
+    "UP": 631.0
    }
   },
   "p4hd f0.5": {
@@ -808,24 +808,24 @@
     "UP": 29.6
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 77.6,
-    "BEST-H": 10.0,
-    "BEST-S": 7.2,
-    "BESTK-H": 10.2,
-    "KNOWN-H": 15.2,
-    "RC-H": 85.8,
-    "RC-S": 7.7,
-    "UP": 239.0
+    "BASE": 72.6,
+    "BEST-H": 9.3,
+    "BEST-S": 6.5,
+    "BESTK-H": 9.2,
+    "KNOWN-H": 13.1,
+    "RC-H": 80.4,
+    "RC-S": 6.9,
+    "UP": 199.8
    }
   },
   "sm2 f0.05": {
@@ -841,24 +841,24 @@
     "UP": 81.4
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 1.3,
-    "BEST-H": 4.9,
-    "BEST-S": 4.4,
-    "BESTK-H": 4.7,
-    "KNOWN-H": 4.4,
-    "RC-H": 5.0,
-    "RC-S": 4.5,
-    "UP": 4.7
+    "BASE": 1.8,
+    "BEST-H": 9.2,
+    "BEST-S": 8.7,
+    "BESTK-H": 9.1,
+    "KNOWN-H": 8.0,
+    "RC-H": 8.7,
+    "RC-S": 8.1,
+    "UP": 8.2
    }
   },
   "sm2 f0.1": {
@@ -874,24 +874,24 @@
     "UP": 81.4
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 1.5,
-    "BEST-H": 6.1,
-    "BEST-S": 6.0,
-    "BESTK-H": 5.7,
-    "KNOWN-H": 5.5,
-    "RC-H": 6.0,
-    "RC-S": 5.3,
-    "UP": 5.9
+    "BASE": 1.7,
+    "BEST-H": 8.1,
+    "BEST-S": 8.0,
+    "BESTK-H": 7.8,
+    "KNOWN-H": 7.2,
+    "RC-H": 7.8,
+    "RC-S": 7.3,
+    "UP": 7.6
    }
   },
   "sm2 f0.25": {
@@ -907,24 +907,24 @@
     "UP": 81.4
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 1.9,
-    "BEST-H": 5.8,
-    "BEST-S": 4.8,
-    "BESTK-H": 5.6,
-    "KNOWN-H": 5.1,
-    "RC-H": 6.5,
-    "RC-S": 4.7,
-    "UP": 5.1
+    "BASE": 1.7,
+    "BEST-H": 7.6,
+    "BEST-S": 6.6,
+    "BESTK-H": 6.5,
+    "KNOWN-H": 5.8,
+    "RC-H": 7.8,
+    "RC-S": 6.3,
+    "UP": 6.2
    }
   },
   "sm2 f0.5": {
@@ -940,24 +940,24 @@
     "UP": 81.4
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 1.4,
-    "BEST-H": 5.4,
-    "BEST-S": 5.1,
-    "BESTK-H": 5.4,
-    "KNOWN-H": 4.8,
-    "RC-H": 5.7,
-    "RC-S": 4.9,
-    "UP": 5.2
+    "BASE": 1.6,
+    "BEST-H": 8.0,
+    "BEST-S": 7.7,
+    "BESTK-H": 8.0,
+    "KNOWN-H": 7.1,
+    "RC-H": 8.0,
+    "RC-S": 7.4,
+    "UP": 7.4
    }
   },
   "sm2 f0.75": {
@@ -973,24 +973,24 @@
     "UP": 81.4
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 1.1,
-    "BEST-H": 4.8,
-    "BEST-S": 5.0,
-    "BESTK-H": 4.8,
-    "KNOWN-H": 4.7,
-    "RC-H": 5.2,
-    "RC-S": 4.9,
-    "UP": 4.9
+    "BASE": 1.3,
+    "BEST-H": 6.5,
+    "BEST-S": 6.2,
+    "BESTK-H": 6.4,
+    "KNOWN-H": 5.6,
+    "RC-H": 6.7,
+    "RC-S": 6.0,
+    "UP": 5.8
    }
   },
   "w23 f0.05": {
@@ -1006,24 +1006,24 @@
     "UP": 33.9
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 51.8,
-    "BEST-H": 14.4,
-    "BEST-S": 10.4,
-    "BESTK-H": 15.1,
-    "KNOWN-H": 15.9,
-    "RC-H": 59.7,
-    "RC-S": 18.7,
-    "UP": 40.1
+    "BASE": 70.3,
+    "BEST-H": 14.0,
+    "BEST-S": 12.6,
+    "BESTK-H": 17.5,
+    "KNOWN-H": 16.4,
+    "RC-H": 78.4,
+    "RC-S": 18.1,
+    "UP": 58.2
    }
   },
   "w23 f0.1": {
@@ -1039,24 +1039,24 @@
     "UP": 33.9
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 112.9,
-    "BEST-H": 21.2,
-    "BEST-S": 18.4,
-    "BESTK-H": 17.2,
-    "KNOWN-H": 29.8,
-    "RC-H": 120.8,
-    "RC-S": 47.0,
-    "UP": 84.3
+    "BASE": 123.3,
+    "BEST-H": 19.8,
+    "BEST-S": 19.2,
+    "BESTK-H": 18.6,
+    "KNOWN-H": 21.9,
+    "RC-H": 131.0,
+    "RC-S": 47.2,
+    "UP": 90.0
    }
   },
   "w23 f0.25": {
@@ -1138,24 +1138,24 @@
     "UP": 33.9
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 521.7,
-    "BEST-H": 24.0,
-    "BEST-S": 11.6,
-    "BESTK-H": 25.3,
-    "KNOWN-H": 58.0,
-    "RC-H": 530.2,
-    "RC-S": 261.1,
-    "UP": 421.0
+    "BASE": 493.3,
+    "BEST-H": 21.7,
+    "BEST-S": 11.3,
+    "BESTK-H": 23.6,
+    "KNOWN-H": 55.1,
+    "RC-H": 501.2,
+    "RC-S": 320.1,
+    "UP": 395.2
    }
   },
   "zuck_large f0.05": {
@@ -1171,24 +1171,24 @@
     "UP": 0.0
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 146.9,
-    "BEST-H": 16.2,
-    "BEST-S": 15.5,
-    "BESTK-H": 16.5,
-    "KNOWN-H": 15.7,
-    "RC-H": 82.9,
-    "RC-S": 15.1,
-    "UP": 159.3
+    "BASE": 135.2,
+    "BEST-H": 14.7,
+    "BEST-S": 15.0,
+    "BESTK-H": 15.7,
+    "KNOWN-H": 14.7,
+    "RC-H": 78.9,
+    "RC-S": 14.7,
+    "UP": 146.9
    }
   },
   "zuck_large f0.1": {
@@ -1203,15 +1203,21 @@
     "RC-S": 91.4,
     "UP": 0.0
    },
+   "partial": {
+    "BASE": 584.9,
+    "BEST-H": 20.6,
+    "BESTK-H": 21.6,
+    "UP": 594.9
+   },
    "solved": {
-    "BASE": 0,
-    "BEST-H": 0,
+    "BASE": 2,
+    "BEST-H": 1,
     "BEST-S": 0,
-    "BESTK-H": 0,
+    "BESTK-H": 1,
     "KNOWN-H": 0,
     "RC-H": 0,
     "RC-S": 0,
-    "UP": 0
+    "UP": 2
    },
    "time": {
     "BASE": null,
@@ -1271,22 +1277,22 @@
    },
    "solved": {
     "BASE": 0,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
     "RC-H": 0,
-    "RC-S": 2,
+    "RC-S": 3,
     "UP": 0
    },
    "time": {
     "BASE": null,
-    "BEST-H": 23.2,
-    "BEST-S": 19.0,
-    "BESTK-H": 23.2,
-    "KNOWN-H": 29.6,
+    "BEST-H": 20.2,
+    "BEST-S": 16.2,
+    "BESTK-H": 21.1,
+    "KNOWN-H": 25.2,
     "RC-H": null,
-    "RC-S": 25.4,
+    "RC-S": 20.0,
     "UP": null
    }
   },
@@ -1304,22 +1310,22 @@
    },
    "solved": {
     "BASE": 0,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
     "RC-H": 0,
-    "RC-S": 2,
+    "RC-S": 3,
     "UP": 0
    },
    "time": {
     "BASE": null,
-    "BEST-H": 93.8,
-    "BEST-S": 17.6,
-    "BESTK-H": 94.4,
-    "KNOWN-H": 195.4,
+    "BEST-H": 89.4,
+    "BEST-S": 18.0,
+    "BESTK-H": 84.1,
+    "KNOWN-H": 178.3,
     "RC-H": null,
-    "RC-S": 18.2,
+    "RC-S": 18.4,
     "UP": null
    }
   },
@@ -1336,24 +1342,24 @@
     "UP": 6.5
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 165.3,
-    "BEST-H": 164.8,
-    "BEST-S": 134.5,
-    "BESTK-H": 63.8,
-    "KNOWN-H": 54.0,
-    "RC-H": 169.9,
-    "RC-S": 169.8,
-    "UP": 158.9
+    "BASE": 195.5,
+    "BEST-H": 203.0,
+    "BEST-S": 161.0,
+    "BESTK-H": 71.2,
+    "KNOWN-H": 59.2,
+    "RC-H": 200.2,
+    "RC-S": 200.4,
+    "UP": 209.0
    }
   },
   "zuck_medium f0.1": {
@@ -1368,24 +1374,27 @@
     "RC-S": 0.0,
     "UP": 6.5
    },
+   "partial": {
+    "UP": 1036.7
+   },
    "solved": {
-    "BASE": 0,
-    "BEST-H": 0,
-    "BEST-S": 0,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 0,
-    "RC-S": 0,
-    "UP": 0
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 2
    },
    "time": {
-    "BASE": null,
-    "BEST-H": null,
-    "BEST-S": null,
-    "BESTK-H": 361.7,
-    "KNOWN-H": 377.5,
-    "RC-H": null,
-    "RC-S": null,
+    "BASE": 951.3,
+    "BEST-H": 977.5,
+    "BEST-S": 947.2,
+    "BESTK-H": 421.4,
+    "KNOWN-H": 398.8,
+    "RC-H": 957.5,
+    "RC-S": 957.3,
     "UP": null
    }
   },
@@ -1435,26 +1444,29 @@
     "UP": 6.5
    },
    "partial": {
-    "UP": 411.0
+    "BASE": 468.2,
+    "RC-H": 474.0,
+    "RC-S": 473.4,
+    "UP": 338.6
    },
    "solved": {
     "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
     "RC-H": 2,
     "RC-S": 2,
     "UP": 1
    },
    "time": {
-    "BASE": 371.4,
-    "BEST-H": 52.3,
-    "BEST-S": 8.2,
-    "BESTK-H": 64.1,
-    "KNOWN-H": 293.7,
-    "RC-H": 375.5,
-    "RC-S": 375.3,
+    "BASE": null,
+    "BEST-H": 57.9,
+    "BEST-S": 10.8,
+    "BESTK-H": 54.6,
+    "KNOWN-H": 267.8,
+    "RC-H": null,
+    "RC-S": null,
     "UP": null
    }
   },
@@ -1472,20 +1484,20 @@
    },
    "solved": {
     "BASE": 0,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
     "RC-H": 0,
     "RC-S": 0,
     "UP": 0
    },
    "time": {
     "BASE": null,
-    "BEST-H": 22.5,
-    "BEST-S": 10.0,
-    "BESTK-H": 33.5,
-    "KNOWN-H": 51.8,
+    "BEST-H": 18.2,
+    "BEST-S": 9.2,
+    "BESTK-H": 25.7,
+    "KNOWN-H": 42.8,
     "RC-H": null,
     "RC-S": null,
     "UP": null
@@ -1504,24 +1516,24 @@
     "UP": 0.0
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 25.8,
-    "BEST-H": 15.3,
-    "BEST-S": 7.6,
-    "BESTK-H": 13.4,
-    "KNOWN-H": 18.3,
-    "RC-H": 26.9,
-    "RC-S": 26.9,
-    "UP": 24.3
+    "BASE": 20.8,
+    "BEST-H": 12.3,
+    "BEST-S": 7.1,
+    "BESTK-H": 11.0,
+    "KNOWN-H": 15.1,
+    "RC-H": 21.8,
+    "RC-S": 21.8,
+    "UP": 21.0
    }
   },
   "zuck_small f0.1": {
@@ -1537,24 +1549,24 @@
     "UP": 0.0
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 41.9,
-    "BEST-H": 17.3,
-    "BEST-S": 8.7,
-    "BESTK-H": 16.9,
-    "KNOWN-H": 34.0,
-    "RC-H": 42.8,
-    "RC-S": 42.8,
-    "UP": 46.0
+    "BASE": 37.3,
+    "BEST-H": 15.6,
+    "BEST-S": 7.6,
+    "BESTK-H": 14.7,
+    "KNOWN-H": 28.7,
+    "RC-H": 38.3,
+    "RC-S": 38.2,
+    "UP": 38.4
    }
   },
   "zuck_small f0.25": {
@@ -1570,24 +1582,24 @@
     "UP": 0.0
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 24.9,
-    "BEST-H": 1.8,
-    "BEST-S": 1.6,
-    "BESTK-H": 1.8,
-    "KNOWN-H": 2.0,
-    "RC-H": 26.1,
-    "RC-S": 13.3,
-    "UP": 25.6
+    "BASE": 22.8,
+    "BEST-H": 1.7,
+    "BEST-S": 1.5,
+    "BESTK-H": 1.7,
+    "KNOWN-H": 1.9,
+    "RC-H": 23.9,
+    "RC-S": 11.0,
+    "UP": 23.2
    }
   },
   "zuck_small f0.5": {
@@ -1603,24 +1615,24 @@
     "UP": 0.0
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 18.5,
+    "BASE": 16.8,
     "BEST-H": 1.7,
-    "BEST-S": 1.5,
+    "BEST-S": 1.6,
     "BESTK-H": 1.7,
-    "KNOWN-H": 2.2,
-    "RC-H": 19.6,
-    "RC-S": 3.2,
-    "UP": 18.9
+    "KNOWN-H": 2.0,
+    "RC-H": 17.9,
+    "RC-S": 3.0,
+    "UP": 18.5
    }
   },
   "zuck_small f0.75": {
@@ -1636,24 +1648,24 @@
     "UP": 0.0
    },
    "solved": {
-    "BASE": 2,
-    "BEST-H": 2,
-    "BEST-S": 2,
-    "BESTK-H": 2,
-    "KNOWN-H": 2,
-    "RC-H": 2,
-    "RC-S": 2,
-    "UP": 2
+    "BASE": 3,
+    "BEST-H": 3,
+    "BEST-S": 3,
+    "BESTK-H": 3,
+    "KNOWN-H": 3,
+    "RC-H": 3,
+    "RC-S": 3,
+    "UP": 3
    },
    "time": {
-    "BASE": 11.7,
+    "BASE": 10.6,
     "BEST-H": 1.7,
-    "BEST-S": 1.4,
-    "BESTK-H": 1.8,
-    "KNOWN-H": 2.6,
-    "RC-H": 12.7,
-    "RC-S": 5.5,
-    "UP": 10.8
+    "BEST-S": 1.3,
+    "BESTK-H": 1.5,
+    "KNOWN-H": 2.2,
+    "RC-H": 11.6,
+    "RC-S": 4.8,
+    "UP": 8.8
    }
   }
  },
@@ -1669,7 +1681,8 @@
  ],
  "seeds": [
   1,
-  2
+  2,
+  3
  ],
- "time_limit": 600.0
+ "time_limit": 1200.0
 }
